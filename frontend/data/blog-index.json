@@ -211,6 +211,18 @@
   ],
   "items": [
     {
+      "slug": "inbound-winter-calendar-2026-2027",
+      "kind": "post",
+      "url": "/blog/inbound-winter-calendar-2026-2027",
+      "title": "インバウンドの年末年始対策｜春節2027の店舗チェックリスト",
+      "excerpt": "2026年11月29日時点の公式発表で、2027年の中国・台湾・韓国の年末年始と春節、JNTOの10月訪日客数を整理。飲食・宿泊・小売が12月から2月に確認する準備リストです。",
+      "image": "/assets/images/winter-inbound-2026-cover.webp",
+      "dateLabel": "2026.11.29",
+      "sortDate": "2026-11-29",
+      "category": "growth",
+      "tags": ["checklist", "winter", "calendar", "dianping", "xiaohongshu"]
+    },
+    {
       "slug": "dianping-store-not-found",
       "kind": "post",
       "url": "/blog/dianping-store-not-found",
