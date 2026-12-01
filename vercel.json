@@ -6,6 +6,21 @@
     "entrypoint": "proxy.js",
     "matcher": ["/blog"]
   },
+  "rewrites": [
+    {
+      "source": "/en/:path*",
+      "destination": "/api/locale-not-found?lang=en"
+    },
+    {
+      "source": "/cn/:path*",
+      "destination": "/api/locale-not-found?lang=cn"
+    }
+  ],
+  "functions": {
+    "api/locale-not-found.js": {
+      "includeFiles": "frontend/en/404.html,frontend/cn/404.html"
+    }
+  },
   "redirects": [
     {
       "source": "/blog/kol-koc-meaning-fee-2026",

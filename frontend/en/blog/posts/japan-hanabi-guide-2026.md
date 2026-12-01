@@ -35,7 +35,7 @@ Among Chinese tourists, the combination of "Sumida River Fireworks x Yukata" is 
 
 ---
 
-## 2. Nagaokaまつり Grand Fireworks Show (Niigata) — Leader of the Big Three, Emotional "Phoenix"
+## 2. Nagaoka Festival Grand Fireworks Show (Niigata) — Leader of the Big Three, Emotional "Phoenix"
 
 ![Nagaoka Festival Grand Fireworks Show](/assets/images/blog-hanabi-nagaoka.jpg)
 
