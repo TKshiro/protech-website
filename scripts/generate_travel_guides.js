@@ -7,6 +7,19 @@ const outRoot = path.join(root, 'frontend', 'travel');
 const site = 'https://pro-tech.jp';
 const lastmod = '2026-06-20';
 
+function labelEnglishJaOnlyLinks(html) {
+  const note = ' <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span>';
+  const paths = new Set(['/dianping', '/red', '/douyin', '/miniprogram', '/creative', '/kol', '/pricing', '/privacy', '/tokushoho', '/terms', '/download', '/faq', '/inbound-ai']);
+  return html.replace(/<a\b([^>]*?)href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/gi, (full, pre, href, post, inner) => {
+    if (inner.includes('data-lang-note=')) return full;
+    let pathname = href.split('#')[0].split('?')[0];
+    if (pathname.length > 1 && pathname.endsWith('/')) pathname = pathname.slice(0, -1);
+    if (pathname.endsWith('.html')) pathname = pathname.slice(0, -5);
+    if (!paths.has(pathname)) return full;
+    return `<a${pre}href="${href}"${post}>${inner}${note}</a>`;
+  });
+}
+
 const langOrder = ['zh-Hans', 'zh-Hant', 'en', 'ja'];
 const langConfig = {
   'zh-Hans': {
@@ -1006,7 +1019,7 @@ function navHtml(lang, isArticle, slug = '') {
                 <a href="/travel/zh-tw/itinerary" class="text-slate-500 hover:text-coral font-bold">繁</a>
             </div>`;
 
-  return `<!-- NAV -->
+  const nav = `<!-- NAV -->
     <nav class="fixed w-full z-50 glass-nav">
         <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
             <a href="${langPrefix}/" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">${labels.brand}</a>
@@ -1073,6 +1086,7 @@ function navHtml(lang, isArticle, slug = '') {
             ${mobileLangHtml}
         </div>
     </div>`;
+  return isEn ? labelEnglishJaOnlyLinks(nav) : nav;
 }
 
 function footerHtml(lang, isArticle) {
@@ -1186,7 +1200,7 @@ function footerHtml(lang, isArticle) {
     };
   }
 
-  return `<!-- FOOTER -->
+  const footer = `<!-- FOOTER -->
     <footer class="bg-[#0a1628] text-white pt-16 md:pt-20 pb-8 px-6">
         <div class="max-w-7xl mx-auto">
             <div class="grid md:grid-cols-4 gap-12 md:gap-8 mb-16">
@@ -1233,6 +1247,7 @@ function footerHtml(lang, isArticle) {
             <p class="text-xs text-white/60">© 2026 PROTECH Inc. All Rights Reserved.</p>
         </div>
     </footer>`;
+  return isEn ? labelEnglishJaOnlyLinks(footer) : footer;
 }
 
 function travelHubUrl(lang) {

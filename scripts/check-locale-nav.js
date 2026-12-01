@@ -137,4 +137,73 @@ assert(travel.includes('hreflang="zh-Hans"'));
 assert(travel.includes('content="zh_CN"'));
 assert(read('frontend/travel/en/index.html').includes('lang="en"'));
 
+for (const rel of [
+  'frontend/index.html',
+  'frontend/en/index.html',
+  'frontend/cn/index.html',
+  'frontend/en/services.html',
+  'frontend/dianping.html',
+  'frontend/blog/japan-autumn-spots-2026.html',
+  'frontend/blog/inbound-data-ai-dx-2026.html',
+  'frontend/travel/index.html',
+  'frontend/inbound-ai/2026-10-report.html',
+  'backend/scripts/build-blog.js',
+  'scripts/build-blog-index.js',
+  'scripts/generate_travel_guides.js'
+]) {
+  assert(!read(rel).includes('translate="no"'), `${rel} translate=no`);
+}
+
+const enNote = '<span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span>';
+const cnNote = '（日本語）';
+function near(html, label, note) {
+  const at = html.indexOf(label);
+  assert(at !== -1, label);
+  assert(html.slice(at, at + label.length + 180).includes(note), `${label} missing ${note}`);
+}
+near(enHome, 'View RED Service Details', enNote);
+near(enHome, 'View RED Services', enNote);
+near(enHome, 'View Dianping Services', enNote);
+near(read('frontend/en/services.html'), 'RED Marketing Details', enNote);
+near(read('frontend/en/services.html'), 'Dianping Marketing Details', enNote);
+near(read('frontend/en/company.html'), 'RED (Xiaohongshu) Marketing', enNote);
+near(read('frontend/en/company.html'), 'Dianping Store Attraction', enNote);
+near(read('frontend/en/contact.html'), 'privacy policy', enNote);
+near(read('frontend/cn/index.html'), '查看小红书服务详情', cnNote);
+near(read('frontend/cn/index.html'), '查看大众点评服务详情', cnNote);
+near(read('frontend/cn/services.html'), '小红书营销方案详情', cnNote);
+near(read('frontend/cn/services.html'), '大众点评营销方案详情', cnNote);
+near(read('frontend/cn/company.html'), '小红书 (RED) 整合营销', cnNote);
+near(read('frontend/cn/company.html'), '大众点评（Dianping）集客', cnNote);
+near(read('frontend/cn/contact.html'), '隐私政策', cnNote);
+assert(read('frontend/cn/index.html').includes('href="/cn/cases/huadiao-zuiji-guo"'));
+assert(!read('frontend/cn/index.html').includes('href="/cases/huadiao-zuiji-guo"'));
+assert(read('frontend/en/blog/japan-autumn-spots-2026.html').includes('href="/en/contact">Contact Form'));
+assert(read('frontend/cn/blog/japan-autumn-spots-2026.html').includes('href="/cn/contact">联系我们表单'));
+assert(read('frontend/en/blog/posts/japan-autumn-spots-2026.md').includes('](/en/contact)'));
+assert(read('frontend/cn/blog/posts/japan-autumn-spots-2026.md').includes('](/cn/contact)'));
+assert(read('frontend/en/blog/japan-hanabi-guide-2026.html').includes('href="/en/contact"'));
+assert(!read('frontend/en/blog/japan-hanabi-guide-2026.html').includes('href="/contact"'));
+
+const inboundBlocks = [...read('frontend/blog/inbound-data-ai-dx-2026.html').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
+const inboundArticle = inboundBlocks.find((block) => block['@type'] === 'Article');
+assert.equal(inboundArticle.inLanguage, 'ja');
+assert.equal(inboundArticle.mainEntityOfPage['@type'], 'WebPage');
+assert.equal(inboundArticle.mainEntityOfPage.inLanguage, 'ja');
+assert.equal(inboundArticle.url, 'https://pro-tech.jp/blog/inbound-data-ai-dx-2026');
+assert.equal(inboundArticle.headline, '公表された訪日統計を店舗の判断に使う手順');
+
+const travelEn = read('frontend/travel/en/index.html');
+near(travelEn, 'Dianping Inbound Marketing', enNote);
+near(travelEn, 'Privacy Policy', enNote);
+near(travelEn, 'Inbound AI', enNote);
+assert(travelEn.includes('href="/travel"'));
+assert(!/>Custom Japan Travel <span data-lang-note/.test(travelEn));
+assert(travelEn.includes('>日本語</a>'));
+assert(travelEn.includes('>JP</a>') && travelEn.includes('>EN</a>'));
+assert(read('frontend/index.html').includes('data-ja-nav-fix'));
+assert(read('frontend/index.html').includes('whitespace-nowrap'));
+assert(read('backend/scripts/build-blog.js').includes('localizeArticleHtml'));
+assert(!read('frontend/travel/index.html').includes('(Japanese)'));
+
 console.log('PASS: locale switchers, travel link, copy, 404 pages, hreflang clusters, and preserved redirects');

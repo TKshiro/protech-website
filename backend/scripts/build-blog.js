@@ -33,6 +33,97 @@ function withLazyImages(html) {
     });
 }
 
+const JA_ONLY_CHROME = new Set([
+    '/dianping', '/red', '/douyin', '/miniprogram', '/creative', '/kol',
+    '/pricing', '/privacy', '/tokushoho', '/terms', '/download', '/faq', '/inbound-ai'
+]);
+const LOCALE_CTA_ROOTS = ['contact', 'company', 'services', 'blog', 'cases'];
+const SWITCH_LABELS = new Set(['日本語', 'JP', 'EN', 'CN', 'English', '简体中文', '繁體中文', '简', '繁']);
+
+function jaOnlyNote(lang) {
+    if (lang === 'en') {
+        return ' <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span>';
+    }
+    if (lang === 'cn') {
+        return '<span data-lang-note="ja">（日本語）</span>';
+    }
+    return '';
+}
+
+function normalizeSitePath(href) {
+    let abs;
+    try {
+        abs = new URL(href, SITE_URL);
+    } catch (_) {
+        return null;
+    }
+    if (abs.hostname !== 'pro-tech.jp' && abs.hostname !== 'www.pro-tech.jp') return null;
+    let pathname = abs.pathname;
+    if (pathname.length > 1 && pathname.endsWith('/')) pathname = pathname.slice(0, -1);
+    if (pathname.endsWith('.html')) pathname = pathname.slice(0, -5);
+    if (pathname.endsWith('/index')) pathname = pathname.slice(0, -'/index'.length) || '/';
+    return { pathname, search: abs.search, hash: abs.hash };
+}
+
+function labelJaOnlyChrome(html, lang) {
+    const note = jaOnlyNote(lang);
+    if (!note) return html;
+    return html.replace(/<a\b([^>]*?)href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/gi, (full, pre, href, post, inner) => {
+        if (inner.includes('data-lang-note=')) return full;
+        const parsed = normalizeSitePath(href);
+        if (!parsed || !JA_ONLY_CHROME.has(parsed.pathname)) return full;
+        return `<a${pre}href="${href}"${post}>${inner}${note}</a>`;
+    });
+}
+
+let permanentRedirects;
+function permanentRedirectSet() {
+    if (!permanentRedirects) {
+        const config = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../vercel.json'), 'utf8'));
+        permanentRedirects = new Set((config.redirects || []).filter((rule) => rule.permanent).map((rule) => {
+            const source = rule.source.replace(/\/$/, '');
+            return source || '/';
+        }));
+    }
+    return permanentRedirects;
+}
+
+function publishedPage(urlPath) {
+    const clean = urlPath === '/' ? '/' : urlPath.replace(/\/$/, '');
+    if (clean === '/') return fs.existsSync(path.join(ROOT, 'index.html'));
+    const rel = clean.replace(/^\//, '');
+    return fs.existsSync(path.join(ROOT, `${rel}.html`)) || fs.existsSync(path.join(ROOT, rel, 'index.html'));
+}
+
+function localizeArticleHtml(html, lang) {
+    if (lang !== 'en' && lang !== 'cn') return html;
+    const prefix = `/${lang}`;
+    const note = jaOnlyNote(lang);
+    return html.replace(/<a\b([^>]*?)href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/gi, (full, pre, href, post, inner) => {
+        if (inner.includes('data-lang-note=')) return full;
+        const parsed = normalizeSitePath(href);
+        if (!parsed) return full;
+        const { pathname, search, hash } = parsed;
+        if (
+            pathname === '/en' || pathname.startsWith('/en/') ||
+            pathname === '/cn' || pathname.startsWith('/cn/') ||
+            pathname === '/travel' || pathname.startsWith('/travel/')
+        ) return full;
+        const text = inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        if (SWITCH_LABELS.has(text)) return full;
+        const localePath = pathname === '/' ? prefix : `${prefix}${pathname}`;
+        const localeReal = !permanentRedirectSet().has(localePath) && publishedPage(localePath);
+        const cta = LOCALE_CTA_ROOTS.some((name) => pathname === `/${name}` || pathname.startsWith(`/${name}/`));
+        if (localeReal && cta) {
+            return `<a${pre}href="${localePath}${search}${hash}"${post}>${inner}</a>`;
+        }
+        if (!localeReal && publishedPage(pathname)) {
+            return `<a${pre}href="${href}"${post}>${inner}${note}</a>`;
+        }
+        return full;
+    });
+}
+
 // ─── Unification Helpers ────────────────────────────────────
 
 function getNavHTML(lang, isListing, postSlug = '', availableLangs = { ja: true }) {
@@ -166,7 +257,7 @@ function getNavHTML(lang, isListing, postSlug = '', availableLangs = { ja: true 
             </div>`;
     }
 
-    return `<!-- NAV -->
+    return labelJaOnlyChrome(`<!-- NAV -->
     <nav class="fixed w-full z-50 glass-nav">
         <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
             <a href="${langPrefix}/" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
@@ -234,7 +325,7 @@ function getNavHTML(lang, isListing, postSlug = '', availableLangs = { ja: true 
             
             ${mobileLangSelector}
         </div>
-    </div>`;
+    </div>`, lang);
 }
 
 function getFooterHTML(lang) {
@@ -383,7 +474,7 @@ function getFooterHTML(lang) {
         </div>
     </footer>`
     };
-    return footers[lang] || footers.en;
+    return labelJaOnlyChrome(footers[lang] || footers.en, lang);
 }
 
 function readLegacyHTMLPosts(blogDir) {
@@ -686,7 +777,7 @@ function readPosts(postsDir, lang) {
             description: data.description || '',
             image: data.image || '',
             content: content,
-            html: withLazyImages(marked(content)),
+            html: localizeArticleHtml(withLazyImages(marked(content)), lang),
             lang: lang
         };
     });
@@ -839,7 +930,12 @@ function generatePostHTML(post, availableLangs, allPostsOfLang = []) {
             url: SITE_URL,
             logo: publisherLogo
         },
-        mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }
+        inLanguage: post.lang === 'cn' ? 'zh-CN' : post.lang,
+        mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': canonicalUrl,
+            inLanguage: post.lang === 'cn' ? 'zh-CN' : post.lang
+        }
     };
     if (ogImgUrl) articleLd.image = ogImgUrl;
     const breadcrumbLd = {
@@ -855,7 +951,7 @@ function generatePostHTML(post, availableLangs, allPostsOfLang = []) {
     const breadcrumbJson = JSON.stringify(breadcrumbLd, null, 4);
 
     return `<!DOCTYPE html>
-<html lang="${post.lang === 'cn' ? 'zh-CN' : post.lang}" translate="no">
+<html lang="${post.lang === 'cn' ? 'zh-CN' : post.lang}">
 
 <head>
     <meta charset="UTF-8">
@@ -1428,7 +1524,7 @@ function generateBlogListingHTML(posts, lang) {
     const listingBreadcrumbJson = JSON.stringify(listingBreadcrumbLd, null, 4);
 
     return `<!DOCTYPE html>
-<html lang="${lang === 'cn' ? 'zh-CN' : lang}" translate="no">
+<html lang="${lang === 'cn' ? 'zh-CN' : lang}">
 
 <head>
     <meta charset="UTF-8">
