@@ -95,6 +95,12 @@
 }
     </script>
     <link rel="stylesheet" href="/assets/css/ux.css?v=eaecc775">
+<style data-ja-nav-fix>
+@media (max-width: 1023px) {
+  .ja-nav-row.space-x-10 > :not(:last-child) { margin-inline-end: 1.25rem; }
+  .ja-nav-row > .ml-4 { margin-left: 0; }
+}
+</style>
 </head>
 
 <body class="bg-white text-slate-900">
@@ -104,11 +110,11 @@
     <nav class="fixed w-full z-50 glass-nav">
         <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
             <a href="/" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
-            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
-                <a href="/" class="nav-link ">トップ</a>
+            <div class="ja-nav-row hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
+                <a href="/" class="nav-link whitespace-nowrap shrink-0 ">トップ</a>
 
-                <div class="relative group">
-                    <a href="/services" class="nav-link text-coral flex items-center gap-1">サービス
+                <div class="relative group whitespace-nowrap shrink-0">
+                    <a href="/services" class="nav-link whitespace-nowrap shrink-0 text-coral flex items-center gap-1">サービス
                         <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                         </svg>
@@ -130,14 +136,14 @@
                     </div>
                 </div>
 
-                <a href="/company" class="nav-link ">会社概要</a>
-                <a href="/cases" class="nav-link ">導入事例</a>
-                <a href="/blog" class="nav-link ">ブログ</a>
-                <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">お問合せ</a>
+                <a href="/company" class="nav-link whitespace-nowrap shrink-0 ">会社概要</a>
+                <a href="/cases" class="nav-link whitespace-nowrap shrink-0 ">導入事例</a>
+                <a href="/blog" class="nav-link whitespace-nowrap shrink-0 ">ブログ</a>
+                <a href="/contact" class="btn-coral whitespace-nowrap shrink-0 px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">お問合せ</a>
             
                 <!-- Language Switcher -->
-                <div class="relative group ml-4">
-                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest">
+                <div class="relative group ml-4 whitespace-nowrap shrink-0">
+                    <button class="whitespace-nowrap shrink-0 flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest">
                         🌐 JP
                     </button>
                     <div class="absolute right-0 top-full mt-2 w-28 bg-white border border-gray-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 py-1">
