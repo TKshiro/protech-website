@@ -634,13 +634,13 @@ function assertNoHubQueryHrefs(html, label, rules) {
 }
 
 function assertTaxonomyFiles(rules) {
-    const proxy = fs.readFileSync(path.join(ROOT, 'proxy.mjs'), 'utf8');
+    const proxy = fs.readFileSync(path.join(ROOT, 'proxy.js'), 'utf8');
     if (!proxy.includes('blog-taxonomy-redirects.json')) {
-        throw new Error('proxy.mjs must read blog-taxonomy-redirects.json');
+        throw new Error('proxy.js must read blog-taxonomy-redirects.json');
     }
-    if (!proxy.includes('status: 308')) throw new Error('proxy.mjs must use HTTP 308');
+    if (!proxy.includes('status: 308')) throw new Error('proxy.js must use HTTP 308');
     const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
-    if (config.proxy?.entrypoint !== 'proxy.mjs') throw new Error('vercel.json proxy entrypoint must be proxy.mjs');
+    if (config.proxy?.entrypoint !== 'proxy.js') throw new Error('vercel.json proxy entrypoint must be proxy.js');
     const matcher = config.proxy?.matcher || [];
     if (matcher.some((pattern) => pattern !== '/blog')) {
         throw new Error('taxonomy proxy matcher must stay limited to /blog');
