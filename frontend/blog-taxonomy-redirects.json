@@ -1,0 +1,21 @@
+{
+  "tagHubs": {
+    "xiaohongshu": "/blog/tag/xiaohongshu",
+    "dianping": "/blog/tag/dianping",
+    "tourism": "/blog/tag/tourism",
+    "data": "/blog/tag/data",
+    "china": "/blog/tag/china",
+    "inbound-trends": "/blog/tag/inbound-trends",
+    "cost": "/blog/tag/cost",
+    "checklist": "/blog/tag/checklist",
+    "account-ops": "/blog/tag/account-ops",
+    "preparation": "/blog/tag/preparation"
+  },
+  "categories": {
+    "platform": "/blog/category/platform",
+    "seasonal": "/blog/category/seasonal",
+    "growth": "/blog/category/growth",
+    "market": "/blog/category/market",
+    "cases": "/blog/category/cases"
+  }
+}

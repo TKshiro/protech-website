@@ -2,6 +2,10 @@
   "outputDirectory": "frontend",
   "cleanUrls": true,
   "trailingSlash": false,
+  "proxy": {
+    "entrypoint": "proxy.js",
+    "matcher": ["/blog"]
+  },
   "redirects": [
     {
       "source": "/blog/kol-koc-meaning-fee-2026",
