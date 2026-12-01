@@ -1312,6 +1312,14 @@ function travelJsonLd(lang, slug, title, description, isArticle) {
     <script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>`;
 }
 
+function ogLocaleTags(lang) {
+  const map = { 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW', en: 'en_US', ja: 'ja_JP' };
+  const current = map[lang];
+  const alternates = langOrder.filter((item) => item !== lang).map((item) => map[item]);
+  return `    <meta property="og:locale" content="${current}">\n` +
+    alternates.map((item) => `    <meta property="og:locale:alternate" content="${item}">`).join('\n');
+}
+
 function headHtml(lang, slug, title, description, assetPrefix, isArticle) {
   const tailwind = withAssetVersion('/assets/css/tailwind.css');
   const css = withAssetVersion('/assets/css/travel.css');
@@ -1330,6 +1338,7 @@ ${alternates(slug)}
     <meta property="og:description" content="${description}">
     <meta property="og:type" content="${isArticle ? 'article' : 'website'}">
     <meta property="og:url" content="${canonical}">
+${ogLocaleTags(lang)}
     <meta property="og:image" content="${site}/assets/images/travel/${slug && articles[slug] ? articles[slug].image : 'travel-hero-concierge.jpg'}">
     <link href="https://fonts.googleapis.com/css2?${lang === 'zh-Hant' ? 'family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;600;700' : lang === 'ja' || lang === 'en' ? 'family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;600;700' : 'family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@500;600;700'}&display=swap" rel="stylesheet">
     <link href="${tailwind}" rel="stylesheet">

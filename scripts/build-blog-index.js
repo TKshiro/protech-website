@@ -307,7 +307,13 @@ function collectionPage(name, description, url, items) {
     };
 }
 
-function pageShell({ title, description, canonical, extraHead, nav, footer, body }) {
+function ogLocaleMeta(alternates = []) {
+    const tags = ['    <meta property="og:locale" content="ja_JP">'];
+    for (const locale of alternates) tags.push(`    <meta property="og:locale:alternate" content="${locale}">`);
+    return tags.join('\n');
+}
+
+function pageShell({ title, description, canonical, extraHead, nav, footer, body, localeAlternates = [] }) {
     return `<!DOCTYPE html>
 <html lang="ja" translate="no">
 <head>
@@ -322,6 +328,7 @@ function pageShell({ title, description, canonical, extraHead, nav, footer, body
     <meta property="og:description" content="${esc(description)}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="${esc(canonical)}">
+${ogLocaleMeta(localeAlternates)}
     <meta property="og:image" content="${SITE}/assets/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -481,7 +488,8 @@ ${jsonLd(breadcrumb([
         extraHead,
         nav: chrome.nav,
         footer: chrome.footer,
-        body
+        body,
+        localeAlternates: ['en_US', 'zh_CN']
     });
 }
 
