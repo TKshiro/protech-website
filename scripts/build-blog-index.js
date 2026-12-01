@@ -315,7 +315,7 @@ function ogLocaleMeta(alternates = []) {
 
 function pageShell({ title, description, canonical, extraHead, nav, footer, body, localeAlternates = [] }) {
     return `<!DOCTYPE html>
-<html lang="ja" translate="no">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
