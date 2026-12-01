@@ -163,4 +163,4 @@ Autumn is one of Japan's peak travel seasons. **Hotels in major autumn destinati
 
 At PROTECH, we provide inbound marketing promotions and help businesses share the best of Japan with travelers worldwide.
 
-If you are planning an autumn marketing campaign or would like to learn more about custom events and travel services in Japan, feel free to contact us via our [Contact Form](/contact).
+If you are planning an autumn marketing campaign or would like to learn more about custom events and travel services in Japan, feel free to contact us via our [Contact Form](/en/contact).
