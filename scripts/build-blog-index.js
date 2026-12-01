@@ -228,6 +228,10 @@ function tagHref(tag, qualified) {
     return qualified ? `/blog/tag/${tag.slug}` : `/blog?tag=${encodeURIComponent(tag.slug)}`;
 }
 
+function isQualifiedTag(context, slug) {
+    return (context.tagCounts[slug] || 0) >= context.data.hubThreshold;
+}
+
 function cardHtml(item, context, extra) {
     const category = context.categoryById[item.category];
     const tags = item.tags.map((slug) => {
@@ -387,10 +391,13 @@ function renderBlog(context, chrome) {
     const tabs = [`<a href="/blog" role="tab" aria-selected="true" data-category="all" class="category-tab shrink-0 whitespace-nowrap rounded-full border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600">すべて <span class="ml-1 text-xs opacity-90">${items.length}</span></a>`]
         .concat(categories.map((category) => {
             const count = context.categoryCounts[category.id] || 0;
-            return `<a href="/blog?category=${esc(category.id)}" role="tab" aria-selected="false" data-category="${esc(category.id)}" class="category-tab shrink-0 whitespace-nowrap rounded-full border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600">${esc(category.label)} <span class="ml-1 text-xs opacity-90">${count}</span></a>`;
+            return `<a href="${esc(category.path)}" role="tab" aria-selected="false" data-category="${esc(category.id)}" class="category-tab shrink-0 whitespace-nowrap rounded-full border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600">${esc(category.label)} <span class="ml-1 text-xs opacity-90">${count}</span></a>`;
         })).join('');
 
-    const pills = hotTags.map((tag) => `<a href="/blog?tag=${esc(encodeURIComponent(tag.slug))}" data-filter-tag="${esc(tag.slug)}" class="tag-pill inline-flex max-w-full items-center rounded-full border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600">${esc(tag.label)} <span class="ml-1 text-xs opacity-90">${tag.count}</span></a>`).join('');
+    const pills = hotTags.map((tag) => {
+        const qualified = tag.count >= data.hubThreshold;
+        return `<a href="${esc(tagHref(tag, qualified))}" data-filter-tag="${esc(tag.slug)}" class="tag-pill inline-flex max-w-full items-center rounded-full border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600">${esc(tag.label)} <span class="ml-1 text-xs opacity-90">${tag.count}</span></a>`;
+    }).join('');
 
     const drawer = data.tagGroups.map((group) => {
         const links = group.tags
@@ -400,7 +407,7 @@ function renderBlog(context, chrome) {
             .map((tag) => {
                 const qualified = tag.count >= data.hubThreshold;
                 const hub = qualified ? `<a href="/blog/tag/${esc(tag.slug)}" class="text-xs font-bold text-blue-700 underline">一覧ページ</a>` : '';
-                return `<li class="flex min-w-0 flex-wrap items-center gap-2"><a href="/blog?tag=${esc(encodeURIComponent(tag.slug))}" data-filter-tag="${esc(tag.slug)}" class="tag-pill inline-flex rounded-full border border-slate-200 px-3 py-1 text-xs font-bold text-slate-700">${esc(tag.label)} <span class="ml-1 text-xs opacity-90">${tag.count}</span></a>${hub}</li>`;
+                return `<li class="flex min-w-0 flex-wrap items-center gap-2"><a href="${esc(tagHref(tag, qualified))}" data-filter-tag="${esc(tag.slug)}" class="tag-pill inline-flex rounded-full border border-slate-200 px-3 py-1 text-xs font-bold text-slate-700">${esc(tag.label)} <span class="ml-1 text-xs opacity-90">${tag.count}</span></a>${hub}</li>`;
             }).join('');
         return `<section class="min-w-0"><h3 class="mb-3 text-xs font-bold tracking-wide text-slate-500">${esc(group.label)}</h3><ul class="flex flex-col gap-2">${links}</ul></section>`;
     }).join('');
@@ -592,6 +599,65 @@ function assertPage(html, canonical) {
     if (!html.includes('consult-popup.js')) throw new Error(`Missing consult popup on ${canonical}`);
 }
 
+function taxonomyRedirects(context) {
+    const tagHubs = {};
+    const categories = {};
+    for (const tag of context.tags) {
+        if (!isQualifiedTag(context, tag.slug)) continue;
+        tagHubs[tag.slug] = `/blog/tag/${tag.slug}`;
+    }
+    for (const category of context.categories) {
+        categories[category.id] = category.path;
+    }
+    return { tagHubs, categories };
+}
+
+function writeTaxonomyRedirects(context) {
+    const payload = taxonomyRedirects(context);
+    const filePath = path.join(FRONTEND, 'blog-taxonomy-redirects.json');
+    fs.writeFileSync(filePath, `${JSON.stringify(payload, null, 2)}\n`);
+    return payload;
+}
+
+function assertNoHubQueryHrefs(html, label, rules) {
+    const hrefs = [...html.matchAll(/\shref="([^"]+)"/g)].map((match) => match[1]);
+    for (const href of hrefs) {
+        if (!href.startsWith('/blog?')) continue;
+        const parsed = new URL(href, 'https://pro-tech.jp');
+        const tag = parsed.searchParams.get('tag');
+        const category = parsed.searchParams.get('category');
+        if (category) throw new Error(`${label} still links a category query URL: ${href}`);
+        if (tag && Object.prototype.hasOwnProperty.call(rules.tagHubs, tag)) {
+            throw new Error(`${label} still links a hub tag query URL: ${href}`);
+        }
+    }
+}
+
+function assertTaxonomyFiles(rules) {
+    const proxy = fs.readFileSync(path.join(ROOT, 'proxy.mjs'), 'utf8');
+    if (!proxy.includes('blog-taxonomy-redirects.json')) {
+        throw new Error('proxy.mjs must read blog-taxonomy-redirects.json');
+    }
+    if (!proxy.includes('status: 308')) throw new Error('proxy.mjs must use HTTP 308');
+    const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+    if (config.proxy?.entrypoint !== 'proxy.mjs') throw new Error('vercel.json proxy entrypoint must be proxy.mjs');
+    const matcher = config.proxy?.matcher || [];
+    if (matcher.some((pattern) => pattern !== '/blog')) {
+        throw new Error('taxonomy proxy matcher must stay limited to /blog');
+    }
+    for (const rule of config.redirects || []) {
+        if (rule.source !== '/blog') continue;
+        const query = (rule.has || []).find((item) => item.type === 'query' && (item.key === 'tag' || item.key === 'category'));
+        if (query) throw new Error('Do not add a vercel.json /blog query redirect; it keeps the query string');
+    }
+    for (const [slug, destination] of Object.entries(rules.tagHubs)) {
+        if (destination !== `/blog/tag/${slug}`) throw new Error(`Bad tag hub destination for ${slug}`);
+    }
+    for (const [id, destination] of Object.entries(rules.categories)) {
+        if (destination !== `/blog/category/${id}`) throw new Error(`Bad category destination for ${id}`);
+    }
+}
+
 function syncSitemap(urls) {
     const original = fs.readFileSync(SITEMAP_PATH, 'utf8');
     const home = original.match(/<url>\s*<loc>https:\/\/pro-tech\.jp<\/loc>[\s\S]*?<\/url>/);
@@ -618,10 +684,14 @@ function syncSitemap(urls) {
 
 function main() {
     const homeHash = hashFile(HOME_HTML);
+    const enBlogHash = hashFile(path.join(FRONTEND, 'en', 'blog.html'));
+    const cnBlogHash = hashFile(path.join(FRONTEND, 'cn', 'blog.html'));
     const model = loadModel();
     const counted = countsFor(model.items);
     model.categoryCounts = counted.categories;
     model.tagCounts = counted.tags;
+    const rules = writeTaxonomyRedirects(model);
+    assertTaxonomyFiles(rules);
     const chrome = extractChrome(fs.readFileSync(BLOG_HTML, 'utf8'));
     const blogHtml = renderBlog(model, chrome);
     assertPage(blogHtml, `${SITE}/blog`);
@@ -629,10 +699,19 @@ function main() {
         throw new Error('/blog canonical changed');
     }
     fs.writeFileSync(BLOG_HTML, blogHtml);
+    assertNoHubQueryHrefs(blogHtml, '/blog', rules);
+    if (!blogHtml.includes('href="/blog?tag=winter"')) {
+        throw new Error('/blog dropped the thin-tag query link for winter');
+    }
     const pages = hubPages(model);
     writeHubs(pages, model, chrome);
+    for (const page of pages) {
+        assertNoHubQueryHrefs(fs.readFileSync(page.filePath, 'utf8'), page.path, rules);
+    }
     syncSitemap(pages.map((page) => `${SITE}${page.path}`));
     if (hashFile(HOME_HTML) !== homeHash) throw new Error('frontend/index.html was modified');
+    if (hashFile(path.join(FRONTEND, 'en', 'blog.html')) !== enBlogHash) throw new Error('frontend/en/blog.html was modified');
+    if (hashFile(path.join(FRONTEND, 'cn', 'blog.html')) !== cnBlogHash) throw new Error('frontend/cn/blog.html was modified');
 
     const qualified = model.tags
         .map((tag) => ({ slug: tag.slug, label: tag.label, count: model.tagCounts[tag.slug] || 0 }))
