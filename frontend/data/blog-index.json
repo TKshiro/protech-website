@@ -211,6 +211,23 @@
   ],
   "items": [
     {
+      "slug": "inbound-october-2026-report",
+      "kind": "post",
+      "url": "/blog/inbound-october-2026-report",
+      "title": "訪日客2026年10月は391万人で単月最高｜市場別データ",
+      "excerpt": "JNTOが2026年11月18日に公表した10月の訪日外客数は391万2,500人で単月の過去最高。韓国103.58万人（+19.4%）、台湾63.46万人（+6.5%）、中国37.95万人（−47.0%）など市場別の数字と、冬の集客で見直したい点をまとめました。",
+      "image": "/assets/images/inbound-october-2026-report-cover-640.webp",
+      "dateLabel": "2026.12.02",
+      "sortDate": "2026-12-02",
+      "category": "market",
+      "tags": [
+        "data",
+        "inbound-trends",
+        "korea",
+        "china"
+      ]
+    },
+    {
       "slug": "xiaohongshu-winter-posts-2026",
       "kind": "post",
       "url": "/blog/xiaohongshu-winter-posts-2026",
