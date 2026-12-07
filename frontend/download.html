@@ -253,7 +253,7 @@
                 </h1>
                 <p class="text-slate-600 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
                     PROTECHが現場の最前線から得た知見をまとめた、実践的なインバウンドマーケティングガイドを無料公開しています。<br class="hidden md:block">
-                    お名前とメールアドレスをご入力いただくだけで即時ダウンロードできます。
+                    お名前とメールアドレスをご入力いただくと、資料（PDF）をメールでお届けします。
                 </p>
             </div>
 
@@ -264,8 +264,8 @@
                     <p class="text-xs text-slate-500 font-bold mt-1">資料を無料公開</p>
                 </div>
                 <div class="text-center border-x border-slate-200">
-                    <div class="text-2xl md:text-3xl font-black text-tech-blue">即時</div>
-                    <p class="text-xs text-slate-500 font-bold mt-1">ダウンロード</p>
+                    <div class="text-2xl md:text-3xl font-black text-tech-blue">メール</div>
+                    <p class="text-xs text-slate-500 font-bold mt-1">でお届け</p>
                 </div>
                 <div class="text-center">
                     <div class="text-2xl md:text-3xl font-black text-tech-blue">完全</div>
@@ -379,10 +379,10 @@
                 </div>
                 <div class="text-center">
                     <div class="how-step-icon mx-auto mb-4 bg-coral/10">
-                        <span class="text-2xl">⚡</span>
+                        <span class="text-2xl">✉️</span>
                     </div>
-                    <h3 class="font-bold text-tech-blue mb-2">3. 即時ダウンロード</h3>
-                    <p class="text-slate-600 text-sm">送信直後にPDFリンクをお届け</p>
+                    <h3 class="font-bold text-tech-blue mb-2">3. メールで受け取り</h3>
+                    <p class="text-slate-600 text-sm">ご入力のメールアドレスにPDFをお送りします</p>
                 </div>
             </div>
         </div>
@@ -467,24 +467,44 @@
                 <span class="text-xs font-bold text-coral tracking-widest uppercase">無料ダウンロード</span>
                 <h3 class="text-xl font-bold text-tech-blue mt-2 leading-tight" id="modalTitle">資料タイトル</h3>
             </div>
-            <form onsubmit="handleDownload(event)" class="space-y-4">
+            <form id="downloadForm" onsubmit="handleDownload(event)" class="space-y-4" novalidate>
                 <div>
-                    <label class="text-xs font-bold text-slate-700 block mb-2">お名前 <span class="text-coral">*</span></label>
-                    <input type="text" class="form-input" placeholder="山田 太郎" required>
+                    <label for="dl-name" class="text-xs font-bold text-slate-700 block mb-2">お名前 <span class="text-coral">*</span></label>
+                    <input id="dl-name" name="name" type="text" class="form-input" placeholder="山田 太郎" autocomplete="name" maxlength="100" required>
                 </div>
                 <div>
-                    <label class="text-xs font-bold text-slate-700 block mb-2">会社名</label>
-                    <input type="text" class="form-input" placeholder="株式会社〇〇">
+                    <label for="dl-company" class="text-xs font-bold text-slate-700 block mb-2">会社名</label>
+                    <input id="dl-company" name="company" type="text" class="form-input" placeholder="株式会社〇〇" autocomplete="organization" maxlength="150">
                 </div>
                 <div>
-                    <label class="text-xs font-bold text-slate-700 block mb-2">メールアドレス <span class="text-coral">*</span></label>
-                    <input type="email" class="form-input" placeholder="info@example.jp" required>
+                    <label for="dl-email" class="text-xs font-bold text-slate-700 block mb-2">メールアドレス <span class="text-coral">*</span></label>
+                    <input id="dl-email" name="email" type="email" class="form-input" placeholder="info@example.jp" autocomplete="email" maxlength="254" required>
                 </div>
-                <p class="text-[11px] text-slate-500 leading-relaxed">送信後、ご入力のメールアドレスにダウンロードリンクをお送りします。<a href="/privacy" class="underline">プライバシーポリシー</a>に同意の上お進みください。</p>
-                <button type="submit" class="btn-download">
-                    無料でダウンロードする →
+                <div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+                    <label for="dl-website">Website</label>
+                    <input id="dl-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <label class="flex items-start gap-2 text-xs text-slate-600 leading-relaxed cursor-pointer">
+                    <input name="include_company_profile" type="checkbox" class="mt-0.5">
+                    <span>PROTECH株式会社の会社紹介資料（PDF・全19ページ）も一緒に受け取る</span>
+                </label>
+                <label class="flex items-start gap-2 text-xs text-slate-600 leading-relaxed cursor-pointer">
+                    <input name="consent" type="checkbox" class="mt-0.5" required>
+                    <span><a href="/privacy" target="_blank" rel="noopener" class="underline">プライバシーポリシー</a>に同意します <span class="text-coral">*</span></span>
+                </label>
+                <p class="text-[11px] text-slate-500 leading-relaxed">送信後、ご入力のメールアドレスに資料（PDF）を添付してお送りします。ご入力内容は、プライバシーポリシーに基づき、資料の送付および当社サービスのご案内に利用します。</p>
+                <p id="downloadError" class="text-xs text-coral font-bold leading-relaxed" role="alert" hidden></p>
+                <button type="submit" class="btn-download" id="downloadSubmit">
+                    無料で資料を受け取る →
                 </button>
             </form>
+            <div id="downloadThanks" class="text-center py-4" hidden aria-live="polite">
+                <div class="text-4xl mb-4">✉️</div>
+                <p class="text-base font-bold text-tech-blue mb-3">お申し込みありがとうございます</p>
+                <p class="text-sm text-slate-600 leading-relaxed mb-2"><span id="downloadThanksEmail" class="font-bold"></span> 宛てに、資料（PDF）を添付したメールをお送りしました。</p>
+                <p class="text-xs text-slate-500 leading-relaxed mb-6">数分たっても届かない場合は、迷惑メールフォルダをご確認いただくか、<a href="/contact" class="underline">お問い合わせフォーム</a>からご連絡ください。</p>
+                <button type="button" onclick="closeModal()" class="btn-download">閉じる</button>
+            </div>
         </div>
     </div>
 
@@ -495,9 +515,15 @@
 
 
         let currentResource = '';
+        let formStartedAt = 0;
         function openModal(title, type) {
             document.getElementById('modalTitle').textContent = title;
             currentResource = type;
+            formStartedAt = Date.now();
+            var form = document.getElementById('downloadForm');
+            form.hidden = false;
+            document.getElementById('downloadThanks').hidden = true;
+            document.getElementById('downloadError').hidden = true;
             document.getElementById('downloadModal').classList.add('active');
             document.body.style.overflow = 'hidden';
         }
@@ -508,11 +534,59 @@
         function closeModalOnBg(e) {
             if (e.target === e.currentTarget) closeModal();
         }
-        function handleDownload(e) {
+        function showDownloadError(msg) {
+            var el = document.getElementById('downloadError');
+            el.textContent = msg;
+            el.hidden = false;
+        }
+        async function handleDownload(e) {
             e.preventDefault();
-            // In production, this would submit to a backend and redirect to the PDF
-            alert('ありがとうございます！ご入力のメールアドレスにダウンロードリンクをお送りしました。');
-            closeModal();
+            var form = e.target;
+            var btn = document.getElementById('downloadSubmit');
+            document.getElementById('downloadError').hidden = true;
+            var name = form.elements['name'].value.trim();
+            var email = form.elements['email'].value.trim();
+            if (!name) return showDownloadError('お名前を入力してください。');
+            if (!email || !form.elements['email'].checkValidity()) return showDownloadError('メールアドレスの形式を確認してください。');
+            if (!form.elements['consent'].checked) return showDownloadError('プライバシーポリシーへの同意が必要です。');
+            var payload = {
+                resource: currentResource,
+                name: name,
+                company: form.elements['company'].value.trim(),
+                email: email,
+                consent: form.elements['consent'].checked,
+                include_company_profile: form.elements['include_company_profile'].checked,
+                website: form.elements['website'].value,
+                form_started_at: formStartedAt,
+                page_url: location.href.split('#')[0],
+                referrer: document.referrer || ''
+            };
+            var label = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = '送信中…';
+            try {
+                var res = await fetch('/api/download-request', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                var data = {};
+                try { data = await res.json(); } catch (_) {}
+                if (res.ok && data.ok) {
+                    document.getElementById('downloadThanksEmail').textContent = email;
+                    form.hidden = true;
+                    document.getElementById('downloadThanks').hidden = false;
+                    form.reset();
+                } else {
+                    var fieldMsg = data.fields ? Object.values(data.fields).filter(function (m) { return typeof m === 'string' && /[ぁ-んァ-ン一-龥]/.test(m); })[0] : '';
+                    showDownloadError(fieldMsg || data.error || '送信できませんでした。時間をおいて再度お試しください。');
+                }
+            } catch (err) {
+                showDownloadError('通信エラーが発生しました。電波の良い環境で再度お試しください。');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = label;
+            }
         }
     </script>
     <script defer src="assets/js/main.js?v=55c03e63"></script>
