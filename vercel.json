@@ -128,6 +128,26 @@
       "permanent": true
     },
     {
+      "source": "/travel/guides",
+      "destination": "/travel/itinerary",
+      "permanent": true
+    },
+    {
+      "source": "/travel/en/guides",
+      "destination": "/travel/en/itinerary",
+      "permanent": true
+    },
+    {
+      "source": "/travel/ja/guides",
+      "destination": "/travel/ja/itinerary",
+      "permanent": true
+    },
+    {
+      "source": "/travel/zh-tw/guides",
+      "destination": "/travel/zh-tw/itinerary",
+      "permanent": true
+    },
+    {
       "source": "/travel/guides/:slug*",
       "destination": "/travel/itinerary/:slug*",
       "permanent": true
@@ -191,6 +211,91 @@
       "source": "/xiaohongshu-agency-comparison",
       "destination": "/blog/agency-checklist",
       "permanent": true
+    },
+    {
+      "source": "/en/red",
+      "destination": "/red",
+      "permanent": true
+    },
+    {
+      "source": "/cn/red",
+      "destination": "/red",
+      "permanent": true
+    },
+    {
+      "source": "/en/privacy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/cn/privacy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/en/terms",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/cn/terms",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/cn/faq",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/en/inbound-ai",
+      "destination": "/inbound-ai",
+      "permanent": true
+    },
+    {
+      "source": "/news-detail",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/news-detail.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/lp",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/lp.html",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/wechat-miniprogram",
+      "destination": "/miniprogram",
+      "permanent": true
+    },
+    {
+      "source": "/wechat-miniprogram.html",
+      "destination": "/miniprogram",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/winter",
+      "destination": "/blog/category/seasonal",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/hotel",
+      "destination": "/blog/xiaohongshu-hotel-marketing-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/calendar",
+      "destination": "/blog/inbound-calendar-2026",
+      "permanent": true
     }
   ],
   "headers": [
@@ -240,6 +345,48 @@
       "source": "/api/(.*)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/rss.xml",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/en/rss.xml",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/cn/rss.xml",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/blog/posts/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/en/blog/posts/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/cn/blog/posts/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
       ]
     },
     {
