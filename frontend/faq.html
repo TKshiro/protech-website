@@ -269,7 +269,7 @@
     <meta property="og:url" content="https://pro-tech.jp/faq">
     <meta property="og:locale" content="ja_JP">
     <meta property="og:image" content="https://pro-tech.jp/img/og-image.jpg">
-    <link rel="stylesheet" href="/assets/css/ux.css?v=eaecc775">
+    <link rel="stylesheet" href="/assets/css/ux.css?v=a3871ae2">
 </head>
 
 <body class="bg-[#f8f9fb] text-slate-900">
@@ -367,7 +367,7 @@
     </section>
 
     <!-- ═══════════════════════ CATEGORY TABS ═══════════════════════ -->
-    <section class="py-10 bg-white border-b border-slate-100 sticky top-20 z-30" id="faq-tabs">
+    <section class="py-10 bg-white border-b border-slate-100 sticky top-16 md:top-20 z-30" id="faq-tabs">
         <div class="max-w-5xl mx-auto px-8">
             <div class="cat-tabs">
                 <button class="cat-tab active" onclick="showCat('all', this)">すべて</button>
@@ -675,10 +675,27 @@
         function toggleFaq(btn) {
             const item = btn.closest('.faq-item');
             const wasOpen = item.classList.contains('open');
-            // Close all
-            document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
-            if (!wasOpen) item.classList.add('open');
+            document.querySelectorAll('.faq-item.open').forEach(el => {
+                el.classList.remove('open');
+                const q = el.querySelector('.faq-question');
+                if (q) q.setAttribute('aria-expanded', 'false');
+            });
+            if (!wasOpen) {
+                item.classList.add('open');
+                btn.setAttribute('aria-expanded', 'true');
+            }
         }
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.setAttribute('role', 'button');
+            btn.tabIndex = 0;
+            if (!btn.hasAttribute('aria-expanded')) btn.setAttribute('aria-expanded', 'false');
+            btn.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleFaq(btn);
+                }
+            });
+        });
 
         // Category filter
         function showCat(cat, btn) {

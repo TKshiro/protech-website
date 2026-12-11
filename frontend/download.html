@@ -116,7 +116,6 @@
         .modal-overlay {
             position: fixed; inset: 0; z-index: 1000;
             background: rgba(0,0,0,0.5);
-            backdrop-filter: blur(4px);
             display: flex; align-items: center; justify-content: center;
             padding: 20px;
             opacity: 0; pointer-events: none;
@@ -132,6 +131,9 @@
             box-shadow: 0 40px 80px rgba(0,0,0,0.2);
         }
         .modal-overlay.active .modal-box { transform: translateY(0); }
+        @media (max-width: 640px) {
+            .modal-box { padding: 28px 20px 24px; max-height: calc(100dvh - 40px); overflow: auto; }
+        }
 
         .form-input {
             width: 100%; padding: 14px 16px;
@@ -158,7 +160,7 @@
     <link href="assets/css/tailwind.css?v=0dcde9de" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="/assets/css/ux.css?v=eaecc775">
+    <link rel="stylesheet" href="/assets/css/ux.css?v=a3871ae2">
 </head>
 
 <body class="text-slate-900">
@@ -461,8 +463,8 @@
 
     <!-- ===== DOWNLOAD MODAL ===== -->
     <div class="modal-overlay" id="downloadModal" onclick="closeModalOnBg(event)">
-        <div class="modal-box">
-            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 transition text-slate-600 text-sm font-bold">✕</button>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" onclick="closeModal()" aria-label="閉じる" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 transition text-slate-600 text-sm font-bold">✕</button>
             <div class="mb-6">
                 <span class="text-xs font-bold text-coral tracking-widest uppercase">無料ダウンロード</span>
                 <h3 class="text-xl font-bold text-tech-blue mt-2 leading-tight" id="modalTitle">資料タイトル</h3>
@@ -495,19 +497,35 @@
 
 
         let currentResource = '';
+        let modalReturn = null;
         function openModal(title, type) {
             document.getElementById('modalTitle').textContent = title;
             currentResource = type;
-            document.getElementById('downloadModal').classList.add('active');
+            modalReturn = document.activeElement;
+            const modal = document.getElementById('downloadModal');
+            modal.classList.add('active');
             document.body.style.overflow = 'hidden';
+            const field = modal.querySelector('input');
+            if (field) field.focus();
         }
         function closeModal() {
-            document.getElementById('downloadModal').classList.remove('active');
+            const modal = document.getElementById('downloadModal');
+            if (!modal.classList.contains('active')) return;
+            modal.classList.remove('active');
             document.body.style.overflow = '';
+            if (modalReturn && modalReturn.focus) modalReturn.focus();
         }
         function closeModalOnBg(e) {
             if (e.target === e.currentTarget) closeModal();
         }
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('downloadModal');
+            if (!modal || !modal.classList.contains('active')) return;
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeModal();
+            }
+        });
         function handleDownload(e) {
             e.preventDefault();
             // In production, this would submit to a backend and redirect to the PDF

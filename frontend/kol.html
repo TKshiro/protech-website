@@ -102,7 +102,7 @@
   ]
 }
 </script>
-    <link rel="stylesheet" href="/assets/css/ux.css?v=eaecc775">
+    <link rel="stylesheet" href="/assets/css/ux.css?v=a3871ae2">
 </head>
 
 <body class="kol-page bg-white text-slate-900">
@@ -686,8 +686,25 @@
             border: 0;
         }
         @media (max-width: 767px) {
-            #kol-partners .kolp-profile { flex-wrap: wrap; align-items: flex-start; }
-            #kol-partners .kolp-out { margin-left: 72px; }
+            /* Grid, not a shrinkable flex row: Safari keeps the profile button
+               on the first line and collapses the name column to one character. */
+            #kol-partners .kolp-profile {
+                display: grid;
+                grid-template-columns: 56px minmax(0, 1fr);
+                align-items: start;
+                column-gap: 16px;
+                row-gap: 12px;
+            }
+            #kol-partners .kolp-avatar { grid-column: 1; grid-row: 1; }
+            #kol-partners .kolp-who { grid-column: 2; grid-row: 1; width: auto; }
+            #kol-partners .kolp-out {
+                grid-column: 2;
+                grid-row: 2;
+                margin-left: 0;
+                max-width: 100%;
+                justify-self: start;
+                white-space: normal;
+            }
             #kol-partners .kolp-feed {
                 display: flex;
                 gap: 12px;

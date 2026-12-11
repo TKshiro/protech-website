@@ -324,3 +324,103 @@ summary:focus-visible,
     animation: none !important;
   }
 }
+
+/*
+ * Pin the site header to the viewport.
+ * `position: fixed` without top uses the static position, so body padding
+ * (privacy, terms, tokushoho) or an in-flow skip link (pages without
+ * shared.css) leaves the bar floating over the article while content
+ * scrolls above it. backdrop-filter stays off the fixed box itself:
+ * Safari detaches fixed elements that also blur the backdrop.
+ */
+nav.glass-nav {
+  top: 0;
+  left: 0;
+  right: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+nav.glass-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.travel-page nav.glass-nav {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.skip-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  transform: translateY(-120%);
+  background: #001a33;
+  color: #fff;
+  padding: 8px 16px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Keyboard users can open hover menus on pages that do not load shared.css. */
+.group:focus-within .group-hover\:opacity-100 { opacity: 1; }
+.group:focus-within .group-hover\:visible { visibility: visible; }
+.group:focus-within .group-hover\:translate-y-0 { transform: translateY(0); }
+.group:focus-within .group-hover\:rotate-180 { transform: rotate(180deg); }
+
+/* The language menu's mt-2 sits outside the hover target, so the pointer
+   loses :hover in the gap and the menu closes. */
+nav .group > .absolute.top-full.mt-2 {
+  margin-top: 0;
+  padding-top: 0.5rem;
+}
+
+/* Draw the close icon on pages that do not load shared.css (travel). */
+.hamburger { position: relative; }
+.hamburger.active line { opacity: 0; }
+.hamburger.active::before,
+.hamburger.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 999px;
+}
+.hamburger.active::before { transform: translate(-50%, -50%) rotate(45deg); }
+.hamburger.active::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+/* A centered column taller than the screen clips its top and cannot scroll back. */
+#mobile-menu > .flex {
+  justify-content: flex-start;
+}
+
+@media (max-width: 640px) {
+  body:has(#protech-consult:not(.is-modal)) {
+    padding-bottom: 88px;
+  }
+}
+
+/* AOS fade-left/right starts 100px off to the side and widens the page
+   until the block scrolls into view. Keep the fade; drop the sideways offset. */
+[data-aos="fade-left"]:not(.aos-animate),
+[data-aos="fade-right"]:not(.aos-animate) {
+  transform: none;
+}
+
+.content-area,
+.blog-content {
+  overflow-wrap: anywhere;
+}
