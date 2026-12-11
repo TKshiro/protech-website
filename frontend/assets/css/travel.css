@@ -48,6 +48,7 @@ body.travel-page {
 .travel-shell {
     width: min(1180px, calc(100% - 40px));
     margin: 0 auto;
+    min-width: 0;
 }
 
 .travel-nav {
@@ -850,6 +851,7 @@ body.travel-page {
 
 .travel-table-wrap {
     overflow-x: auto;
+    max-width: 100%;
     margin: 24px 0 34px;
     border: 1px solid var(--travel-line);
     border-radius: 8px;
