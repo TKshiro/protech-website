@@ -45,19 +45,29 @@
     status.dataset.status = type;
   }
 
+  function readTravelSource() {
+    const querySource = new URLSearchParams(window.location.search).get('source');
+    if (querySource && querySource.trim()) return querySource.trim().slice(0, 500);
+    const hash = window.location.hash || '';
+    if (hash.startsWith('#inquiry?')) {
+      const hashSource = new URLSearchParams(hash.slice('#inquiry?'.length)).get('source');
+      if (hashSource && hashSource.trim()) return hashSource.trim().slice(0, 500);
+    }
+    return document.body.dataset.travelSource || 'travel_page';
+  }
+
   forms.forEach((form) => {
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const data = new FormData(form);
       const lang = getPageLanguage();
-      const params = (window.protechInquiryContext?.() || new URLSearchParams(window.location.search));
       const travel = {
         travel_date: data.get('date')?.toString().trim() || '',
         people: data.get('people')?.toString().trim() || '',
         language: data.get('language')?.toString().trim() || '',
         budget: data.get('budget')?.toString().trim() || '',
         service: data.get('service')?.toString().trim() || '',
-        source: params.get('source') || document.body.dataset.travelSource || 'travel_page',
+        source: readTravelSource(),
         page_url: window.location.href
       };
       const message = [
@@ -94,6 +104,9 @@
         });
         if (!response.ok) throw new Error('save');
         showStatus(form, 'success', labels.saved[lang]);
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'generate_lead', { source: travel.source });
+        }
         form.reset();
       } catch (_) {
         showStatus(form, 'error', labels.failed[lang]);

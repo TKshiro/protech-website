@@ -5,7 +5,7 @@ const { printReport, stampAssets, withAssetVersion } = require('./stamp-asset-ve
 const root = path.resolve(__dirname, '..');
 const outRoot = path.join(root, 'frontend', 'travel');
 const site = 'https://pro-tech.jp';
-const lastmod = '2026-06-20';
+const lastmod = '2026-12-11';
 
 function labelEnglishJaOnlyLinks(html) {
   const note = ' <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span>';
@@ -969,6 +969,7 @@ function navHtml(lang, isArticle, slug = '') {
   }
 
   const travelHighlight = 'text-emerald-700 font-bold';
+  const travelHome = isEn ? '/travel/en' : isJa ? '/travel/ja' : isZht ? '/travel/zh-tw' : '/travel';
 
   const articleUrls = {
     'zh-Hans': `/travel/itinerary/${slug}`,
@@ -1042,7 +1043,7 @@ function navHtml(lang, isArticle, slug = '') {
                             <a href="/miniprogram" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#07C160] transition-colors text-xs font-bold">${labels.miniprogram}</a>
                             <a href="/creative" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-violet-600 transition-colors text-xs font-bold">${labels.creative}</a>
                             <a href="/kol" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-amber-600 transition-colors text-xs font-bold">${labels.kol}</a>
-                            <a href="/travel/" class="px-4 py-2 hover:bg-gray-50 rounded-lg ${travelHighlight} transition-colors text-xs font-bold">${labels.travel}</a>
+                            <a href="${travelHome}" class="px-4 py-2 hover:bg-gray-50 rounded-lg ${travelHighlight} transition-colors text-xs font-bold">${labels.travel}</a>
                             <div class="h-px bg-gray-100 mx-2 my-1"></div>
                             <a href="/pricing" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-coral transition-colors text-xs font-bold">${labels.pricing}</a>
                         </div>
@@ -1076,7 +1077,7 @@ function navHtml(lang, isArticle, slug = '') {
                 <a href="/miniprogram" class="text-sm font-bold text-slate-500 hover:text-[#07C160]">${labels.miniprogram}</a>
                 <a href="/creative" class="text-sm font-bold text-slate-500 hover:text-violet-600">${labels.creative}</a>
                 <a href="/kol" class="text-sm font-bold text-slate-500 hover:text-amber-600">${labels.kol}</a>
-                <a href="/travel/" class="text-sm font-bold text-slate-600 hover:text-emerald-700">${labels.travel}</a>
+                <a href="${travelHome}" class="text-sm font-bold text-slate-600 hover:text-emerald-700">${labels.travel}</a>
                 <a href="/pricing" class="text-sm font-bold text-slate-500 hover:text-coral">${labels.pricing}</a>
             </div>
             <a href="${langPrefix}/company" class="text-lg font-bold text-slate-700">${labels.company}</a>
@@ -1415,7 +1416,7 @@ function articleHtml(lang, slug) {
             <h2>FAQ</h2>
             ${faq}
             <div class="travel-callout"><strong>${lang === 'en' ? 'For inquiry:' : lang === 'ja' ? '相談時に共有するとスムーズです：' : lang === 'zh-Hant' ? '諮詢時可以直接提供：' : '准备咨询时可以直接发给我们：'}</strong>${lang === 'en' ? ' Share your dates, group size, hotel location, budget, must-visit places and any senior or child traveler needs.' : lang === 'ja' ? '日程、人数、ホテル位置、予算、行きたい場所、子どもやシニア同行の有無をお知らせください。' : lang === 'zh-Hant' ? '出行日期、人數、酒店位置、預算、想去的點、是否有長輩或小孩同行。' : '出行日期、人数、酒店位置、预算、想去的点、是否有老人或小孩同行。'}</div>
-            <p><a class="travel-btn" href="${travelHomePath}#inquiry?source=${sourceParam}">${c.ctaPrefix}${d.cta}</a></p>
+            <p><a class="travel-btn" href="${travelHomePath}?source=${sourceParam}#inquiry">${c.ctaPrefix}${d.cta}</a></p>
         </main>
     </article>
     ${footerHtml(lang, true)}
