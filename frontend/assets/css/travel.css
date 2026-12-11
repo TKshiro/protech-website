@@ -45,6 +45,35 @@ body.travel-page {
     max-width: 100%;
 }
 
+.travel-figure {
+    margin: 8px 0 28px;
+}
+
+.travel-figure img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.travel-figure--map img {
+    width: auto;
+    max-width: min(100%, 440px);
+    margin-inline: auto;
+}
+
+.travel-figure figcaption {
+    margin-top: 10px;
+    color: var(--travel-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.travel-page-hero + .travel-section .travel-figure {
+    margin-top: 0;
+}
+
 .travel-shell {
     width: min(1180px, calc(100% - 40px));
     margin: 0 auto;
