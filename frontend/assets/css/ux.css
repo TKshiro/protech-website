@@ -424,3 +424,28 @@ nav .group > .absolute.top-full.mt-2 {
 .blog-content {
   overflow-wrap: anywhere;
 }
+
+[data-locale-switch="drawer"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  width: 100%;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+[data-locale-switch="drawer"] a {
+  color: #64748b;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+[data-locale-switch="drawer"] a[aria-current="page"] {
+  color: #001a33;
+}
