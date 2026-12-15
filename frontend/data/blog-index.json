@@ -3,11 +3,11 @@
   "pageSize": 12,
   "spotlight": {
     "title": "旬の特集",
-    "intro": "冬のイルミネーションを先頭に、紅葉の終盤と秋のガイドもこの欄にまとめています。",
+    "intro": "北海道の冬のモデルルートを先頭に、冬のイルミネーションと12月の紅葉ライトアップもこの欄にまとめています。",
     "slugs": [
+      "hokkaido-winter-model-course-2027",
       "illumination-2026-2027",
-      "koyo-lightup-december-2026",
-      "japan-autumn-spots-2026"
+      "koyo-lightup-december-2026"
     ]
   },
   "categories": [
@@ -210,6 +210,23 @@
     }
   ],
   "items": [
+    {
+      "slug": "hokkaido-winter-model-course-2027",
+      "kind": "post",
+      "url": "/blog/hokkaido-winter-model-course-2027",
+      "title": "北海道の冬旅行モデルコース｜札幌・小樽・登別と旭川の回り方",
+      "excerpt": "新千歳空港から札幌・小樽・登別・洞爺湖を回る冬のモデルコース。小樽雪あかりの路は2027年2月6日〜13日。旭山動物園の冬期開園と服装の注意を、2026年12月15日に公式サイトで確認した内容でまとめました。",
+      "image": "/assets/images/hokkaido-winter-model-course-2027-cover-640.webp",
+      "dateLabel": "2026.12.15",
+      "sortDate": "2026-12-15",
+      "category": "seasonal",
+      "tags": [
+        "tourism",
+        "winter",
+        "calendar",
+        "hotel"
+      ]
+    },
     {
       "slug": "spring-festival-2027-retail-hotel",
       "kind": "post",
