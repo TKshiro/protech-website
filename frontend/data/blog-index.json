@@ -211,6 +211,24 @@
   ],
   "items": [
     {
+      "slug": "inbound-november-2026-report",
+      "kind": "post",
+      "url": "/blog/inbound-november-2026-report",
+      "title": "訪日客2026年11月は362万人で同月最多｜市場別データ",
+      "excerpt": "JNTOが2026年12月16日に公表した11月の訪日外客数は362万3,300人（前年同月比3.0%増）で同月最多。韓国は単独市場初の累計1,000万人超、台湾など7市場も年間最高を更新。市場別データと春節2027の集客ポイントを整理しました。",
+      "image": "/assets/images/inbound-november-2026-report-cover.webp",
+      "dateLabel": "2026.12.21",
+      "sortDate": "2026-12-21",
+      "category": "market",
+      "tags": [
+        "data",
+        "inbound-trends",
+        "korea",
+        "china",
+        "taiwan"
+      ]
+    },
+    {
       "slug": "shirakawago-lightup-takayama-kanazawa-2027",
       "kind": "post",
       "url": "/blog/shirakawago-lightup-takayama-kanazawa-2027",
