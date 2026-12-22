@@ -1506,26 +1506,10 @@ const sitemapPath = path.join(root, 'frontend', 'sitemap.xml');
 let sitemap = fs.readFileSync(sitemapPath, 'utf8');
 const start = '  <!-- TRAVEL_GUIDES_I18N_START -->';
 const end = '  <!-- TRAVEL_GUIDES_I18N_END -->';
-const urlEntries = [];
-const guideSlugs = ['', ...Object.keys(articles)];
-for (const slug of guideSlugs) {
-  for (const lang of langOrder) {
-    urlEntries.push(`  <url>
-    <loc>${urlFor(lang, slug)}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${slug ? '0.6' : '0.7'}</priority>
-${langOrder.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${urlFor(l, slug)}" />`).join('\n')}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor('zh-Hans', slug)}" />
-  </url>`);
-  }
-}
-const block = `${start}\n${urlEntries.join('\n\n')}\n${end}`;
 if (sitemap.includes(start) && sitemap.includes(end)) {
-  sitemap = sitemap.replace(new RegExp(`${start}[\\s\\S]*?${end}`), block);
-} else {
-  sitemap = sitemap.replace('</urlset>', `${block}\n</urlset>`);
+  sitemap = sitemap.replace(new RegExp(`\\n?${start}[\\s\\S]*?${end}\\n?`), '\n');
 }
+sitemap = sitemap.replace(/\n  <url>\n    <loc>https:\/\/pro-tech\.jp\/travel(?:\/[^<]*)?<\/loc>[\s\S]*?<\/url>/g, '');
 fs.writeFileSync(sitemapPath, sitemap);
 
 console.log('Generated travel guide pages:', langOrder.length * (Object.keys(articles).length + 1));

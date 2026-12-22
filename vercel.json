@@ -23,6 +23,41 @@
   },
   "redirects": [
     {
+      "source": "/travel",
+      "destination": "https://travel.pro-tech.jp/",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/",
+      "destination": "https://travel.pro-tech.jp/",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/guides",
+      "destination": "https://travel.pro-tech.jp/itinerary",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/guides/:path*",
+      "destination": "https://travel.pro-tech.jp/itinerary/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/:locale(zh-tw|en|ja)/guides",
+      "destination": "https://travel.pro-tech.jp/:locale/itinerary",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/:locale(zh-tw|en|ja)/guides/:path*",
+      "destination": "https://travel.pro-tech.jp/:locale/itinerary/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel/:path*",
+      "destination": "https://travel.pro-tech.jp/:path*",
+      "statusCode": 301
+    },
+    {
       "source": "/blog/kol-koc-meaning-fee-2026",
       "destination": "/blog/kol-koc-guide",
       "permanent": true
@@ -125,46 +160,6 @@
     {
       "source": "/blog/inbound-sns-strategy-2026",
       "destination": "/blog/china-sns-inbound-guide",
-      "permanent": true
-    },
-    {
-      "source": "/travel/guides",
-      "destination": "/travel/itinerary",
-      "permanent": true
-    },
-    {
-      "source": "/travel/en/guides",
-      "destination": "/travel/en/itinerary",
-      "permanent": true
-    },
-    {
-      "source": "/travel/ja/guides",
-      "destination": "/travel/ja/itinerary",
-      "permanent": true
-    },
-    {
-      "source": "/travel/zh-tw/guides",
-      "destination": "/travel/zh-tw/itinerary",
-      "permanent": true
-    },
-    {
-      "source": "/travel/guides/:slug*",
-      "destination": "/travel/itinerary/:slug*",
-      "permanent": true
-    },
-    {
-      "source": "/travel/en/guides/:slug*",
-      "destination": "/travel/en/itinerary/:slug*",
-      "permanent": true
-    },
-    {
-      "source": "/travel/ja/guides/:slug*",
-      "destination": "/travel/ja/itinerary/:slug*",
-      "permanent": true
-    },
-    {
-      "source": "/travel/zh-tw/guides/:slug*",
-      "destination": "/travel/zh-tw/itinerary/:slug*",
       "permanent": true
     },
     {
