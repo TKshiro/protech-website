@@ -675,10 +675,10 @@ const BLOG_I18N = {
         },
         listing: {
             title: 'Blog - PROTECH Inc.',
-            description: 'PROTECH Blog. We deliver the latest information and insights on Xiaohongshu marketing, web development, and digital strategy.',
+            description: 'PROTECH Blog. Articles on Xiaohongshu, Dianping, and inbound marketing for businesses in Japan.',
             heading: 'Insights & Knowledge',
             kicker: 'BLOG',
-            subheading: 'Marketing & Development Insights',
+            subheading: 'China SNS & Inbound Marketing Insights',
             all: 'All',
             readMore: 'Read More'
         },
@@ -720,7 +720,7 @@ const BLOG_I18N = {
             description: 'PROTECH博客整理小红书营销、大众点评与访日集客文章，供关注日本市场与中国SNS运营的读者参考，欢迎阅读。',
             heading: '博客',
             kicker: '博客',
-            subheading: '小红书营销、访日集客与技术开发的专业内容',
+            subheading: '小红书营销、大众点评与访日集客的专业内容',
             all: '全部',
             readMore: '阅读全文'
         },
