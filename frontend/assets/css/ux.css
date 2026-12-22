@@ -79,6 +79,45 @@ summary:focus-visible,
   opacity: 1;
 }
 
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.nav-download-link {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+/* Japanese desktop header: even gaps that stay on one line with the download CTA.
+   Tailwind v4 space-x-* uses margin-inline-end, so those margins are cleared and
+   gap is the single source of spacing on every Japanese page, including scroll. */
+@media (min-width: 768px) {
+  nav .ja-nav-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    column-gap: 1.25rem;
+    row-gap: 0;
+  }
+
+  nav .ja-nav-row > :not(:last-child) {
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+  }
+
+  nav .ja-nav-row > * {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
 .inquiry-grid {
   display: grid;
   grid-template-columns: 1fr;

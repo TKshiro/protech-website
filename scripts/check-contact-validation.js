@@ -108,6 +108,13 @@ async function expectStatus(body, status) {
   await handler({ method: 'POST', headers: {}, body: '{not json' }, stringRes);
   assert.strictEqual(stringRes.statusCode, 400);
 
+  const honeypotRes = await expectStatus(validBody({ website: 'https://spam.example' }), 200);
+  assert.strictEqual(honeypotRes.body && honeypotRes.body.success, true);
+  const companyUrlRes = await expectStatus(validBody({ company_url: 'https://spam.example' }), 200);
+  assert.strictEqual(companyUrlRes.body && companyUrlRes.body.success, true);
+  const emptyTrap = validateContactPayload(validBody({ website: '' }));
+  assert.strictEqual(emptyTrap.ok, true);
+
   const checked = validateContactPayload(validBody());
   assert.strictEqual(checked.ok, true, 'valid JP contact payload must be accepted');
   const en = validateContactPayload(validBody({
