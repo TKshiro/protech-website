@@ -4,6 +4,21 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const examples = require('./redirect-examples.json');
 const canonical = url => new URL(url).href;
+const requiredTravelRedirects = [
+ {source:'/travel', destination:'https://travel.pro-tech.jp/'},
+ {source:'/travel/', destination:'https://travel.pro-tech.jp/'},
+ {source:'/travel/guides', destination:'https://travel.pro-tech.jp/itinerary'},
+ {source:'/travel/guides/:path*', destination:'https://travel.pro-tech.jp/itinerary/:path*'},
+ {source:'/travel/:locale(zh-tw|en|ja)/guides', destination:'https://travel.pro-tech.jp/:locale/itinerary'},
+ {source:'/travel/:locale(zh-tw|en|ja)/guides/:path*', destination:'https://travel.pro-tech.jp/:locale/itinerary/:path*'},
+ {source:'/travel/:path*', destination:'https://travel.pro-tech.jp/:path*'}
+];
+function isTravelSource(source) {
+ return source === '/travel' || source === '/travel/' || source.startsWith('/travel/');
+}
+function isExternalDestination(destination) {
+ return /^https?:\/\//i.test(destination);
+}
 async function inspect(example) {
  let url=example.url, hops=0;
  while(hops <= example.maxRedirects) {
@@ -40,7 +55,16 @@ async function inspect(example) {
   const slugs = fs.existsSync(dir) ? fs.readdirSync(dir).filter(name => fs.existsSync(path.join(dir,name,'index.html'))) : [];
   return [{source:srcBase,destination:destBase,permanent:rule.permanent}].concat(slugs.map(slug => ({source:srcBase+'/'+slug,destination:destBase+'/'+slug,permanent:rule.permanent})));
  }
- const concreteRedirects = config.redirects.flatMap(expandRule);
+ for (const expected of requiredTravelRedirects) {
+  const rule = config.redirects.find(item => item.source === expected.source);
+  assert(rule, expected.source);
+  assert.equal(rule.destination, expected.destination, expected.source);
+  assert.equal(rule.statusCode, 301, expected.source);
+  assert.equal(rule.permanent, undefined, expected.source);
+ }
+ assert(!config.redirects.some(rule => isTravelSource(rule.source) && !isExternalDestination(rule.destination)), 'internal /travel redirect remains');
+ assert(!config.rewrites.some(rule => isTravelSource(rule.source)), 'travel rewrite would shadow redirects');
+ const concreteRedirects = config.redirects.filter(rule => !isTravelSource(rule.source)).flatMap(expandRule);
  for (const rule of concreteRedirects) {
   assert.equal(rule.permanent,true,rule.source);assert.notEqual(rule.source,rule.destination);
   assert(destinationExists(rule.destination),rule.destination);
@@ -49,13 +73,32 @@ async function inspect(example) {
  for(const m of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
   const u=new URL(m[1]);assert.equal(u.origin,'https://pro-tech.jp');
   assert(!u.pathname.endsWith('.html'));assert(u.pathname==='/'||!u.pathname.endsWith('/'));
+  assert(!isTravelSource(u.pathname), u.pathname);
   assert(!config.redirects.some(r=>r.source===u.pathname));
  }
  if(process.argv.includes('--live')) {
   const results=[];
   for(let i=0;i<examples.length;i+=5)results.push(...await Promise.all(examples.slice(i,i+5).map(inspect)));
   for(const rule of concreteRedirects)await inspect({url:'https://pro-tech.jp'+rule.source,target:'https://pro-tech.jp'+rule.destination,maxRedirects:1});
+  const travelLive = [
+   ['/travel','https://travel.pro-tech.jp/'],
+   ['/travel/','https://travel.pro-tech.jp/'],
+   ['/travel/guides','https://travel.pro-tech.jp/itinerary'],
+   ['/travel/guides/tokyo-fuji-private-car','https://travel.pro-tech.jp/itinerary/tokyo-fuji-private-car'],
+   ['/travel/en/guides','https://travel.pro-tech.jp/en/itinerary'],
+   ['/travel/ja/guides/onsen-ryokan-booking','https://travel.pro-tech.jp/ja/itinerary/onsen-ryokan-booking'],
+   ['/travel/zh-tw/guides','https://travel.pro-tech.jp/zh-tw/itinerary'],
+   ['/travel/itinerary','https://travel.pro-tech.jp/itinerary'],
+   ['/travel/ja','https://travel.pro-tech.jp/ja']
+  ];
+  for (const [from, to] of travelLive) {
+   const response = await fetch('https://pro-tech.jp'+from,{redirect:'manual',signal:AbortSignal.timeout(20000)});
+   assert.equal(response.status,301,from);
+   assert.equal(canonical(new URL(response.headers.get('location'), 'https://pro-tech.jp'+from).href), canonical(to), from);
+   await response.body.cancel();
+   await inspect({url:'https://pro-tech.jp'+from,target:to,maxRedirects:2});
+  }
   console.log(JSON.stringify(results,null,2));
  }
- console.log('PASS: redirect rules and sitemap'+(process.argv.includes('--live')?'; 25 reported URLs and all configured redirects reach canonical HTTP 200 pages.':'.'));
+ console.log('PASS: redirect rules and sitemap'+(process.argv.includes('--live')?'; reported URLs, configured redirects, and /travel 301s reach canonical HTTP 200 pages.':'.'));
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -196,7 +196,7 @@ function getNavHTML(lang, isListing, postSlug = '', availableLangs = { ja: true 
     const companyClass = normalClass;
     const casesClass = normalClass;
     
-    const travelHref = lang === 'en' ? '/travel/en' : '/travel';
+    const travelHref = lang === 'en' ? 'https://travel.pro-tech.jp/en' : 'https://travel.pro-tech.jp/';
     const travelItem = (lang === 'en' || lang === 'cn') 
         ? `<a href="${travelHref}" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-emerald-700 transition-colors text-xs font-bold">${t.travel}</a>`
         : '';
@@ -395,7 +395,7 @@ function getFooterHTML(lang) {
                         <li><a href="/miniprogram" class="hover:text-coral transition">WeChat Mini-Program Dev</a></li>
                         <li><a href="/creative" class="hover:text-coral transition">Chinese Creative Production</a></li>
                         <li><a href="/kol" class="hover:text-coral transition">KOL/KOC Promotion</a></li>
-                        <li><a href="/travel/en" class="hover:text-coral transition">Multilingual Custom Japan Travel</a></li>
+                        <li><a href="https://travel.pro-tech.jp/en" class="hover:text-coral transition">Multilingual Custom Japan Travel</a></li>
                         <li><a href="/pricing" class="hover:text-coral transition">Pricing Plans</a></li>
                         <li><a href="/en/services" class="hover:text-coral transition">All Services</a></li>
                     </ul>
@@ -443,7 +443,7 @@ function getFooterHTML(lang) {
                         <li><a href="/miniprogram" class="hover:text-coral transition">WeChat 小程序开发</a></li>
                         <li><a href="/creative" class="hover:text-coral transition">中文内容与视觉制作</a></li>
                         <li><a href="/kol" class="hover:text-coral transition">KOL / KOC 网红营销</a></li>
-                        <li><a href="/travel" class="hover:text-coral transition">日本多语言定制旅行</a></li>
+                        <li><a href="https://travel.pro-tech.jp/" class="hover:text-coral transition">日本多语言定制旅行</a></li>
                         <li><a href="/pricing" class="hover:text-coral transition">价格方案</a></li>
                         <li><a href="/cn/services" class="hover:text-coral transition">全部服务</a></li>
                     </ul>
