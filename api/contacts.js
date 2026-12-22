@@ -29,6 +29,13 @@ module.exports = async (req, res) => {
         });
       }
     }
+    if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
+      const honeypot = [payload.website, payload.company_url]
+        .some((value) => typeof value === 'string' && value.trim());
+      if (honeypot) {
+        return res.status(200).json({ success: true });
+      }
+    }
     const validation = validateContactPayload(payload);
     if (!validation.ok) {
       return res.status(400).json({ error: validation.error, fields: validation.fields });

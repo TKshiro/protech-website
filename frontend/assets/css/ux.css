@@ -79,6 +79,32 @@ summary:focus-visible,
   opacity: 1;
 }
 
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.nav-download-link {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+@media (min-width: 768px) {
+  .ja-nav-row {
+    column-gap: 1.15rem;
+  }
+
+  .ja-nav-row > :not(:last-child) {
+    margin-inline-end: 0;
+  }
+}
+
 .inquiry-grid {
   display: grid;
   grid-template-columns: 1fr;
