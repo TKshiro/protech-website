@@ -44,10 +44,24 @@
             background-repeat: repeat;
         }
 
-        input:focus, textarea:focus, select:focus {
+        #contactForm input[type="text"],
+        #contactForm input[type="email"],
+        #contactForm input[type="tel"],
+        #contactForm textarea,
+        #contactForm select {
+            background-color: #f8fafc;
+            border: 1px solid #94a3b8;
+            color: #0f172a;
+        }
+
+        #contactForm input[type="text"]:focus,
+        #contactForm input[type="email"]:focus,
+        #contactForm input[type="tel"]:focus,
+        #contactForm textarea:focus,
+        #contactForm select:focus {
             border-color: var(--coral);
             outline: none;
-            box-shadow: 0 0 0 2px rgba(232, 107, 122, 0.2);
+            box-shadow: 0 0 0 3px rgba(180, 73, 90, 0.28);
         }
     </style>
     <link href="/assets/css/tailwind.css?v=0dcde9de" rel="stylesheet">
@@ -214,31 +228,35 @@
                 <div class="lg:col-span-7">
                     <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 md:p-12">
                         <form id="contactForm" class="space-y-6" novalidate data-contact-form data-thanks="/cn/contact/thanks" data-label-send="提交内容" data-label-sending="提交中..." data-error-name="请输入您的姓名。" data-error-email="请输入有效的电子邮件地址。" data-error-message="请输入咨询内容。" data-error-send="提交失败，请稍后再试。">
+                            <div class="hp-field" aria-hidden="true">
+                                <label for="website">Website</label>
+                                <input type="text" id="website" name="website" value="" tabindex="-1" autocomplete="off">
+                            </div>
                             <fieldset>
                                 <legend class="block text-xs font-bold text-tech-blue mb-3 tracking-widest">咨询类型（选填）</legend>
-                                <div class="inquiry-grid"><label class="inquiry-card"><input type="radio" name="inquiry_type" value="red_marketing"><span>小红书 (RED) 整合营销</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="web_development"><span>官网落地页与移动端开发</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="ui_ux_design"><span>UI / UX 界面设计</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="consultation"><span>服务整体咨询</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="estimate"><span>报价评估请求</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="other"><span>其他咨询</span></label></div>
+                                <div class="inquiry-grid"><label class="inquiry-card"><input type="radio" name="inquiry_type" value="dianping_ops"><span>大众点评（刊登・运营代运营）</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="red_ops"><span>小红书 / RED 运营代运营</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="wechat_miniprogram"><span>微信 / 小程序</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="douyin_kol"><span>抖音 / KOL</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="consultation"><span>入境策略 / 咨询</span></label></div>
                             </fieldset>
                             <div>
                                 <label for="name" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">您的姓名 *</label>
-                                <input type="text" id="name" name="name" required autocomplete="name" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
+                                <input type="text" id="name" name="name" required autocomplete="name" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
                                 <p class="field-error" data-error-for="name" hidden></p>
                             </div>
                             <div>
                                 <label for="email" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">电子邮件 *</label>
-                                <input type="email" id="email" name="email" required autocomplete="email" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
+                                <input type="email" id="email" name="email" required autocomplete="email" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
                                 <p class="field-error" data-error-for="email" hidden></p>
                             </div>
                             <div>
                                 <label for="messenger" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">WeChat / WhatsApp / LINE（选填）</label>
-                                <input type="text" id="messenger" name="messenger" maxlength="80" autocomplete="off" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm" placeholder="例如：LINE ID / 微信 ID / WhatsApp 号码">
+                                <input type="text" id="messenger" name="messenger" maxlength="80" autocomplete="off" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm" placeholder="例如：LINE ID / 微信 ID / WhatsApp 号码">
                             </div>
                             <div>
                                 <label for="company" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">公司（选填）</label>
-                                <input type="text" id="company" name="company" autocomplete="organization" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
+                                <input type="text" id="company" name="company" autocomplete="organization" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
                             </div>
                             <div>
                                 <label for="message" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">咨询详情 *</label>
-                                <textarea id="message" name="message" rows="6" required class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm resize-none" placeholder="请输入具体的咨询与合作诉求"></textarea>
+                                <textarea id="message" name="message" rows="6" required class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm resize-none" placeholder="请输入具体的咨询与合作诉求"></textarea>
                                 <p class="field-error" data-error-for="message" hidden></p>
                             </div>
                             <details class="optional-details">
@@ -246,15 +264,15 @@
                                 <div class="space-y-6">
                                     <div>
                                         <label for="phone" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">电话号码</label>
-                                        <input type="tel" id="phone" name="phone" autocomplete="tel" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm" placeholder="03-1234-5678">
+                                        <input type="tel" id="phone" name="phone" autocomplete="tel" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm" placeholder="03-1234-5678">
                                     </div>
                                     <div>
                                         <label for="budget" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">预估预算</label>
-                                        <select id="budget" name="budget" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm"><option value="">请选择</option><option value="under_500k">50万日元以下</option><option value="500k_1m">50万〜100万日元</option><option value="1m_3m">100万〜300万日元</option><option value="3m_5m">300万〜500万日元</option><option value="over_5m">500万日元以上</option><option value="undecided">未定 / 需商讨</option></select>
+                                        <select id="budget" name="budget" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm"><option value="">请选择</option><option value="monthly_5_15">月费5万〜15万日元（不含税）</option><option value="monthly_15_30">月费15万〜30万日元（不含税）</option><option value="monthly_30_plus">月费30万日元以上（不含税）</option><option value="spot">单次制作</option><option value="undecided">未定 / 先咨询</option></select>
                                     </div>
                                     <div>
                                         <label for="referral_source" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">您是如何得知 PROTECH 的？</label>
-                                        <select id="referral_source" name="referral_source" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm"><option value="">请选择</option><option value="web_search">搜索引擎</option><option value="sns">社交媒体 (小红书、X、Instagram等)</option><option value="referral">朋友介绍</option><option value="event">行业展会/宣讲会</option><option value="media">新闻媒体/行业报道</option><option value="other">其他</option></select>
+                                        <select id="referral_source" name="referral_source" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm"><option value="">请选择</option><option value="web_search">搜索引擎</option><option value="sns">社交媒体 (小红书、X、Instagram等)</option><option value="referral">朋友介绍</option><option value="event">行业展会/宣讲会</option><option value="media">新闻媒体/行业报道</option><option value="other">其他</option></select>
                                     </div>
                                 </div>
                             </details>

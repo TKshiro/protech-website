@@ -44,10 +44,24 @@
             background-repeat: repeat;
         }
 
-        input:focus, textarea:focus, select:focus {
+        #contactForm input[type="text"],
+        #contactForm input[type="email"],
+        #contactForm input[type="tel"],
+        #contactForm textarea,
+        #contactForm select {
+            background-color: #f8fafc;
+            border: 1px solid #94a3b8;
+            color: #0f172a;
+        }
+
+        #contactForm input[type="text"]:focus,
+        #contactForm input[type="email"]:focus,
+        #contactForm input[type="tel"]:focus,
+        #contactForm textarea:focus,
+        #contactForm select:focus {
             border-color: var(--coral);
             outline: none;
-            box-shadow: 0 0 0 2px rgba(232, 107, 122, 0.2);
+            box-shadow: 0 0 0 3px rgba(180, 73, 90, 0.28);
         }
     </style>
     <link href="assets/css/tailwind.css?v=0dcde9de" rel="stylesheet">
@@ -244,25 +258,25 @@
                             </fieldset>
                             <div>
                                 <label for="name" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">お名前 *</label>
-                                <input type="text" id="name" name="name" required autocomplete="name" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
+                                <input type="text" id="name" name="name" required autocomplete="name" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
                                 <p class="field-error" data-error-for="name" hidden></p>
                             </div>
                             <div>
                                 <label for="email" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">メールアドレス *</label>
-                                <input type="email" id="email" name="email" required autocomplete="email" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
+                                <input type="email" id="email" name="email" required autocomplete="email" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
                                 <p class="field-error" data-error-for="email" hidden></p>
                             </div>
                             <div>
                                 <label for="messenger" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">WeChat / WhatsApp / LINE（任意）</label>
-                                <input type="text" id="messenger" name="messenger" maxlength="80" autocomplete="off" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm" placeholder="例：LINE ID / WeChat ID / WhatsApp番号">
+                                <input type="text" id="messenger" name="messenger" maxlength="80" autocomplete="off" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm" placeholder="例：LINE ID / WeChat ID / WhatsApp番号">
                             </div>
                             <div>
                                 <label for="company" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">会社名（任意）</label>
-                                <input type="text" id="company" name="company" autocomplete="organization" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
+                                <input type="text" id="company" name="company" autocomplete="organization" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
                             </div>
                             <div>
                                 <label for="message" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">お問い合わせ内容 *</label>
-                                <textarea id="message" name="message" rows="6" required class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm resize-none" placeholder="具体的なご相談内容をご記入ください"></textarea>
+                                <textarea id="message" name="message" rows="6" required class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm resize-none" placeholder="具体的なご相談内容をご記入ください"></textarea>
                                 <p class="field-error" data-error-for="message" hidden></p>
                             </div>
                             <details class="optional-details">
@@ -270,15 +284,15 @@
                                 <div class="space-y-6">
                                     <div>
                                         <label for="phone" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">電話番号</label>
-                                        <input type="tel" id="phone" name="phone" autocomplete="tel" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm" placeholder="03-1234-5678">
+                                        <input type="tel" id="phone" name="phone" autocomplete="tel" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm" placeholder="03-1234-5678">
                                     </div>
                                     <div>
                                         <label for="budget" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">ご予算</label>
-                                        <select id="budget" name="budget" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm"><option value="">選択してください</option><option value="monthly_5_15">月額5〜15万円</option><option value="monthly_15_30">月額15〜30万円</option><option value="monthly_30_plus">月額30万円以上</option><option value="spot">スポット制作・開発</option><option value="undecided">未定・まずは相談したい</option></select>
+                                        <select id="budget" name="budget" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm"><option value="">選択してください</option><option value="monthly_5_15">月額5〜15万円</option><option value="monthly_15_30">月額15〜30万円</option><option value="monthly_30_plus">月額30万円以上</option><option value="spot">スポット制作・開発</option><option value="undecided">未定・まずは相談したい</option></select>
                                     </div>
                                     <div>
                                         <label for="referral_source" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">PROTECHを知ったきっかけ</label>
-                                        <select id="referral_source" name="referral_source" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm"><option value="">選択してください</option><option value="web_search">Web検索</option><option value="sns">SNS（小紅書・X・Instagram等）</option><option value="referral">知人の紹介</option><option value="event">イベント・セミナー</option><option value="media">メディア・記事</option><option value="other">その他</option></select>
+                                        <select id="referral_source" name="referral_source" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm"><option value="">選択してください</option><option value="web_search">Web検索</option><option value="sns">SNS（小紅書・X・Instagram等）</option><option value="referral">知人の紹介</option><option value="event">イベント・セミナー</option><option value="media">メディア・記事</option><option value="other">その他</option></select>
                                     </div>
                                 </div>
                             </details>
