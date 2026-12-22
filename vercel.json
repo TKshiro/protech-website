@@ -2,6 +2,7 @@
   "outputDirectory": "frontend",
   "cleanUrls": true,
   "trailingSlash": false,
+  "bulkRedirectsPath": "redirects/travel.json",
   "proxy": {
     "entrypoint": "proxy.js",
     "matcher": ["/blog"]

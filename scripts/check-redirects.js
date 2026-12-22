@@ -64,6 +64,9 @@ async function inspect(example) {
  }
  assert(!config.redirects.some(rule => isTravelSource(rule.source) && !isExternalDestination(rule.destination)), 'internal /travel redirect remains');
  assert(!config.rewrites.some(rule => isTravelSource(rule.source)), 'travel rewrite would shadow redirects');
+ assert.equal(config.bulkRedirectsPath, 'redirects/travel.json');
+ const bulkRedirects = JSON.parse(fs.readFileSync(path.join(root, config.bulkRedirectsPath), 'utf8'));
+ assert(bulkRedirects.some(rule => rule.source === '/travel/' && rule.destination === 'https://travel.pro-tech.jp/' && rule.statusCode === 301 && rule.preserveQueryParams === true), '/travel/ bulk 301');
  const concreteRedirects = config.redirects.filter(rule => !isTravelSource(rule.source)).flatMap(expandRule);
  for (const rule of concreteRedirects) {
   assert.equal(rule.permanent,true,rule.source);assert.notEqual(rule.source,rule.destination);
@@ -96,7 +99,7 @@ async function inspect(example) {
    assert.equal(response.status,301,from);
    assert.equal(canonical(new URL(response.headers.get('location'), 'https://pro-tech.jp'+from).href), canonical(to), from);
    await response.body.cancel();
-   await inspect({url:'https://pro-tech.jp'+from,target:to,maxRedirects:2});
+   await inspect({url:'https://pro-tech.jp'+from,target:to,maxRedirects:from.endsWith('/')?2:1});
   }
   console.log(JSON.stringify(results,null,2));
  }

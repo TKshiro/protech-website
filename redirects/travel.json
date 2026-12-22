@@ -1,0 +1,8 @@
+[
+  {
+    "source": "/travel/",
+    "destination": "https://travel.pro-tech.jp/",
+    "statusCode": 301,
+    "preserveQueryParams": true
+  }
+]
