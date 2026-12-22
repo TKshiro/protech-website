@@ -404,7 +404,7 @@ function renderBlog(context, chrome) {
         .slice(0, 10);
 
     const tabs = [`<a href="/blog" role="tab" aria-selected="true" data-category="all" class="category-tab shrink-0 whitespace-nowrap rounded-full border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600">すべて <span class="ml-1 text-xs opacity-90">${items.length}</span></a>`]
-        .concat(categories.map((category) => {
+        .concat(categories.filter((category) => (context.categoryCounts[category.id] || 0) > 0).map((category) => {
             const count = context.categoryCounts[category.id] || 0;
             return `<a href="${esc(category.path)}" role="tab" aria-selected="false" data-category="${esc(category.id)}" class="category-tab shrink-0 whitespace-nowrap rounded-full border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600">${esc(category.label)} <span class="ml-1 text-xs opacity-90">${count}</span></a>`;
         })).join('');
@@ -506,7 +506,10 @@ function renderHub(page, items, context, chrome) {
     const pageSize = context.data.pageSize || 12;
     const cards = sorted.map((item, index) => cardHtml(item, { ...context, hubCard: true }, index >= pageSize)).join('\n');
     const more = sorted.length > pageSize ? '<div class="mt-8 text-center"><button id="hub-more" type="button" class="btn-coral rounded-full px-6 py-3 text-sm font-bold">もっと見る</button></div>' : '';
-    const categoryLinks = context.categories.map((category) => {
+    const categoryLinks = context.categories.filter((category) => {
+        const current = page.kind === 'category' && category.id === page.id;
+        return current || (context.categoryCounts[category.id] || 0) > 0;
+    }).map((category) => {
         const current = page.kind === 'category' && category.id === page.id;
         return current
             ? `<span class="font-bold text-tech-blue" aria-current="page">${esc(category.label)}</span>`

@@ -717,7 +717,7 @@ const BLOG_I18N = {
         },
         listing: {
             title: '博客 - PROTECH 株式会社',
-            description: 'PROTECH博客整理小红书营销、网页开发与数字战略文章，供关注日本市场与访日集客的读者参考，欢迎阅读。',
+            description: 'PROTECH博客整理小红书营销、大众点评与访日集客文章，供关注日本市场与中国SNS运营的读者参考，欢迎阅读。',
             heading: '博客',
             kicker: '博客',
             subheading: '小红书营销、访日集客与技术开发的专业内容',
