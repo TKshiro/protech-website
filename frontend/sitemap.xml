@@ -366,22 +366,8 @@
   </url>
 
   <url>
-    <loc>https://pro-tech.jp/blog/shirakawago-lightup-takayama-kanazawa-2027</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
     <loc>https://pro-tech.jp/blog/chinese-visitors-buy-spring-festival-2027</loc>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/blog/hokkaido-winter-model-course-2027</loc>
-    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -394,22 +380,8 @@
   </url>
 
   <url>
-    <loc>https://pro-tech.jp/blog/izu-ume-kawazu-sakura-2027</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
     <loc>https://pro-tech.jp/blog/restaurant-inbound-new-year-checklist-2027</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/blog/sapporo-snow-festival-2027</loc>
-    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -422,36 +394,8 @@
   </url>
 
   <url>
-    <loc>https://pro-tech.jp/blog/japan-new-year-travel-2026-2027</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/blog/winter-onsen-guide-2026-2027</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/blog/japan-christmas-market-2026</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
     <loc>https://pro-tech.jp/blog/inbound-october-2026-report</loc>
     <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/blog/ski-resort-opening-2026-2027</loc>
-    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -468,119 +412,6 @@
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/blog/illumination-2026-2027</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/blog/koyo-lightup-december-2026</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/blog/japan-autumn-spots-2026</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-      <xhtml:link rel="alternate" hreflang="ja" href="https://pro-tech.jp/blog/japan-autumn-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pro-tech.jp/en/blog/japan-autumn-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pro-tech.jp/cn/blog/japan-autumn-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pro-tech.jp/blog/japan-autumn-spots-2026" />
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/en/blog/japan-autumn-spots-2026</loc>
-    <lastmod>2026-08-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-      <xhtml:link rel="alternate" hreflang="ja" href="https://pro-tech.jp/blog/japan-autumn-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pro-tech.jp/en/blog/japan-autumn-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pro-tech.jp/cn/blog/japan-autumn-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pro-tech.jp/blog/japan-autumn-spots-2026" />
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/cn/blog/japan-autumn-spots-2026</loc>
-    <lastmod>2026-08-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-      <xhtml:link rel="alternate" hreflang="ja" href="https://pro-tech.jp/blog/japan-autumn-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pro-tech.jp/en/blog/japan-autumn-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pro-tech.jp/cn/blog/japan-autumn-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pro-tech.jp/blog/japan-autumn-spots-2026" />
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/blog/japan-hanabi-guide-2026</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-      <xhtml:link rel="alternate" hreflang="ja" href="https://pro-tech.jp/blog/japan-hanabi-guide-2026" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pro-tech.jp/en/blog/japan-hanabi-guide-2026" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pro-tech.jp/cn/blog/japan-hanabi-guide-2026" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pro-tech.jp/blog/japan-hanabi-guide-2026" />
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/en/blog/japan-hanabi-guide-2026</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-      <xhtml:link rel="alternate" hreflang="ja" href="https://pro-tech.jp/blog/japan-hanabi-guide-2026" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pro-tech.jp/en/blog/japan-hanabi-guide-2026" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pro-tech.jp/cn/blog/japan-hanabi-guide-2026" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pro-tech.jp/blog/japan-hanabi-guide-2026" />
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/cn/blog/japan-hanabi-guide-2026</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-      <xhtml:link rel="alternate" hreflang="ja" href="https://pro-tech.jp/blog/japan-hanabi-guide-2026" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pro-tech.jp/en/blog/japan-hanabi-guide-2026" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pro-tech.jp/cn/blog/japan-hanabi-guide-2026" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pro-tech.jp/blog/japan-hanabi-guide-2026" />
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/blog/japan-summer-spots-2026</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-      <xhtml:link rel="alternate" hreflang="ja" href="https://pro-tech.jp/blog/japan-summer-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pro-tech.jp/en/blog/japan-summer-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pro-tech.jp/cn/blog/japan-summer-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pro-tech.jp/blog/japan-summer-spots-2026" />
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/en/blog/japan-summer-spots-2026</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-      <xhtml:link rel="alternate" hreflang="ja" href="https://pro-tech.jp/blog/japan-summer-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pro-tech.jp/en/blog/japan-summer-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pro-tech.jp/cn/blog/japan-summer-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pro-tech.jp/blog/japan-summer-spots-2026" />
-  </url>
-
-  <url>
-    <loc>https://pro-tech.jp/cn/blog/japan-summer-spots-2026</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-      <xhtml:link rel="alternate" hreflang="ja" href="https://pro-tech.jp/blog/japan-summer-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pro-tech.jp/en/blog/japan-summer-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pro-tech.jp/cn/blog/japan-summer-spots-2026" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pro-tech.jp/blog/japan-summer-spots-2026" />
   </url>
 
   <url>
@@ -822,95 +653,5 @@
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/category/platform</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/category/seasonal</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/category/growth</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/category/market</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/category/cases</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/tag/xiaohongshu</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/tag/dianping</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/tag/tourism</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/tag/data</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/tag/china</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/tag/inbound-trends</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/tag/cost</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/tag/checklist</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/tag/account-ops</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pro-tech.jp/blog/tag/preparation</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
   </url>
 </urlset>
