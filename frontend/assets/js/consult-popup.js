@@ -81,15 +81,15 @@
 
   function copyFor(lang) {
     if (lang === "en") {
-      return { label: "Consultation", text: "Ask about Xiaohongshu, Dianping, or a custom Japan trip.", cta: "Free Consultation", close: "Close", href: "/en/contact" };
+      return { label: "Consultation", text: "Ask about Xiaohongshu, Dianping, and inbound marketing for Japanese businesses.", cta: "Free Consultation", close: "Close", href: "/en/contact" };
     }
     if (lang === "zh-Hans") {
-      return { label: "咨询", text: "欢迎咨询小红书、大众点评或日本行程安排。", cta: "免费咨询", close: "关闭", href: "/cn/contact" };
+      return { label: "咨询", text: "欢迎咨询面向日本企业的小红书、大众点评与入境营销。", cta: "免费咨询", close: "关闭", href: "/cn/contact" };
     }
     if (lang === "zh-Hant") {
-      return { label: "諮詢", text: "歡迎諮詢小紅書、大眾點評或日本行程安排。", cta: "免費諮詢", close: "關閉", href: "/cn/contact" };
+      return { label: "諮詢", text: "歡迎諮詢面向日本企業的小紅書、大眾點評與入境行銷。", cta: "免費諮詢", close: "關閉", href: "/cn/contact" };
     }
-    return { label: "ご相談", text: "小紅書・大衆点評・訪日旅行のご相談を受け付けています。", cta: "無料相談する", close: "閉じる", href: "/contact" };
+    return { label: "ご相談", text: "小紅書・大衆点評など、中国SNSとインバウンド集客のご相談を受け付けています。", cta: "無料相談する", close: "閉じる", href: "/contact" };
   }
 
   function scrollY() {

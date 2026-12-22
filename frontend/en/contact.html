@@ -44,10 +44,24 @@
             background-repeat: repeat;
         }
 
-        input:focus, textarea:focus, select:focus {
+        #contactForm input[type="text"],
+        #contactForm input[type="email"],
+        #contactForm input[type="tel"],
+        #contactForm textarea,
+        #contactForm select {
+            background-color: #f8fafc;
+            border: 1px solid #94a3b8;
+            color: #0f172a;
+        }
+
+        #contactForm input[type="text"]:focus,
+        #contactForm input[type="email"]:focus,
+        #contactForm input[type="tel"]:focus,
+        #contactForm textarea:focus,
+        #contactForm select:focus {
             border-color: var(--coral);
             outline: none;
-            box-shadow: 0 0 0 2px rgba(232, 107, 122, 0.2);
+            box-shadow: 0 0 0 3px rgba(180, 73, 90, 0.28);
         }
     </style>
     <link href="/assets/css/tailwind.css?v=0dcde9de" rel="stylesheet">
@@ -214,31 +228,35 @@
                 <div class="lg:col-span-7">
                     <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 md:p-12">
                         <form id="contactForm" class="space-y-6" novalidate data-contact-form data-thanks="/en/contact/thanks" data-label-send="Send message" data-label-sending="Sending..." data-error-name="Please enter your name." data-error-email="Please enter a valid email address." data-error-message="Please enter a message." data-error-send="We could not send your message. Please try again.">
+                            <div class="hp-field" aria-hidden="true">
+                                <label for="website">Website</label>
+                                <input type="text" id="website" name="website" value="" tabindex="-1" autocomplete="off">
+                            </div>
                             <fieldset>
                                 <legend class="block text-xs font-bold text-tech-blue mb-3 tracking-widest">Inquiry type (optional)</legend>
-                                <div class="inquiry-grid"><label class="inquiry-card"><input type="radio" name="inquiry_type" value="red_marketing"><span>RED (Xiaohongshu) Marketing</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="web_development"><span>Web & App Development</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="ui_ux_design"><span>UI/UX Design</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="consultation"><span>General Inquiries</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="estimate"><span>Request a Quote</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="other"><span>Other</span></label></div>
+                                <div class="inquiry-grid"><label class="inquiry-card"><input type="radio" name="inquiry_type" value="dianping_ops"><span>Dianping (listing &amp; operations)</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="red_ops"><span>Xiaohongshu / RED operations</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="wechat_miniprogram"><span>WeChat / Mini Program</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="douyin_kol"><span>Douyin / KOL</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="consultation"><span>Inbound Strategy / Consultation</span></label></div>
                             </fieldset>
                             <div>
                                 <label for="name" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">Your name *</label>
-                                <input type="text" id="name" name="name" required autocomplete="name" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
+                                <input type="text" id="name" name="name" required autocomplete="name" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
                                 <p class="field-error" data-error-for="name" hidden></p>
                             </div>
                             <div>
                                 <label for="email" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">Email address *</label>
-                                <input type="email" id="email" name="email" required autocomplete="email" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
+                                <input type="email" id="email" name="email" required autocomplete="email" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
                                 <p class="field-error" data-error-for="email" hidden></p>
                             </div>
                             <div>
                                 <label for="messenger" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">WeChat / WhatsApp / LINE (Optional)</label>
-                                <input type="text" id="messenger" name="messenger" maxlength="80" autocomplete="off" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm" placeholder="e.g. LINE ID / WeChat ID / WhatsApp number">
+                                <input type="text" id="messenger" name="messenger" maxlength="80" autocomplete="off" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm" placeholder="e.g. LINE ID / WeChat ID / WhatsApp number">
                             </div>
                             <div>
                                 <label for="company" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">Company (optional)</label>
-                                <input type="text" id="company" name="company" autocomplete="organization" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
+                                <input type="text" id="company" name="company" autocomplete="organization" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
                             </div>
                             <div>
                                 <label for="message" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">Message *</label>
-                                <textarea id="message" name="message" rows="6" required class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm resize-none" placeholder="Please write the details of your inquiry."></textarea>
+                                <textarea id="message" name="message" rows="6" required class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm resize-none" placeholder="Please write the details of your inquiry."></textarea>
                                 <p class="field-error" data-error-for="message" hidden></p>
                             </div>
                             <details class="optional-details">
@@ -246,15 +264,15 @@
                                 <div class="space-y-6">
                                     <div>
                                         <label for="phone" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">Phone number</label>
-                                        <input type="tel" id="phone" name="phone" autocomplete="tel" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm" placeholder="03-1234-5678">
+                                        <input type="tel" id="phone" name="phone" autocomplete="tel" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm" placeholder="03-1234-5678">
                                     </div>
                                     <div>
                                         <label for="budget" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">Budget</label>
-                                        <select id="budget" name="budget" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm"><option value="">Please select</option><option value="under_500k">Under ¥500,000</option><option value="500k_1m">¥500,000 - ¥1,000,000</option><option value="1m_3m">¥1,000,000 - ¥3,000,000</option><option value="3m_5m">¥3,000,000 - ¥5,000,000</option><option value="over_5m">Over ¥5,000,000</option><option value="undecided">Undecided / Discuss</option></select>
+                                        <select id="budget" name="budget" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm"><option value="">Please select</option><option value="monthly_5_15">¥50,000–¥150,000 / month (excl. tax)</option><option value="monthly_15_30">¥150,000–¥300,000 / month (excl. tax)</option><option value="monthly_30_plus">¥300,000+ / month (excl. tax)</option><option value="spot">Spot production</option><option value="undecided">Undecided / start with a consultation</option></select>
                                     </div>
                                     <div>
                                         <label for="referral_source" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">How did you hear about PROTECH?</label>
-                                        <select id="referral_source" name="referral_source" class="w-full px-5 py-4 bg-warm-gray border border-transparent rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm"><option value="">Please select</option><option value="web_search">Web Search</option><option value="sns">SNS (RED, X, Instagram, etc.)</option><option value="referral">Referral</option><option value="event">Event / Seminar</option><option value="media">Media Article</option><option value="other">Other</option></select>
+                                        <select id="referral_source" name="referral_source" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm"><option value="">Please select</option><option value="web_search">Web Search</option><option value="sns">SNS (RED, X, Instagram, etc.)</option><option value="referral">Referral</option><option value="event">Event / Seminar</option><option value="media">Media Article</option><option value="other">Other</option></select>
                                     </div>
                                 </div>
                             </details>
