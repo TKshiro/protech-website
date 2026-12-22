@@ -307,6 +307,16 @@ function checkSitemap(issues) {
                 detail: loc
             });
         }
+        try {
+            const pathname = new URL(loc).pathname;
+            if (pathname === '/travel' || pathname.startsWith('/travel/')) {
+                issues.push({
+                    file: relative(sitemapPath),
+                    type: 'travel-sitemap-url',
+                    detail: loc
+                });
+            }
+        } catch (_) {}
     }
 
     const patterns = [

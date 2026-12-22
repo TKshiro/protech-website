@@ -228,15 +228,21 @@ function tagHref(tag, qualified) {
     return qualified ? `/blog/tag/${tag.slug}` : `/blog?tag=${encodeURIComponent(tag.slug)}`;
 }
 
+function tagHasHubCopy(tag) {
+    const seo = tag && tag.seo;
+    return Boolean(seo && seo.title && seo.h1 && seo.description && seo.intro);
+}
+
 function isQualifiedTag(context, slug) {
-    return (context.tagCounts[slug] || 0) >= context.data.hubThreshold;
+    // Tags with no hub copy stay on /blog?tag=… even after they reach hubThreshold.
+    return tagHasHubCopy(context.tagBySlug[slug]) && (context.tagCounts[slug] || 0) >= context.data.hubThreshold;
 }
 
 function cardHtml(item, context, extra) {
     const category = context.categoryById[item.category];
     const tags = item.tags.map((slug) => {
         const tag = context.tagBySlug[slug];
-        const qualified = context.tagCounts[slug] >= context.data.hubThreshold;
+        const qualified = isQualifiedTag(context, slug);
         return `<a href="${esc(tagHref(tag, qualified))}" class="inline-flex max-w-full items-center rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 hover:border-tech-blue hover:text-tech-blue">${esc(tag.label)}</a>`;
     }).join('');
     const date = item.dateLabel
@@ -402,7 +408,7 @@ function renderBlog(context, chrome) {
         })).join('');
 
     const pills = hotTags.map((tag) => {
-        const qualified = tag.count >= data.hubThreshold;
+        const qualified = tagHasHubCopy(tag) && tag.count >= data.hubThreshold;
         return `<a href="${esc(tagHref(tag, qualified))}" data-filter-tag="${esc(tag.slug)}" class="tag-pill inline-flex max-w-full items-center rounded-full border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600">${esc(tag.label)} <span class="ml-1 text-xs opacity-90">${tag.count}</span></a>`;
     }).join('');
 
@@ -412,7 +418,7 @@ function renderBlog(context, chrome) {
             .filter((tag) => tag.count > 0)
             .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ja'))
             .map((tag) => {
-                const qualified = tag.count >= data.hubThreshold;
+                const qualified = tagHasHubCopy(tag) && tag.count >= data.hubThreshold;
                 const hub = qualified ? `<a href="/blog/tag/${esc(tag.slug)}" class="text-xs font-bold text-blue-700 underline">一覧ページ</a>` : '';
                 return `<li class="flex min-w-0 flex-wrap items-center gap-2"><a href="${esc(tagHref(tag, qualified))}" data-filter-tag="${esc(tag.slug)}" class="tag-pill inline-flex rounded-full border border-slate-200 px-3 py-1 text-xs font-bold text-slate-700">${esc(tag.label)} <span class="ml-1 text-xs opacity-90">${tag.count}</span></a>${hub}</li>`;
             }).join('');
@@ -560,10 +566,7 @@ function hubPages(context) {
     }
     for (const tag of context.tags) {
         const count = context.tagCounts[tag.slug] || 0;
-        if (count < context.data.hubThreshold) continue;
-        if (!tag.seo || !tag.seo.title || !tag.seo.h1 || !tag.seo.description || !tag.seo.intro) {
-            throw new Error(`Tag ${tag.slug} has ${count} items and needs unique hub copy`);
-        }
+        if (count < context.data.hubThreshold || !tagHasHubCopy(tag)) continue;
         pages.push({
             kind: 'tag',
             id: tag.slug,
@@ -721,14 +724,11 @@ function main() {
     if (hashFile(path.join(FRONTEND, 'en', 'blog.html')) !== enBlogHash) throw new Error('frontend/en/blog.html was modified');
     if (hashFile(path.join(FRONTEND, 'cn', 'blog.html')) !== cnBlogHash) throw new Error('frontend/cn/blog.html was modified');
 
-    const qualified = model.tags
-        .map((tag) => ({ slug: tag.slug, label: tag.label, count: model.tagCounts[tag.slug] || 0 }))
-        .filter((tag) => tag.count >= model.data.hubThreshold)
+    const tagReport = model.tags
+        .map((tag) => ({ slug: tag.slug, label: tag.label, count: model.tagCounts[tag.slug] || 0, hub: tagHasHubCopy(tag) }))
         .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ja'));
-    const thin = model.tags
-        .map((tag) => ({ slug: tag.slug, label: tag.label, count: model.tagCounts[tag.slug] || 0 }))
-        .filter((tag) => tag.count > 0 && tag.count < model.data.hubThreshold)
-        .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ja'));
+    const qualified = tagReport.filter((tag) => tag.hub && tag.count >= model.data.hubThreshold);
+    const thin = tagReport.filter((tag) => tag.count > 0 && !(tag.hub && tag.count >= model.data.hubThreshold));
 
     console.log(JSON.stringify({
         posts: model.posts.length,

@@ -578,21 +578,29 @@
 
         const INQUIRY_TYPE_LABELS = {
             travel_custom: '日本旅行コンシェルジュ',
+            dianping_ops: '大衆点評（掲載・運用代行）',
+            red_ops: '小紅書（RED）運用代行',
+            wechat_miniprogram: 'WeChat・ミニプログラム',
+            douyin_kol: '抖音（Douyin）・KOL/KOC施策',
             red_marketing: '小紅書マーケティング',
             web_development: 'Web・App開発',
             ui_ux_design: 'UI/UXデザイン',
-            consultation: 'サービス全般のご相談',
+            consultation: '無料相談・資料請求・その他',
             estimate: 'お見積もり依頼',
             other: 'その他'
         };
 
         const BUDGET_LABELS = {
+            monthly_5_15: '月額5〜15万円',
+            monthly_15_30: '月額15〜30万円',
+            monthly_30_plus: '月額30万円以上',
+            spot: 'スポット制作・開発',
             under_500k: '50万円未満',
             '500k_1m': '50万円〜100万円',
             '1m_3m': '100万円〜300万円',
             '3m_5m': '300万円〜500万円',
             over_5m: '500万円以上',
-            undecided: '未定・相談したい'
+            undecided: '未定・まずは相談したい'
         };
 
         const REFERRAL_LABELS = {
@@ -628,10 +636,16 @@
                             ${contacts.map(item => {
                                 const isUnread = item.status === '未対応';
                                 const dateStr = item.date ? new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(item.date)) : '不明';
-                                const contactValue = item.email || item.contact || '';
+                                const messengerValue = item.messenger || item.wechat || item.whatsapp || item.line || item.socialContact || '';
+                                const contactValue = item.email || messengerValue || item.contact || '';
                                 const contactHtml = contactValue.includes('@')
                                     ? `<a href="mailto:${escapeHtml(contactValue)}" class="text-coral hover:underline truncate">${escapeHtml(contactValue)}</a>`
                                     : `<span class="text-slate-700 break-all">${escapeHtml(contactValue || '未記入')}</span>`;
+                                const messengerHtml = messengerValue ? `
+                                        <div class="flex gap-3 md:col-span-2">
+                                            <span class="text-slate-400 shrink-0">WeChat / WhatsApp / LINE</span>
+                                            <span class="text-slate-700 break-all">${escapeHtml(messengerValue)}</span>
+                                        </div>` : '';
                                 const travel = item.travel || {};
                                 const travelBlock = travel.service || travel.travel_date || travel.people || travel.language || travel.page_url ? `
                                     <div class="md:col-span-2 mt-2 rounded-2xl border border-emerald-100 bg-emerald-50/60 p-4">
@@ -676,6 +690,7 @@
                                             <span class="text-slate-400 w-20 shrink-0">連絡先</span>
                                             ${contactHtml}
                                         </div>
+                                        ${messengerHtml}
                                         <div class="flex gap-3">
                                             <span class="text-slate-400 w-20 shrink-0">電話</span>
                                             <span class="text-slate-700">${escapeHtml(item.phone || '未記入')}</span>

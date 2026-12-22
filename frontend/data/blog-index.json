@@ -3,11 +3,11 @@
   "pageSize": 12,
   "spotlight": {
     "title": "旬の特集",
-    "intro": "冬のイルミネーションを先頭に、紅葉の終盤と秋のガイドもこの欄にまとめています。",
+    "intro": "北海道の冬のモデルルートを先頭に、冬のイルミネーションと12月の紅葉ライトアップもこの欄にまとめています。",
     "slugs": [
+      "hokkaido-winter-model-course-2027",
       "illumination-2026-2027",
-      "koyo-lightup-december-2026",
-      "japan-autumn-spots-2026"
+      "koyo-lightup-december-2026"
     ]
   },
   "categories": [
@@ -210,6 +210,215 @@
     }
   ],
   "items": [
+    {
+      "slug": "inbound-november-2026-report",
+      "kind": "post",
+      "url": "/blog/inbound-november-2026-report",
+      "title": "訪日客2026年11月は362万人で同月最多｜市場別データ",
+      "excerpt": "JNTOが2026年12月16日に公表した11月の訪日外客数は362万3,300人（前年同月比3.0%増）で同月最多。韓国は単独市場初の累計1,000万人超、台湾など7市場も年間最高を更新。市場別データと春節2027の集客ポイントを整理しました。",
+      "image": "/assets/images/inbound-november-2026-report-cover.webp",
+      "dateLabel": "2026.12.21",
+      "sortDate": "2026-12-21",
+      "category": "market",
+      "tags": [
+        "data",
+        "inbound-trends",
+        "korea",
+        "china",
+        "taiwan"
+      ]
+    },
+    {
+      "slug": "shirakawago-lightup-takayama-kanazawa-2027",
+      "kind": "post",
+      "url": "/blog/shirakawago-lightup-takayama-kanazawa-2027",
+      "title": "白川郷ライトアップ2027と飛騨高山・金沢の冬旅行｜日程・予約・モデルコース",
+      "excerpt": "第41回（2027年）白川郷ライトアップの開催日（1月11日・17日・24日・31日）と完全事前予約制のルール、兼六園の雪吊り・冬の段（2月6日〜）と飛騨高山を結ぶ2泊3日モデルコースを、2026年12月18日時点の公式情報で整理しました。",
+      "image": "/assets/images/shirakawago-lightup-takayama-kanazawa-2027-cover-640.webp",
+      "dateLabel": "2026.12.18",
+      "sortDate": "2026-12-18",
+      "category": "seasonal",
+      "tags": [
+        "tourism",
+        "winter",
+        "calendar",
+        "hotel",
+        "xiaohongshu"
+      ]
+    },
+    {
+      "slug": "chinese-visitors-buy-spring-festival-2027",
+      "kind": "post",
+      "url": "/blog/chinese-visitors-buy-spring-festival-2027",
+      "title": "訪日中国人が買うもの・食べるもの｜春節2027の品目と店頭の出し方",
+      "excerpt": "2026年7-9月期の観光庁調査で、中国からの旅行者の買物は菓子・化粧品・衣類の購入率が高いです。ドラッグストア、土産店、飲食店の出し方と2月5日までの準備を、2026年12月17日に確認した公式情報でまとめました。費用は個別相談です。",
+      "image": "/assets/images/chinese-visitors-buy-spring-festival-2027-cover-640.webp",
+      "dateLabel": "2026.12.17",
+      "sortDate": "2026-12-17",
+      "category": "growth",
+      "tags": [
+        "retail",
+        "food",
+        "china",
+        "data",
+        "checklist"
+      ]
+    },
+    {
+      "slug": "hokkaido-winter-model-course-2027",
+      "kind": "post",
+      "url": "/blog/hokkaido-winter-model-course-2027",
+      "title": "北海道の冬旅行モデルコース｜札幌・小樽・登別と旭川の回り方",
+      "excerpt": "新千歳空港から札幌・小樽・登別・洞爺湖を回る冬のモデルコース。小樽雪あかりの路は2027年2月6日〜13日。旭山動物園の冬期開園と服装の注意を、2026年12月15日に公式サイトで確認した内容でまとめました。",
+      "image": "/assets/images/hokkaido-winter-model-course-2027-cover-640.webp",
+      "dateLabel": "2026.12.15",
+      "sortDate": "2026-12-15",
+      "category": "seasonal",
+      "tags": [
+        "tourism",
+        "winter",
+        "calendar",
+        "hotel"
+      ]
+    },
+    {
+      "slug": "spring-festival-2027-retail-hotel",
+      "kind": "post",
+      "url": "/blog/spring-festival-2027-retail-hotel",
+      "title": "小売店とホテルの春節2027準備｜営業日・中国語案内・予約のチェックリスト",
+      "excerpt": "2027年の春節は2月5日（金）から2月13日（土）までの9日間。小売店とホテルが営業日、中国語の店頭案内、予約の窓口、掲載の更新をそろえる手順を、2026年12月14日に公式ページで確認した日程とともにまとめました。費用は個別相談です。",
+      "image": "/assets/images/spring-festival-2027-retail-hotel-cover-640.webp",
+      "dateLabel": "2026.12.14",
+      "sortDate": "2026-12-14",
+      "category": "growth",
+      "tags": [
+        "retail",
+        "hotel",
+        "checklist",
+        "calendar",
+        "china"
+      ]
+    },
+    {
+      "slug": "izu-ume-kawazu-sakura-2027",
+      "kind": "post",
+      "url": "/blog/izu-ume-kawazu-sakura-2027",
+      "title": "伊豆の早春旅行2027｜熱海梅園の梅まつりと河津桜まつりの日程・アクセス・回り方",
+      "excerpt": "熱海梅園梅まつりは2027年1月9日〜3月7日、糸川桜まつりは1月9日〜2月7日、河津桜まつりは2月6日〜3月7日。入園料、ライトアップ、東京からのアクセス、過去の見頃の目安を、2026年12月10日に公式サイトで確認してまとめました。",
+      "image": "/assets/images/izu-ume-kawazu-sakura-2027-cover-640.webp",
+      "dateLabel": "2026.12.10",
+      "sortDate": "2026-12-10",
+      "category": "seasonal",
+      "tags": [
+        "tourism",
+        "winter",
+        "calendar",
+        "xiaohongshu"
+      ]
+    },
+    {
+      "slug": "restaurant-inbound-new-year-checklist-2027",
+      "kind": "post",
+      "url": "/blog/restaurant-inbound-new-year-checklist-2027",
+      "title": "飲食店の年末年始インバウンド対策｜中国語メニュー・予約・Alipay/WeChat Pay決済の準備チェックリスト",
+      "excerpt": "年末年始から2027年の春節（中国の休暇は2月5日〜13日）に向けて、飲食店が準備したい中国語メニュー、予約、Alipay・WeChat Payなどの決済、店頭とオンラインの更新を5ステップでまとめました（2026年12月9日時点）。",
+      "image": "/assets/images/restaurant-inbound-new-year-checklist-2027-cover-640.webp",
+      "dateLabel": "2026.12.09",
+      "sortDate": "2026-12-09",
+      "category": "growth",
+      "tags": [
+        "food",
+        "checklist",
+        "payment",
+        "dianping",
+        "calendar"
+      ]
+    },
+    {
+      "slug": "sapporo-snow-festival-2027",
+      "kind": "post",
+      "url": "/blog/sapporo-snow-festival-2027",
+      "title": "さっぽろ雪まつり2027ガイド｜日程・3会場・アクセス・服装",
+      "excerpt": "2027さっぽろ雪まつり（第77回）は2月4日（木）〜11日（木・祝）。大通・すすきの・つどーむ3会場の見学時間とライトアップ、新千歳空港からのアクセス、2月の服装と雪道の歩き方を、2026年12月8日に公式サイトで確認してまとめました。",
+      "image": "/assets/images/sapporo-snow-festival-2027-cover-640.webp",
+      "dateLabel": "2026.12.08",
+      "sortDate": "2026-12-08",
+      "category": "seasonal",
+      "tags": [
+        "tourism",
+        "winter",
+        "calendar",
+        "xiaohongshu"
+      ]
+    },
+    {
+      "slug": "xiaohongshu-kol-spring-festival-2027",
+      "kind": "post",
+      "url": "/blog/xiaohongshu-kol-spring-festival-2027",
+      "title": "小紅書の春節2027準備｜KOL・KOC起用のスケジュールと依頼の流れ",
+      "excerpt": "2027年の春節（中国の休暇は2月5日〜13日、国務院弁公庁の通知）に向けて、小紅書でKOL・KOCを起用するときの逆算スケジュール、依頼の4ステップ、投稿で伝える内容、店舗側の準備チェックリストをまとめました（2026年12月7日確認）。",
+      "image": "/assets/images/xiaohongshu-kol-spring-festival-2027-cover-640.webp",
+      "dateLabel": "2026.12.07",
+      "sortDate": "2026-12-07",
+      "category": "platform",
+      "tags": [
+        "xiaohongshu",
+        "kol",
+        "calendar",
+        "checklist"
+      ]
+    },
+    {
+      "slug": "japan-new-year-travel-2026-2027",
+      "kind": "post",
+      "url": "/blog/japan-new-year-travel-2026-2027",
+      "title": "年末年始の日本旅行ガイド2026-27｜初詣・初日の出・初売り",
+      "excerpt": "2027年1月2日の皇居の新年一般参賀、元日の日の出時刻（東京6:50、国立天文台）、百貨店の初売り、JR・東京メトロの年末年始ダイヤと大晦日の運転、博物館の休館日を、2026年12月5日に公式サイトで確認してまとめました。",
+      "image": "/assets/images/japan-new-year-travel-2026-2027-cover-640.webp",
+      "dateLabel": "2026.12.05",
+      "sortDate": "2026-12-05",
+      "category": "seasonal",
+      "tags": [
+        "tourism",
+        "winter",
+        "calendar",
+        "xiaohongshu"
+      ]
+    },
+    {
+      "slug": "winter-onsen-guide-2026-2027",
+      "kind": "post",
+      "url": "/blog/winter-onsen-guide-2026-2027",
+      "title": "冬の温泉旅行2026-2027｜銀山温泉の冬季規制と草津・野沢・乳頭のアクセス",
+      "excerpt": "銀山温泉は2026年12月19日〜2027年3月7日（予定）、日帰りの車は温泉街に入れず大正ろまん館でシャトルバスに乗り換え。草津・野沢・乳頭温泉郷への電車・バスでの行き方と冬の注意点を、公式サイトで確認してまとめました。",
+      "image": "/assets/images/winter-onsen-guide-2026-2027-cover-640.webp",
+      "dateLabel": "2026.12.04",
+      "sortDate": "2026-12-04",
+      "category": "seasonal",
+      "tags": [
+        "tourism",
+        "winter",
+        "hotel",
+        "xiaohongshu"
+      ]
+    },
+    {
+      "slug": "japan-christmas-market-2026",
+      "kind": "post",
+      "url": "/blog/japan-christmas-market-2026",
+      "title": "日本のクリスマスマーケット2026｜東京・横浜・大阪・札幌の期間と料金",
+      "excerpt": "2026年のクリスマスマーケットは6会場とも12月25日（金）まで。東京クリスマスマーケット芝公園会場は12月4日開幕。東京・横浜・大阪・札幌の期間、時間、入場料、最寄り駅を公式サイトで確認してまとめました。",
+      "image": "/assets/images/japan-christmas-market-2026-cover-640.webp",
+      "dateLabel": "2026.12.03",
+      "sortDate": "2026-12-03",
+      "category": "seasonal",
+      "tags": [
+        "tourism",
+        "winter",
+        "food",
+        "xiaohongshu"
+      ]
+    },
     {
       "slug": "inbound-october-2026-report",
       "kind": "post",
