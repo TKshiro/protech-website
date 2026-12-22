@@ -107,7 +107,7 @@
   {
     "url": "https://pro-tech.jp/travel/",
     "target": "https://travel.pro-tech.jp/",
-    "maxRedirects": 1
+    "maxRedirects": 2
   },
   {
     "url": "https://www.pro-tech.jp/contact",

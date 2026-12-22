@@ -64,9 +64,7 @@ async function inspect(example) {
  }
  assert(!config.redirects.some(rule => isTravelSource(rule.source) && !isExternalDestination(rule.destination)), 'internal /travel redirect remains');
  assert(!config.rewrites.some(rule => isTravelSource(rule.source)), 'travel rewrite would shadow redirects');
- assert.equal(config.bulkRedirectsPath, 'redirects/travel.json');
- const bulkRedirects = JSON.parse(fs.readFileSync(path.join(root, config.bulkRedirectsPath), 'utf8'));
- assert(bulkRedirects.some(rule => rule.source === '/travel/' && rule.destination === 'https://travel.pro-tech.jp/' && rule.statusCode === 301 && rule.preserveQueryParams === true), '/travel/ bulk 301');
+ assert.equal(config.bulkRedirectsPath, undefined);
  const concreteRedirects = config.redirects.filter(rule => !isTravelSource(rule.source)).flatMap(expandRule);
  for (const rule of concreteRedirects) {
   assert.equal(rule.permanent,true,rule.source);assert.notEqual(rule.source,rule.destination);
@@ -96,8 +94,13 @@ async function inspect(example) {
   ];
   for (const [from, to] of travelLive) {
    const response = await fetch('https://pro-tech.jp'+from,{redirect:'manual',signal:AbortSignal.timeout(20000)});
-   assert.equal(response.status,301,from);
-   assert.equal(canonical(new URL(response.headers.get('location'), 'https://pro-tech.jp'+from).href), canonical(to), from);
+   if (from.endsWith('/')) {
+    assert.equal(response.status,308,from);
+    assert.equal(new URL(response.headers.get('location'), 'https://pro-tech.jp'+from).pathname, from.slice(0,-1), from);
+   } else {
+    assert.equal(response.status,301,from);
+    assert.equal(canonical(new URL(response.headers.get('location'), 'https://pro-tech.jp'+from).href), canonical(to), from);
+   }
    await response.body.cancel();
    await inspect({url:'https://pro-tech.jp'+from,target:to,maxRedirects:from.endsWith('/')?2:1});
   }
