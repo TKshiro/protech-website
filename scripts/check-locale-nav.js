@@ -66,9 +66,10 @@ for (const rel of ['frontend/index.html', 'frontend/en/index.html', 'frontend/cn
 
 const enHome = read('frontend/en/index.html');
 assert(enHome.includes('content="en_US"'));
-assert(enHome.includes('href="https://travel.pro-tech.jp/en"'));
+assert(!enHome.includes('travel.pro-tech.jp'));
 assert(!/href="\/travel\/?"/.test(enHome));
 assert(!/href="\/travel\//.test(enHome));
+assert(enHome.includes('href="/download"'));
 assert(enHome.includes('(Japanese)'));
 const jaHome = read('frontend/index.html');
 assert(jaHome.includes('content="ja_JP"'));

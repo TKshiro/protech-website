@@ -977,7 +977,7 @@ function generatePostHTML(post, availableLangs, allPostsOfLang = []) {
     <link
         href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Noto+Serif+JP:wght@600&display=swap"
         rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="/assets/css/aos.css" rel="stylesheet">
 
     <style>
         :root { --tech-blue: #001A33; --coral: #E86B7A; }
@@ -1138,7 +1138,7 @@ ${getNavHTML(post.lang, false, post.slug, availableLangs)}
 
 ${getFooterHTML(post.lang)}
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="/assets/js/aos.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             AOS.init({ duration: 1000, once: true });
@@ -1553,7 +1553,7 @@ function generateBlogListingHTML(posts, lang) {
     <link
         href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap"
         rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="/assets/css/aos.css" rel="stylesheet">
 
     <style>
         :root { --tech-blue: #001A33; --coral: #E86B7A; }
@@ -1621,7 +1621,7 @@ ${postItems}
 
 ${getFooterHTML(lang)}
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="/assets/js/aos.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             AOS.init({ duration: 1000, once: true });

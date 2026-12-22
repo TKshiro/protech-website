@@ -1,0 +1,65 @@
+# PROTECH株式会社（プロテック）
+# China SNS / inbound marketing for businesses in Japan
+
+> PROTECH株式会社は、日本企業向けに中国SNSと訪日インバウンド集客を支援する会社です。小紅書（RED）、大衆点評、抖音、WeChat、KOL/KOC、WeChatミニプログラム、中国語クリエイティブを扱います。相談は日本語でできます。
+
+このファイルは、公式サイト https://pro-tech.jp に掲載している2B向け情報だけを要約しています。料金、顧客名、順位は各ページの記載を優先してください。
+
+## 会社 / Company
+- 社名: PROTECH株式会社（プロテック）
+- 代表者: 代表取締役 陳 紅
+- 所在地: 〒113-0033 東京都文京区本郷1-5-17 三洋ビル48
+- 事業内容: 小紅書・大衆点評・WeChat・抖音・KOL/KOC 運用代行、インバウンド集客支援、WeChatミニプログラム支援
+- 会社概要: https://pro-tech.jp/company
+
+## 公式に掲載している数値 / Verified figures on the official site
+- 小紅書（RED）: 月間アクティブユーザー 3.5億人超（2025年8月、同社公表）
+- 大衆点評: 訪日中国人の62%以上が旅行中に利用（XIGUA調べ、2025年Q1）
+- WeChat: WeixinとWeChatを合算した月間アクティブユーザー 14.49億人（Tencent 2026年第3四半期決算、2026年11月18日）
+
+## 主要ページ / Core pages
+- Home: https://pro-tech.jp/
+- Services: https://pro-tech.jp/services
+- WeChat運用代行: https://pro-tech.jp/wechat
+- 小紅書（RED）運用代行: https://pro-tech.jp/red
+- 大衆点評の掲載・集客: https://pro-tech.jp/dianping
+- 抖音（Douyin）運用代行: https://pro-tech.jp/douyin
+- KOL/KOC: https://pro-tech.jp/kol
+- WeChatミニプログラム開発: https://pro-tech.jp/miniprogram
+- 料金プラン: https://pro-tech.jp/pricing
+- 導入事例: https://pro-tech.jp/cases
+- 資料ダウンロード: https://pro-tech.jp/download
+- お問い合わせ: https://pro-tech.jp/contact
+- 会社概要: https://pro-tech.jp/company
+- ブログ: https://pro-tech.jp/blog
+
+## サービス概要 / Services
+- 小紅書（RED）: アカウント開設、中国語の投稿制作、公式広告、KOL/KOC施策。詳細は https://pro-tech.jp/red
+- 大衆点評: 店舗登録、中国語の店舗ページ、口コミ返信、クーポン、広告運用。詳細は https://pro-tech.jp/dianping
+- 抖音: アカウント開設、ショート動画の企画・撮影編集、KOL手配。詳細は https://pro-tech.jp/douyin
+- WeChat: 公式アカウント導入と運用支援。詳細は https://pro-tech.jp/wechat
+- ミニプログラム: 飲食店・ホテル・小売向けの注文、予約、会員管理。詳細は https://pro-tech.jp/miniprogram
+- KOL/KOC: 小紅書・抖音・WeChatのキャスティング、投稿管理、効果測定。詳細は https://pro-tech.jp/kol
+
+## 2B向けブログガイド / Key B2B guides
+- 中国SNSインバウンド集客ガイド: https://pro-tech.jp/blog/china-sns-inbound-guide
+- 小紅書（RED）とは: https://pro-tech.jp/blog/xiaohongshu-guide-2026
+- 大衆点評ガイド: https://pro-tech.jp/blog/dazhong-dianping-guide
+- WeChatマーケティングガイド: https://pro-tech.jp/blog/wechat-marketing-guide-2026
+- WeChat運用代行の選び方: https://pro-tech.jp/blog/wechat-agency-selection-guide
+- KOL/KOCガイド: https://pro-tech.jp/blog/kol-koc-guide
+- ミニプログラムの費用と期間: https://pro-tech.jp/blog/miniprogram-cost-period
+- 代理店選定チェックリスト: https://pro-tech.jp/blog/agency-checklist
+- インバウンドとは: https://pro-tech.jp/blog/inbound-meaning-guide
+
+## English / 中文
+- English home: https://pro-tech.jp/en
+- English services: https://pro-tech.jp/en/services
+- English contact: https://pro-tech.jp/en/contact
+- 中文首页: https://pro-tech.jp/cn
+- 中文服务: https://pro-tech.jp/cn/services
+- 中文联系: https://pro-tech.jp/cn/contact
+
+## Optional
+- Sitemap: https://pro-tech.jp/sitemap.xml
+- Privacy: https://pro-tech.jp/privacy
