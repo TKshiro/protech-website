@@ -211,6 +211,23 @@
   ],
   "items": [
     {
+      "slug": "wechat-agency-selection-guide",
+      "kind": "post",
+      "url": "/blog/wechat-agency-selection-guide",
+      "title": "WeChat運用代行の選び方と業者比較｜見積もり確認項目と失敗しない進め方",
+      "excerpt": "日本企業がWeChat（微信）運用代行を選ぶ際の比較軸、業者タイプ別の違い、見積もりで確認すべき費用内訳、海外法人認証（審査費99ドル・7〜15営業日）とアカウント権限の注意点を整理。発注前のチェックリスト付きで解説します。",
+      "image": "/assets/images/wechat-agency-selection-guide-cover.webp",
+      "dateLabel": "2026.12.22",
+      "sortDate": "2026-12-22",
+      "category": "growth",
+      "tags": [
+        "wechat",
+        "cost",
+        "checklist",
+        "account-ops"
+      ]
+    },
+    {
       "slug": "inbound-november-2026-report",
       "kind": "post",
       "url": "/blog/inbound-november-2026-report",
