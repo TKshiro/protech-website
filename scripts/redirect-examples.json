@@ -56,8 +56,8 @@
   },
   {
     "url": "https://pro-tech.jp/travel/zh-tw/itinerary/japan-family-custom-trip/",
-    "target": "https://pro-tech.jp/travel/zh-tw/itinerary/japan-family-custom-trip",
-    "maxRedirects": 1
+    "target": "https://travel.pro-tech.jp/zh-tw/itinerary/japan-family-custom-trip",
+    "maxRedirects": 2
   },
   {
     "url": "https://pro-tech.jp/cn/",
@@ -66,8 +66,8 @@
   },
   {
     "url": "https://pro-tech.jp/travel/zh-tw/itinerary/japan-senior-friendly-itinerary/",
-    "target": "https://pro-tech.jp/travel/zh-tw/itinerary/japan-senior-friendly-itinerary",
-    "maxRedirects": 1
+    "target": "https://travel.pro-tech.jp/zh-tw/itinerary/japan-senior-friendly-itinerary",
+    "maxRedirects": 2
   },
   {
     "url": "https://pro-tech.jp/company.html",
@@ -76,18 +76,18 @@
   },
   {
     "url": "https://pro-tech.jp/travel/zh-tw/itinerary/tokyo-fuji-private-car/",
-    "target": "https://pro-tech.jp/travel/zh-tw/itinerary/tokyo-fuji-private-car",
-    "maxRedirects": 1
+    "target": "https://travel.pro-tech.jp/zh-tw/itinerary/tokyo-fuji-private-car",
+    "maxRedirects": 2
   },
   {
     "url": "https://pro-tech.jp/travel/zh-tw/itinerary/japan-attraction-restaurant-reservation/",
-    "target": "https://pro-tech.jp/travel/zh-tw/itinerary/japan-attraction-restaurant-reservation",
-    "maxRedirects": 1
+    "target": "https://travel.pro-tech.jp/zh-tw/itinerary/japan-attraction-restaurant-reservation",
+    "maxRedirects": 2
   },
   {
     "url": "https://pro-tech.jp/travel/zh-tw/itinerary/onsen-ryokan-booking/",
-    "target": "https://pro-tech.jp/travel/zh-tw/itinerary/onsen-ryokan-booking",
-    "maxRedirects": 1
+    "target": "https://travel.pro-tech.jp/zh-tw/itinerary/onsen-ryokan-booking",
+    "maxRedirects": 2
   },
   {
     "url": "https://pro-tech.jp/cn/cases/cosmetics-brand",
@@ -101,13 +101,13 @@
   },
   {
     "url": "https://pro-tech.jp/travel/itinerary/japan-senior-friendly-itinerary/",
-    "target": "https://pro-tech.jp/travel/itinerary/japan-senior-friendly-itinerary",
-    "maxRedirects": 1
+    "target": "https://travel.pro-tech.jp/itinerary/japan-senior-friendly-itinerary",
+    "maxRedirects": 2
   },
   {
     "url": "https://pro-tech.jp/travel/",
-    "target": "https://pro-tech.jp/travel",
-    "maxRedirects": 1
+    "target": "https://travel.pro-tech.jp/",
+    "maxRedirects": 2
   },
   {
     "url": "https://www.pro-tech.jp/contact",

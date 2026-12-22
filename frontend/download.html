@@ -116,7 +116,6 @@
         .modal-overlay {
             position: fixed; inset: 0; z-index: 1000;
             background: rgba(0,0,0,0.5);
-            backdrop-filter: blur(4px);
             display: flex; align-items: center; justify-content: center;
             padding: 20px;
             opacity: 0; pointer-events: none;
@@ -132,15 +131,43 @@
             box-shadow: 0 40px 80px rgba(0,0,0,0.2);
         }
         .modal-overlay.active .modal-box { transform: translateY(0); }
+        @media (max-width: 640px) {
+            .modal-box { padding: 28px 20px 24px; max-height: calc(100dvh - 40px); overflow: auto; }
+        }
 
         .form-input {
             width: 100%; padding: 14px 16px;
-            border: 1.5px solid #e2e8f0; border-radius: 12px;
+            border: 1.5px solid #64748b; border-radius: 12px;
+            background: #ffffff; color: #0f172a;
             font-size: 14px; font-family: inherit;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s;
             outline: none;
         }
-        .form-input:focus { border-color: var(--coral); }
+        .form-input:focus {
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(180, 73, 90, 0.28);
+        }
+        .form-check {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px; height: 18px; flex-shrink: 0;
+            margin-top: 2px;
+            border: 1.5px solid #64748b; border-radius: 4px;
+            background: #ffffff;
+            outline: none;
+        }
+        .form-check:checked {
+            border-color: var(--coral);
+            background-color: var(--coral);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' d='M3.5 8.5l3 3 6-6'/%3E%3C/svg%3E");
+            background-size: 14px 14px;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .form-check:focus {
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(180, 73, 90, 0.28);
+        }
 
         .btn-download {
             background: var(--tech-blue); color: white;
@@ -158,7 +185,7 @@
     <link href="assets/css/tailwind.css?v=0dcde9de" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="/assets/css/ux.css?v=eaecc775">
+    <link rel="stylesheet" href="/assets/css/ux.css?v=5bb79c95">
 </head>
 
 <body class="text-slate-900">
@@ -168,7 +195,7 @@
     <nav class="fixed w-full z-50 glass-nav">
         <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
             <a href="/" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
-            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
+            <div class="ja-nav-row hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
                 <a href="/" class="nav-link ">トップ</a>
 
                 <div class="relative group">
@@ -177,13 +204,14 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                         </svg>
                     </a>
-                    <div class="absolute top-full left-0 pt-4 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                    <div class="absolute top-full left-0 pt-4 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
                         <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-2 flex flex-col space-y-1">
                             <a href="/services" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-coral transition-colors text-xs font-bold">すべてのサービス</a>
                             <div class="h-px bg-gray-100 mx-2 my-1"></div>
                             <a href="/dianping" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#C2410C] transition-colors text-xs font-bold">大衆点評</a>
                             <a href="/red" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#C8102E] transition-colors text-xs font-bold">小紅書</a>
                             <a href="/douyin" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#00f2fe] transition-colors text-xs font-bold">抖音 (Douyin)</a>
+                            <a href="/wechat" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#07C160] transition-colors text-xs font-bold">WeChat運用代行</a>
                             <a href="/miniprogram" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#07C160] transition-colors text-xs font-bold">微信小程序</a>
                             <a href="/creative" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-violet-600 transition-colors text-xs font-bold">クリエイティブ制作</a>
                             <a href="/kol" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-amber-600 transition-colors text-xs font-bold">KOL/KOC施策</a>
@@ -196,6 +224,7 @@
                 <a href="/company" class="nav-link ">会社概要</a>
                 <a href="/cases" class="nav-link ">導入事例</a>
                 <a href="/blog" class="nav-link ">ブログ</a>
+                <a href="/download" class="nav-download-link nav-link whitespace-nowrap shrink-0">資料ダウンロード</a>
                 <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">お問合せ</a>
             </div>
             <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="メニューを開く">
@@ -216,6 +245,7 @@
                 <a href="/dianping" class="text-sm font-bold text-slate-500 hover:text-[#C2410C]">大衆点評</a>
                 <a href="/red" class="text-sm font-bold text-slate-500 hover:text-[#C8102E]">小紅書</a>
                 <a href="/douyin" class="text-sm font-bold text-slate-500 hover:text-[#00f2fe]">抖音 (Douyin)</a>
+                <a href="/wechat" class="text-sm font-bold text-slate-500 hover:text-[#07C160]">WeChat運用代行</a>
                 <a href="/miniprogram" class="text-sm font-bold text-slate-500 hover:text-[#07C160]">微信小程序</a>
                 <a href="/creative" class="text-sm font-bold text-slate-500 hover:text-violet-600">クリエイティブ</a>
                 <a href="/kol" class="text-sm font-bold text-slate-500 hover:text-amber-600">KOL/KOC施策</a>
@@ -224,6 +254,7 @@
             <a href="/company" class="text-lg font-bold text-slate-700">会社概要</a>
             <a href="/cases" class="text-lg font-bold text-slate-700">導入事例</a>
             <a href="/blog" class="text-lg font-bold text-slate-700">ブログ</a>
+            <a href="/download" class="text-lg font-bold text-slate-700">資料ダウンロード</a>
             <a href="/contact" class="text-lg font-bold text-slate-700">お問合せ</a>
         </div>
     </div>
@@ -461,8 +492,8 @@
 
     <!-- ===== DOWNLOAD MODAL ===== -->
     <div class="modal-overlay" id="downloadModal" onclick="closeModalOnBg(event)">
-        <div class="modal-box">
-            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 transition text-slate-600 text-sm font-bold">✕</button>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" onclick="closeModal()" aria-label="閉じる" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 transition text-slate-600 text-sm font-bold">✕</button>
             <div class="mb-6">
                 <span class="text-xs font-bold text-coral tracking-widest uppercase">無料ダウンロード</span>
                 <h3 class="text-xl font-bold text-tech-blue mt-2 leading-tight" id="modalTitle">資料タイトル</h3>
@@ -482,14 +513,14 @@
                 </div>
                 <div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
                     <label for="dl-website">Website</label>
-                    <input id="dl-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                    <input id="dl-website" name="website" type="text" class="form-input" tabindex="-1" autocomplete="off">
                 </div>
                 <label class="flex items-start gap-2 text-xs text-slate-600 leading-relaxed cursor-pointer">
-                    <input name="include_company_profile" type="checkbox" class="mt-0.5">
+                    <input name="include_company_profile" type="checkbox" class="form-check">
                     <span>PROTECH株式会社の会社紹介資料（PDF・全19ページ）も一緒に受け取る</span>
                 </label>
                 <label class="flex items-start gap-2 text-xs text-slate-600 leading-relaxed cursor-pointer">
-                    <input name="consent" type="checkbox" class="mt-0.5" required>
+                    <input name="consent" type="checkbox" class="form-check" required>
                     <span><a href="/privacy" target="_blank" rel="noopener" class="underline">プライバシーポリシー</a>に同意します <span class="text-coral">*</span></span>
                 </label>
                 <p class="text-[11px] text-slate-500 leading-relaxed">送信後、ご入力のメールアドレスに資料（PDF）を添付してお送りします。ご入力内容は、プライバシーポリシーに基づき、資料の送付および当社サービスのご案内に利用します。</p>
@@ -516,6 +547,7 @@
 
         let currentResource = '';
         let formStartedAt = 0;
+        let modalReturn = null;
         function openModal(title, type) {
             document.getElementById('modalTitle').textContent = title;
             currentResource = type;
@@ -524,16 +556,31 @@
             form.hidden = false;
             document.getElementById('downloadThanks').hidden = true;
             document.getElementById('downloadError').hidden = true;
-            document.getElementById('downloadModal').classList.add('active');
+            modalReturn = document.activeElement;
+            const modal = document.getElementById('downloadModal');
+            modal.classList.add('active');
             document.body.style.overflow = 'hidden';
+            const field = modal.querySelector('input');
+            if (field) field.focus();
         }
         function closeModal() {
-            document.getElementById('downloadModal').classList.remove('active');
+            const modal = document.getElementById('downloadModal');
+            if (!modal.classList.contains('active')) return;
+            modal.classList.remove('active');
             document.body.style.overflow = '';
+            if (modalReturn && modalReturn.focus) modalReturn.focus();
         }
         function closeModalOnBg(e) {
             if (e.target === e.currentTarget) closeModal();
         }
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('downloadModal');
+            if (!modal || !modal.classList.contains('active')) return;
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeModal();
+            }
+        });
         function showDownloadError(msg) {
             var el = document.getElementById('downloadError');
             el.textContent = msg;
@@ -590,6 +637,6 @@
         }
     </script>
     <script defer src="assets/js/main.js?v=55c03e63"></script>
-    <script defer src="/assets/js/ux.js?v=6e3dcf85"></script>
+    <script defer src="/assets/js/ux.js?v=98a1384a"></script>
 </body>
 </html>
