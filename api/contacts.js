@@ -122,19 +122,20 @@ module.exports = async (req, res) => {
     console.warn('Could not fetch sheet name metadata:', err.message);
   }
 
-  const range = `${sheetName}!A:L`; // Columns: id, date, inquiry_type, name, company, email, phone, budget, referral_source, message, status, travel
+  const range = `${sheetName}!A:M`; // Columns: id, date, inquiry_type, name, company, email, phone, budget, referral_source, message, status, travel, messenger
 
   try {
     // 2. POST Handler: Append a new inquiry
     if (req.method === 'POST') {
-      const { id, date, inquiry_type, name, company, email, phone, budget, referral_source, message, status, travel } = validatedContact;
+      const { id, date, inquiry_type, name, company, email, phone, budget, referral_source, message, status, travel, messenger } = validatedContact;
+      const headers = ['id', 'date', 'inquiry_type', 'name', 'company', 'email', 'phone', 'budget', 'referral_source', 'message', 'status', 'travel', 'messenger'];
 
       // Check if Sheet exists and is blank. If so, write headers first.
       let currentRows;
       try {
         const checkRes = await sheets.spreadsheets.values.get({
           spreadsheetId,
-          range: `${sheetName}!A1:A1`,
+          range: `${sheetName}!A1:M1`,
         });
         currentRows = checkRes.data.values;
       } catch (err) {
@@ -143,12 +144,18 @@ module.exports = async (req, res) => {
 
       if (!currentRows || currentRows.length === 0) {
         // Initialize Sheet with headers
-        const headers = ['id', 'date', 'inquiry_type', 'name', 'company', 'email', 'phone', 'budget', 'referral_source', 'message', 'status', 'travel'];
         await sheets.spreadsheets.values.update({
           spreadsheetId,
-          range: `${sheetName}!A1:L1`,
+          range: `${sheetName}!A1:M1`,
           valueInputOption: 'USER_ENTERED',
           requestBody: { values: [headers] },
+        });
+      } else if (!currentRows[0].includes('messenger')) {
+        await sheets.spreadsheets.values.update({
+          spreadsheetId,
+          range: `${sheetName}!M1`,
+          valueInputOption: 'USER_ENTERED',
+          requestBody: { values: [['messenger']] },
         });
       }
 
@@ -167,6 +174,7 @@ module.exports = async (req, res) => {
           message || '',
           status || '未対応',
           travelStr,
+          messenger || '',
         ],
       ];
 

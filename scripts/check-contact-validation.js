@@ -64,7 +64,7 @@ async function expectStatus(body, status) {
   assert.ok(empty.fields.company);
   assert.ok(empty.fields.inquiry_type);
 
-  const badEmail = validateContactPayload(validBody({ email: 'not-an-email' }));
+  const badEmail = validateContactPayload(validBody({ email: 'not-an-email@' }));
   assert.strictEqual(badEmail.ok, false);
   assert.strictEqual(badEmail.fields.email, 'Email must be a valid email address.');
 
@@ -76,6 +76,7 @@ async function expectStatus(body, status) {
   assert.strictEqual(accepted.ok, true);
   assert.strictEqual(accepted.value.email, 'taro@example.com');
   assert.strictEqual(accepted.value.name, '山田 太郎');
+  assert.strictEqual(accepted.value.messenger, '');
 
   const travel = validateContactPayload({
     inquiry_type: 'travel_custom',
@@ -89,6 +90,63 @@ async function expectStatus(body, status) {
   assert.strictEqual(travel.value.inquiry_type, 'travel_custom');
   assert.deepStrictEqual(travel.value.travel, { people: '2', source: 'travel_page' });
 
+  // 1) normal B2B submission with email only (messenger empty) succeeds
+  const b2bEmailOnly = validateContactPayload(validBody({ messenger: '' }));
+  assert.strictEqual(b2bEmailOnly.ok, true, 'B2B email-only submission must succeed');
+  assert.strictEqual(b2bEmailOnly.value.email, 'taro@example.com');
+  assert.strictEqual(b2bEmailOnly.value.messenger, '');
+
+  // 2) B2B submission with email + optional WeChat/WhatsApp/LINE succeeds
+  const b2bWithMessenger = validateContactPayload(validBody({ messenger: 'line_taro_01' }));
+  assert.strictEqual(b2bWithMessenger.ok, true, 'B2B email + messenger submission must succeed');
+  assert.strictEqual(b2bWithMessenger.value.email, 'taro@example.com');
+  assert.strictEqual(b2bWithMessenger.value.messenger, 'line_taro_01');
+
+  const aliasWechat = validateContactPayload(validBody({ wechat: 'wxid_taro' }));
+  assert.strictEqual(aliasWechat.ok, true);
+  assert.strictEqual(aliasWechat.value.messenger, 'wxid_taro');
+
+  // 3) travel.pro-tech.jp-style submission with WeChat/WhatsApp/LINE (without email) succeeds
+  const travelHandleInEmail = validateContactPayload({
+    inquiry_type: 'travel_custom',
+    name: 'Li Wei',
+    company: 'PROTECH Travel Concierge',
+    email: 'wxid_liwei88',
+    message: '出行日期：2026-12-01\n人数：2',
+    travel: { people: '2', source: 'travel_page' }
+  });
+  assert.strictEqual(travelHandleInEmail.ok, true, 'travel handle in email field must succeed');
+  assert.strictEqual(travelHandleInEmail.value.email, '');
+  assert.strictEqual(travelHandleInEmail.value.messenger, 'wxid_liwei88');
+
+  const travelMessengerOnly = validateContactPayload({
+    inquiry_type: 'travel_custom',
+    name: 'Li Wei',
+    company: 'PROTECH Travel Concierge',
+    email: '',
+    messenger: '+86 138 0013 8000',
+    message: '出行日期：2026-12-01\n人数：2',
+    travel: { people: '2', source: 'travel_page' }
+  });
+  assert.strictEqual(travelMessengerOnly.ok, true, 'travel messenger-only submission must succeed');
+  assert.strictEqual(travelMessengerOnly.value.messenger, '+86 138 0013 8000');
+
+  const travelWhatsappAlias = validateContactPayload({
+    inquiry_type: 'travel_custom',
+    name: 'Li Wei',
+    company: 'PROTECH Travel Concierge',
+    email: '',
+    whatsapp: '+819012345678',
+    message: '出行日期：2026-12-01\n人数：2'
+  });
+  assert.strictEqual(travelWhatsappAlias.ok, true);
+  assert.strictEqual(travelWhatsappAlias.value.messenger, '+819012345678');
+
+  // 4) blank contact (neither email nor messenger) is rejected
+  const blankContact = validateContactPayload(validBody({ email: '', messenger: '' }));
+  assert.strictEqual(blankContact.ok, false, 'blank contact must be rejected');
+  assert.ok(blankContact.fields.email);
+
   const emptyRes = await expectStatus({}, 400);
   assert.ok(emptyRes.body && emptyRes.body.error);
   assert.ok(emptyRes.body.fields.name);
@@ -98,7 +156,10 @@ async function expectStatus(body, status) {
   assert.ok(missingRes.body.fields.email);
   assert.ok(missingRes.body.fields.message);
 
-  const invalidEmailRes = await expectStatus(validBody({ email: 'bad' }), 400);
+  const blankContactRes = await expectStatus(validBody({ email: '   ', messenger: '' }), 400);
+  assert.ok(blankContactRes.body.fields.email);
+
+  const invalidEmailRes = await expectStatus(validBody({ email: 'bad@' }), 400);
   assert.ok(invalidEmailRes.body.fields.email);
 
   const nullRes = await expectStatus(null, 400);
@@ -108,6 +169,7 @@ async function expectStatus(body, status) {
   await handler({ method: 'POST', headers: {}, body: '{not json' }, stringRes);
   assert.strictEqual(stringRes.statusCode, 400);
 
+  // 5) honeypot website field still silently drops spam
   const honeypotRes = await expectStatus(validBody({ website: 'https://spam.example' }), 200);
   assert.strictEqual(honeypotRes.body && honeypotRes.body.success, true);
   const companyUrlRes = await expectStatus(validBody({ company_url: 'https://spam.example' }), 200);
