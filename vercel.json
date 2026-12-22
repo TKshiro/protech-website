@@ -19,6 +19,9 @@
   "functions": {
     "api/locale-not-found.js": {
       "includeFiles": "frontend/en/404.html,frontend/cn/404.html"
+    },
+    "api/download-request.js": {
+      "maxDuration": 30
     }
   },
   "redirects": [
