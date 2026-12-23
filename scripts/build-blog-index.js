@@ -658,12 +658,8 @@ function assertTaxonomyFiles(rules) {
     const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
     if (config.proxy?.entrypoint !== 'proxy.js') throw new Error('vercel.json proxy entrypoint must be proxy.js');
     const matcher = config.proxy?.matcher || [];
-    if (!matcher.includes('/blog')) {
-        throw new Error('taxonomy proxy matcher must include /blog');
-    }
-    const allowedMatchers = new Set(['/blog', '/blog/:slug', '/en/blog/:slug', '/cn/blog/:slug']);
-    if (matcher.some((pattern) => !allowedMatchers.has(pattern))) {
-        throw new Error('taxonomy proxy matcher must stay limited to /blog and blog slug paths');
+    if (matcher.some((pattern) => pattern !== '/blog')) {
+        throw new Error('taxonomy proxy matcher must stay limited to /blog');
     }
     for (const rule of config.redirects || []) {
         if (rule.source !== '/blog') continue;

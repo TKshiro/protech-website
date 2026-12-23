@@ -4,12 +4,7 @@
   "trailingSlash": false,
   "proxy": {
     "entrypoint": "proxy.js",
-    "matcher": [
-      "/blog",
-      "/blog/:slug",
-      "/en/blog/:slug",
-      "/cn/blog/:slug"
-    ]
+    "matcher": ["/blog"]
   },
   "rewrites": [
     {

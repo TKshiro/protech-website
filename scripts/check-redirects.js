@@ -77,17 +77,11 @@ async function inspect(example) {
  assert.equal(config.bulkRedirectsPath, undefined);
  const movedTravelBlogRedirects = config.redirects.filter(rule => isMovedTravelBlogSource(rule.source) && isExternalDestination(rule.destination));
  assert.equal(movedTravelBlogRedirects.length, 38, 'expected 38 moved 2C travel blog redirects');
- const matcher = config.proxy && config.proxy.matcher || [];
- assert(matcher.includes('/blog'), 'taxonomy proxy matcher must keep /blog');
- for (const pattern of ['/blog/:slug', '/en/blog/:slug', '/cn/blog/:slug']) {
-  assert(matcher.includes(pattern), 'proxy matcher missing '+pattern);
- }
  for (const rule of movedTravelBlogRedirects) {
   assert.equal(rule.destination, expectedTravelBlogDestination(rule.source), rule.source);
   assert.equal(rule.statusCode, 301, rule.source);
   assert.equal(rule.permanent, undefined, rule.source);
  }
- assert.equal(matcher.length, 4, 'proxy matcher should be /blog plus blog slug patterns');
  const concreteRedirects = config.redirects.filter(rule => !isTravelSource(rule.source) && !(isMovedTravelBlogSource(rule.source) && isExternalDestination(rule.destination))).flatMap(expandRule);
  for (const rule of concreteRedirects) {
   assert.equal(rule.permanent,true,rule.source);assert.notEqual(rule.source,rule.destination);
