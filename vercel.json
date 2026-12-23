@@ -4,7 +4,47 @@
   "trailingSlash": false,
   "proxy": {
     "entrypoint": "proxy.js",
-    "matcher": ["/blog"]
+    "matcher": [
+      "/blog",
+      "/blog/hokkaido-winter-model-course-2027",
+      "/blog/hokkaido-winter-model-course-2027.html",
+      "/blog/illumination-2026-2027",
+      "/blog/illumination-2026-2027.html",
+      "/blog/izu-ume-kawazu-sakura-2027",
+      "/blog/izu-ume-kawazu-sakura-2027.html",
+      "/blog/japan-autumn-spots-2026",
+      "/blog/japan-autumn-spots-2026.html",
+      "/blog/japan-christmas-market-2026",
+      "/blog/japan-christmas-market-2026.html",
+      "/blog/japan-hanabi-guide-2026",
+      "/blog/japan-hanabi-guide-2026.html",
+      "/blog/japan-new-year-travel-2026-2027",
+      "/blog/japan-new-year-travel-2026-2027.html",
+      "/blog/japan-summer-spots-2026",
+      "/blog/japan-summer-spots-2026.html",
+      "/blog/koyo-lightup-december-2026",
+      "/blog/koyo-lightup-december-2026.html",
+      "/blog/sapporo-snow-festival-2027",
+      "/blog/sapporo-snow-festival-2027.html",
+      "/blog/shirakawago-lightup-takayama-kanazawa-2027",
+      "/blog/shirakawago-lightup-takayama-kanazawa-2027.html",
+      "/blog/ski-resort-opening-2026-2027",
+      "/blog/ski-resort-opening-2026-2027.html",
+      "/blog/winter-onsen-guide-2026-2027",
+      "/blog/winter-onsen-guide-2026-2027.html",
+      "/en/blog/japan-autumn-spots-2026",
+      "/en/blog/japan-autumn-spots-2026.html",
+      "/en/blog/japan-hanabi-guide-2026",
+      "/en/blog/japan-hanabi-guide-2026.html",
+      "/en/blog/japan-summer-spots-2026",
+      "/en/blog/japan-summer-spots-2026.html",
+      "/cn/blog/japan-autumn-spots-2026",
+      "/cn/blog/japan-autumn-spots-2026.html",
+      "/cn/blog/japan-hanabi-guide-2026",
+      "/cn/blog/japan-hanabi-guide-2026.html",
+      "/cn/blog/japan-summer-spots-2026",
+      "/cn/blog/japan-summer-spots-2026.html"
+    ]
   },
   "rewrites": [
     {
@@ -58,6 +98,196 @@
     {
       "source": "/travel/:path*",
       "destination": "https://travel.pro-tech.jp/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/hokkaido-winter-model-course-2027",
+      "destination": "https://travel.pro-tech.jp/ja/blog/hokkaido-winter-model-course-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/hokkaido-winter-model-course-2027.html",
+      "destination": "https://travel.pro-tech.jp/ja/blog/hokkaido-winter-model-course-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/illumination-2026-2027",
+      "destination": "https://travel.pro-tech.jp/ja/blog/illumination-2026-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/illumination-2026-2027.html",
+      "destination": "https://travel.pro-tech.jp/ja/blog/illumination-2026-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/izu-ume-kawazu-sakura-2027",
+      "destination": "https://travel.pro-tech.jp/ja/blog/izu-ume-kawazu-sakura-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/izu-ume-kawazu-sakura-2027.html",
+      "destination": "https://travel.pro-tech.jp/ja/blog/izu-ume-kawazu-sakura-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/japan-autumn-spots-2026",
+      "destination": "https://travel.pro-tech.jp/ja/blog/japan-autumn-spots-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/japan-autumn-spots-2026.html",
+      "destination": "https://travel.pro-tech.jp/ja/blog/japan-autumn-spots-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/japan-christmas-market-2026",
+      "destination": "https://travel.pro-tech.jp/ja/blog/japan-christmas-market-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/japan-christmas-market-2026.html",
+      "destination": "https://travel.pro-tech.jp/ja/blog/japan-christmas-market-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/japan-hanabi-guide-2026",
+      "destination": "https://travel.pro-tech.jp/ja/blog/japan-hanabi-guide-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/japan-hanabi-guide-2026.html",
+      "destination": "https://travel.pro-tech.jp/ja/blog/japan-hanabi-guide-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/japan-new-year-travel-2026-2027",
+      "destination": "https://travel.pro-tech.jp/ja/blog/japan-new-year-travel-2026-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/japan-new-year-travel-2026-2027.html",
+      "destination": "https://travel.pro-tech.jp/ja/blog/japan-new-year-travel-2026-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/japan-summer-spots-2026",
+      "destination": "https://travel.pro-tech.jp/ja/blog/japan-summer-spots-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/japan-summer-spots-2026.html",
+      "destination": "https://travel.pro-tech.jp/ja/blog/japan-summer-spots-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/koyo-lightup-december-2026",
+      "destination": "https://travel.pro-tech.jp/ja/blog/koyo-lightup-december-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/koyo-lightup-december-2026.html",
+      "destination": "https://travel.pro-tech.jp/ja/blog/koyo-lightup-december-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/sapporo-snow-festival-2027",
+      "destination": "https://travel.pro-tech.jp/ja/blog/sapporo-snow-festival-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/sapporo-snow-festival-2027.html",
+      "destination": "https://travel.pro-tech.jp/ja/blog/sapporo-snow-festival-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/shirakawago-lightup-takayama-kanazawa-2027",
+      "destination": "https://travel.pro-tech.jp/ja/blog/shirakawago-lightup-takayama-kanazawa-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/shirakawago-lightup-takayama-kanazawa-2027.html",
+      "destination": "https://travel.pro-tech.jp/ja/blog/shirakawago-lightup-takayama-kanazawa-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ski-resort-opening-2026-2027",
+      "destination": "https://travel.pro-tech.jp/ja/blog/ski-resort-opening-2026-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ski-resort-opening-2026-2027.html",
+      "destination": "https://travel.pro-tech.jp/ja/blog/ski-resort-opening-2026-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/winter-onsen-guide-2026-2027",
+      "destination": "https://travel.pro-tech.jp/ja/blog/winter-onsen-guide-2026-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/winter-onsen-guide-2026-2027.html",
+      "destination": "https://travel.pro-tech.jp/ja/blog/winter-onsen-guide-2026-2027",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/japan-autumn-spots-2026",
+      "destination": "https://travel.pro-tech.jp/en/blog/japan-autumn-spots-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/japan-autumn-spots-2026.html",
+      "destination": "https://travel.pro-tech.jp/en/blog/japan-autumn-spots-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/japan-hanabi-guide-2026",
+      "destination": "https://travel.pro-tech.jp/en/blog/japan-hanabi-guide-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/japan-hanabi-guide-2026.html",
+      "destination": "https://travel.pro-tech.jp/en/blog/japan-hanabi-guide-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/japan-summer-spots-2026",
+      "destination": "https://travel.pro-tech.jp/en/blog/japan-summer-spots-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/japan-summer-spots-2026.html",
+      "destination": "https://travel.pro-tech.jp/en/blog/japan-summer-spots-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/cn/blog/japan-autumn-spots-2026",
+      "destination": "https://travel.pro-tech.jp/blog/japan-autumn-spots-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/cn/blog/japan-autumn-spots-2026.html",
+      "destination": "https://travel.pro-tech.jp/blog/japan-autumn-spots-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/cn/blog/japan-hanabi-guide-2026",
+      "destination": "https://travel.pro-tech.jp/blog/japan-hanabi-guide-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/cn/blog/japan-hanabi-guide-2026.html",
+      "destination": "https://travel.pro-tech.jp/blog/japan-hanabi-guide-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/cn/blog/japan-summer-spots-2026",
+      "destination": "https://travel.pro-tech.jp/blog/japan-summer-spots-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/cn/blog/japan-summer-spots-2026.html",
+      "destination": "https://travel.pro-tech.jp/blog/japan-summer-spots-2026",
       "statusCode": 301
     },
     {
