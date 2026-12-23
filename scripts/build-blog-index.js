@@ -661,11 +661,9 @@ function assertTaxonomyFiles(rules) {
     if (!matcher.includes('/blog')) {
         throw new Error('taxonomy proxy matcher must include /blog');
     }
-    const movedTravelBlogSources = new Set((config.redirects || [])
-        .filter((rule) => rule.statusCode === 301 && typeof rule.destination === 'string' && rule.destination.startsWith('https://travel.pro-tech.jp/') && /^\/(?:en\/|cn\/)?blog\//.test(rule.source))
-        .map((rule) => rule.source));
-    if (matcher.some((pattern) => pattern !== '/blog' && !movedTravelBlogSources.has(pattern))) {
-        throw new Error('taxonomy proxy matcher must stay limited to /blog and moved travel blog URLs');
+    const allowedMatchers = new Set(['/blog', '/blog/:slug', '/en/blog/:slug', '/cn/blog/:slug']);
+    if (matcher.some((pattern) => !allowedMatchers.has(pattern))) {
+        throw new Error('taxonomy proxy matcher must stay limited to /blog and blog slug paths');
     }
     for (const rule of config.redirects || []) {
         if (rule.source !== '/blog') continue;
