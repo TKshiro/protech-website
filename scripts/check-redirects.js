@@ -16,8 +16,18 @@ const requiredTravelRedirects = [
 function isTravelSource(source) {
  return source === '/travel' || source === '/travel/' || source.startsWith('/travel/');
 }
+function isMovedTravelBlogSource(source) {
+ return /^\/(?:en\/|cn\/)?blog\/[^/]+(?:\.html)?$/.test(source);
+}
 function isExternalDestination(destination) {
  return /^https?:\/\//i.test(destination);
+}
+function expectedTravelBlogDestination(source) {
+ const clean = source.replace(/\.html$/, '');
+ if (clean.startsWith('/en/blog/')) return 'https://travel.pro-tech.jp/en/blog/' + clean.slice('/en/blog/'.length);
+ if (clean.startsWith('/cn/blog/')) return 'https://travel.pro-tech.jp/blog/' + clean.slice('/cn/blog/'.length);
+ if (clean.startsWith('/blog/')) return 'https://travel.pro-tech.jp/ja/blog/' + clean.slice('/blog/'.length);
+ throw new Error(source);
 }
 async function inspect(example) {
  let url=example.url, hops=0;
@@ -65,7 +75,14 @@ async function inspect(example) {
  assert(!config.redirects.some(rule => isTravelSource(rule.source) && !isExternalDestination(rule.destination)), 'internal /travel redirect remains');
  assert(!config.rewrites.some(rule => isTravelSource(rule.source)), 'travel rewrite would shadow redirects');
  assert.equal(config.bulkRedirectsPath, undefined);
- const concreteRedirects = config.redirects.filter(rule => !isTravelSource(rule.source)).flatMap(expandRule);
+ const movedTravelBlogRedirects = config.redirects.filter(rule => isMovedTravelBlogSource(rule.source) && isExternalDestination(rule.destination));
+ assert.equal(movedTravelBlogRedirects.length, 38, 'expected 38 moved 2C travel blog redirects');
+ for (const rule of movedTravelBlogRedirects) {
+  assert.equal(rule.destination, expectedTravelBlogDestination(rule.source), rule.source);
+  assert.equal(rule.statusCode, 301, rule.source);
+  assert.equal(rule.permanent, undefined, rule.source);
+ }
+ const concreteRedirects = config.redirects.filter(rule => !isTravelSource(rule.source) && !(isMovedTravelBlogSource(rule.source) && isExternalDestination(rule.destination))).flatMap(expandRule);
  for (const rule of concreteRedirects) {
   assert.equal(rule.permanent,true,rule.source);assert.notEqual(rule.source,rule.destination);
   assert(destinationExists(rule.destination),rule.destination);
