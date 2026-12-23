@@ -103,6 +103,8 @@ function loadModel() {
 
     const posts = items.filter((item) => item.kind === 'post');
     const cases = items.filter((item) => item.kind === 'case');
+    const listedItems = items.filter((item) => item.listed !== false);
+    const listedPosts = listedItems.filter((item) => item.kind === 'post');
     const livePosts = fs.readdirSync(path.join(FRONTEND, 'blog'))
         .filter((name) => name.endsWith('.html') && !REDIRECT_POSTS.has(name));
     const indexedPosts = new Set(posts.map((item) => `${item.slug}.html`));
@@ -115,10 +117,10 @@ function loadModel() {
     if (cases.length !== 3) throw new Error(`Expected 3 case cards, found ${cases.length}`);
 
     const spotlightSlugs = (data.spotlight && data.spotlight.slugs) || [];
-    if (spotlightSlugs.length < 1) throw new Error('Seasonal spotlight needs at least one slug');
+    if (spotlightSlugs.length < 1) throw new Error('Spotlight needs at least one slug');
     for (const slug of spotlightSlugs) {
-        const item = items.find((entry) => entry.slug === slug);
-        if (!item || item.category !== 'seasonal') throw new Error(`Spotlight slug must be a seasonal post: ${slug}`);
+        const item = listedItems.find((entry) => entry.slug === slug);
+        if (!item) throw new Error(`Spotlight slug must be a listed post: ${slug}`);
     }
 
     for (const item of items) {
@@ -127,7 +129,7 @@ function loadModel() {
         if (!fs.existsSync(imagePath)) throw new Error(`${item.slug}: missing image ${item.image}`);
     }
 
-    return { data, categories, categoryById, tags, tagBySlug, items, posts, cases };
+    return { data, categories, categoryById, tags, tagBySlug, items: listedItems, posts: listedPosts, cases, allItems: items };
 }
 
 function countsFor(items) {
@@ -392,7 +394,7 @@ function renderBlog(context, chrome) {
     const { data, categories, items, tagBySlug, tagCounts } = context;
     const sorted = sortItems(items);
     const pageSize = data.pageSize || 12;
-    const description = 'PROTECHのブログ。プラットフォーム運用、季節・旅行ガイド、集客ノウハウ・費用、市場データ、導入事例から記事を探せます。';
+    const description = 'PROTECHのブログ。プラットフォーム運用、集客ノウハウ・費用、市場データ、導入事例から記事を探せます。';
     const title = 'ブログ - PROTECH株式会社';
     const spotlightItems = data.spotlight.slugs.map((slug) => items.find((item) => item.slug === slug));
     const hotTags = context.tags
@@ -402,7 +404,7 @@ function renderBlog(context, chrome) {
         .slice(0, 10);
 
     const tabs = [`<a href="/blog" role="tab" aria-selected="true" data-category="all" class="category-tab shrink-0 whitespace-nowrap rounded-full border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600">すべて <span class="ml-1 text-xs opacity-90">${items.length}</span></a>`]
-        .concat(categories.map((category) => {
+        .concat(categories.filter((category) => (context.categoryCounts[category.id] || 0) > 0).map((category) => {
             const count = context.categoryCounts[category.id] || 0;
             return `<a href="${esc(category.path)}" role="tab" aria-selected="false" data-category="${esc(category.id)}" class="category-tab shrink-0 whitespace-nowrap rounded-full border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600">${esc(category.label)} <span class="ml-1 text-xs opacity-90">${count}</span></a>`;
         })).join('');
@@ -457,7 +459,7 @@ ${jsonLd(breadcrumb([
         <header class="mb-8 border-b border-slate-100 pb-8">
             <p class="mb-3 text-xs font-bold tracking-[0.2em] text-tech-blue">BLOG</p>
             <h1 class="serif mb-4 text-3xl font-bold text-tech-blue md:text-5xl">ブログ</h1>
-            <p class="max-w-3xl text-sm leading-relaxed text-slate-500">プラットフォーム運用、季節の旅行ガイド、集客ノウハウと費用、市場データ、導入事例から探せます。キーワード検索とタグは、このページの中で記事を絞り込みます。</p>
+            <p class="max-w-3xl text-sm leading-relaxed text-slate-500">プラットフォーム運用、集客ノウハウと費用、市場データ、導入事例から探せます。キーワード検索とタグは、このページの中で記事を絞り込みます。</p>
         </header>
         <section class="mb-8 min-w-0" aria-labelledby="spotlight-heading">
             <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -465,7 +467,7 @@ ${jsonLd(breadcrumb([
                     <h2 id="spotlight-heading" class="text-lg font-bold text-tech-blue">${esc(data.spotlight.title)}</h2>
                     <p class="mt-1 max-w-3xl text-sm leading-relaxed text-slate-500">${esc(data.spotlight.intro)}</p>
                 </div>
-                <a href="/blog/category/seasonal" class="text-xs font-bold text-blue-700">季節・旅行ガイドをすべて見る</a>
+                <a href="/blog/category/growth" class="text-xs font-bold text-blue-700">集客ノウハウ・費用をすべて見る</a>
             </div>
             <div class="flex min-w-0 gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible">${spotlight}</div>
         </section>
@@ -504,7 +506,10 @@ function renderHub(page, items, context, chrome) {
     const pageSize = context.data.pageSize || 12;
     const cards = sorted.map((item, index) => cardHtml(item, { ...context, hubCard: true }, index >= pageSize)).join('\n');
     const more = sorted.length > pageSize ? '<div class="mt-8 text-center"><button id="hub-more" type="button" class="btn-coral rounded-full px-6 py-3 text-sm font-bold">もっと見る</button></div>' : '';
-    const categoryLinks = context.categories.map((category) => {
+    const categoryLinks = context.categories.filter((category) => {
+        const current = page.kind === 'category' && category.id === page.id;
+        return current || (context.categoryCounts[category.id] || 0) > 0;
+    }).map((category) => {
         const current = page.kind === 'category' && category.id === page.id;
         return current
             ? `<span class="font-bold text-tech-blue" aria-current="page">${esc(category.label)}</span>`

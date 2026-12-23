@@ -675,10 +675,10 @@ const BLOG_I18N = {
         },
         listing: {
             title: 'Blog - PROTECH Inc.',
-            description: 'PROTECH Blog. We deliver the latest information and insights on Xiaohongshu marketing, web development, and digital strategy.',
+            description: 'PROTECH Blog. Articles on Xiaohongshu, Dianping, and inbound marketing for businesses in Japan.',
             heading: 'Insights & Knowledge',
             kicker: 'BLOG',
-            subheading: 'Marketing & Development Insights',
+            subheading: 'China SNS & Inbound Marketing Insights',
             all: 'All',
             readMore: 'Read More'
         },
@@ -717,10 +717,10 @@ const BLOG_I18N = {
         },
         listing: {
             title: '博客 - PROTECH 株式会社',
-            description: 'PROTECH博客整理小红书营销、网页开发与数字战略文章，供关注日本市场与访日集客的读者参考，欢迎阅读。',
+            description: 'PROTECH博客整理小红书营销、大众点评与访日集客文章，供关注日本市场与中国SNS运营的读者参考，欢迎阅读。',
             heading: '博客',
             kicker: '博客',
-            subheading: '小红书营销、访日集客与技术开发的专业内容',
+            subheading: '小红书营销、大众点评与访日集客的专业内容',
             all: '全部',
             readMore: '阅读全文'
         },
@@ -977,7 +977,7 @@ function generatePostHTML(post, availableLangs, allPostsOfLang = []) {
     <link
         href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Noto+Serif+JP:wght@600&display=swap"
         rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="/assets/css/aos.css" rel="stylesheet">
 
     <style>
         :root { --tech-blue: #001A33; --coral: #E86B7A; }
@@ -1138,7 +1138,7 @@ ${getNavHTML(post.lang, false, post.slug, availableLangs)}
 
 ${getFooterHTML(post.lang)}
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="/assets/js/aos.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             AOS.init({ duration: 1000, once: true });
@@ -1553,7 +1553,7 @@ function generateBlogListingHTML(posts, lang) {
     <link
         href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap"
         rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="/assets/css/aos.css" rel="stylesheet">
 
     <style>
         :root { --tech-blue: #001A33; --coral: #E86B7A; }
@@ -1621,7 +1621,7 @@ ${postItems}
 
 ${getFooterHTML(lang)}
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="/assets/js/aos.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             AOS.init({ duration: 1000, once: true });
