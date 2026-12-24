@@ -271,6 +271,23 @@
   ],
   "items": [
     {
+      "slug": "dianping-review-coupon-operations",
+      "kind": "post",
+      "url": "/blog/dianping-review-coupon-operations",
+      "title": "大衆点評の口コミ返信・クーポン・予約導線の運用実務｜日本の飲食店・店舗が来店率を高める手順",
+      "excerpt": "日本の飲食店・店舗向けに、大衆点評の店舗情報整備、中国語での口コミ返信テンプレート（好評・低評価）、クーポン・セット設計、予約導線と店頭連携を4ステップで解説します。",
+      "image": "/assets/images/dianping-review-coupon-operations-cover.webp",
+      "dateLabel": "2026.12.24",
+      "sortDate": "2026-12-24",
+      "category": "platform",
+      "tags": [
+        "dianping",
+        "store-ops",
+        "checklist",
+        "funnel"
+      ]
+    },
+    {
       "slug": "china-sns-agency-selection-guide",
       "kind": "post",
       "url": "/blog/china-sns-agency-selection-guide",
