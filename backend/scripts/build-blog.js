@@ -1249,7 +1249,7 @@ function generateSitemap(postsJa, postsEn, postsCn) {
         { urls: { ja: '/services', en: '/en/services', cn: '/cn/services' }, priority: '0.8', changefreq: 'monthly' },
         { urls: { ja: '/contact', en: '/en/contact', cn: '/cn/contact' }, priority: '0.8', changefreq: 'monthly' },
         { urls: { ja: '/company', en: '/en/company', cn: '/cn/company' }, priority: '0.7', changefreq: 'monthly' },
-        { urls: { ja: '/blog', en: '/en/blog', cn: '/cn/blog' }, priority: '0.7', changefreq: 'weekly' },
+        { urls: { ja: '/blog' }, priority: '0.7', changefreq: 'weekly' },
         { urls: { ja: '/cases', en: '/en/cases', cn: '/cn/cases' }, priority: '0.7', changefreq: 'monthly' },
         { urls: { ja: '/cases/local-tourism' }, priority: '0.6', changefreq: 'monthly' },
         { urls: { ja: '/cases/huadiao-zuiji-guo', en: '/en/cases/huadiao-zuiji-guo', cn: '/cn/cases/huadiao-zuiji-guo' }, priority: '0.6', changefreq: 'monthly' },
@@ -1529,19 +1529,15 @@ function generateBlogListingHTML(posts, lang) {
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">${lang === 'ja' ? '' : '\n    <meta name="robots" content="noindex, follow">'}
     <title>${translations.title}</title>
     <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 
     <meta name="description" content="${translations.description}">
     <link rel="canonical" href="${SITE_URL}${langPrefix}/blog">
-    <link rel="alternate" type="application/rss+xml" title="PROTECH Blog RSS" href="${SITE_URL}${langPrefix === '' ? '' : langPrefix}/rss.xml">
-    
-    <!-- Hreflang Tags for Blog Listing -->
+    <link rel="alternate" type="application/rss+xml" title="PROTECH Blog RSS" href="${SITE_URL}${langPrefix === '' ? '' : langPrefix}/rss.xml">${lang === 'ja' ? `
     <link rel="alternate" hreflang="ja" href="${SITE_URL}/blog" />
-    <link rel="alternate" hreflang="en" href="${SITE_URL}/en/blog" />
-    <link rel="alternate" hreflang="zh-Hans" href="${SITE_URL}/cn/blog" />
-    <link rel="alternate" hreflang="x-default" href="${SITE_URL}/blog" />
+    <link rel="alternate" hreflang="x-default" href="${SITE_URL}/blog" />` : ''}
 
     <meta property="og:title" content="${translations.title}">
     <meta property="og:description" content="${translations.description}">
