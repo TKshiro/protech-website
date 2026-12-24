@@ -271,6 +271,41 @@
   ],
   "items": [
     {
+      "slug": "china-sns-agency-selection-guide",
+      "kind": "post",
+      "url": "/blog/china-sns-agency-selection-guide",
+      "title": "中国SNS運用代行の選び方｜小紅書・大衆点評・抖音・WeChatの依頼範囲と費用の比較ポイント",
+      "excerpt": "中国SNS運用代行を検討する日本企業向けに、小紅書・大衆点評・抖音・WeChatで依頼できる範囲の違い、媒体の選び方、代行会社の比較ポイント、費用の見方を整理しました。見積もり前のチェックリスト付きです。",
+      "image": "/assets/images/china-sns-agency-selection-guide-cover.webp",
+      "dateLabel": "2026.12.24",
+      "sortDate": "2026-12-24",
+      "category": "growth",
+      "tags": [
+        "china",
+        "cost",
+        "checklist",
+        "xiaohongshu",
+        "dianping"
+      ]
+    },
+    {
+      "slug": "dianping-listing-agency-guide",
+      "kind": "post",
+      "url": "/blog/dianping-listing-agency-guide",
+      "title": "大衆点評の掲載代行とは？依頼できる範囲と代行会社の選び方",
+      "excerpt": "大衆点評の掲載代行で依頼できる作業範囲、自分で進める場合との違い、代行会社を選ぶときの確認項目、費用の見方を日本の店舗向けに整理しました。掲載だけの依頼可否や契約前のチェックリストも掲載しています。",
+      "image": "/assets/images/dianping-listing-agency-guide-cover.webp",
+      "dateLabel": "2026.12.24",
+      "sortDate": "2026-12-24",
+      "category": "growth",
+      "tags": [
+        "dianping",
+        "cost",
+        "checklist",
+        "account-ops"
+      ]
+    },
+    {
       "slug": "wechat-agency-selection-guide",
       "kind": "post",
       "url": "/blog/wechat-agency-selection-guide",
@@ -1061,11 +1096,12 @@
       "slug": "agency-checklist",
       "kind": "post",
       "url": "/blog/agency-checklist",
-      "title": "小紅書運用代行を選ぶ際の7つのチェックポイント",
-      "excerpt": "小紅書の運用を外部に委託する際、失敗しないために確認すべき7つのポイントを解説。実績・体制・レポーティングなど、代理店選びで見落としがちな観点を整理しました。",
-      "image": "/assets/images/office.jpg",
-      "dateLabel": "2026.04.10",
-      "sortDate": "2026-04-10",
+      "title": "小紅書（RED・rednote）運用代行の選び方｜費用の見方と依頼前の7つのチェックポイント",
+      "excerpt": "小紅書（RED・rednote）の運用代行を検討する日本企業向けに、依頼できる作業範囲、費用の見方、代行会社を選ぶ7つのチェックポイント、自社運用との比較を整理しました。見積もり前に確認したい項目も掲載しています。",
+      "image": "/assets/images/agency-checklist-cover.webp",
+      "dateLabel": "更新 2026.12.24",
+      "publishedLabel": "初回 2026.04.10",
+      "sortDate": "2026-12-24",
       "category": "growth",
       "tags": [
         "xiaohongshu",
