@@ -442,8 +442,6 @@ function renderBlog(context, chrome) {
     const extraHead = `${preloadFor(spotlightItems[0])}
     <link rel="alternate" type="application/rss+xml" title="PROTECH Blog RSS" href="${SITE}/rss.xml">
     <link rel="alternate" hreflang="ja" href="${SITE}/blog">
-    <link rel="alternate" hreflang="en" href="${SITE}/en/blog">
-    <link rel="alternate" hreflang="zh-Hans" href="${SITE}/cn/blog">
     <link rel="alternate" hreflang="x-default" href="${SITE}/blog">
     <script type="application/ld+json">
 ${jsonLd(blogSchema)}
