@@ -1033,17 +1033,18 @@
       "slug": "inbound-spending-behavior-2026",
       "kind": "post",
       "url": "/blog/inbound-spending-behavior-2026",
-      "title": "訪日外国人の消費行動データ分析【2026年最新】国籍別・カテゴリ別の傾向と集客への活かし方",
-      "excerpt": "訪日外国人の消費行動を国籍別・カテゴリ別に徹底分析。中国・韓国・台湾・欧米別の購買傾向・消費額データから、インバウンド集客戦略に活かすポイントまで2026年最新情報。",
-      "image": "/assets/images/blog-inbound-spending-data.jpeg",
-      "dateLabel": "2026.04.24",
-      "sortDate": "2026-04-24",
+      "title": "訪日外国人・中国人観光客の数と消費額・割合【2026年最新データ】",
+      "excerpt": "JNTO（2026年11月推計）と観光庁（2026年7-9月期2次速報・2025年確報）の公式データで、訪日外客数・訪日中国人の消費額と構成比・1人当たり買物代を整理。2026年の人数減でも中国SNS集客が重要な理由と予算配分を解説します。",
+      "image": "/assets/images/inbound-consumption-dutyfree.webp",
+      "dateLabel": "更新 2026.12.24",
+      "sortDate": "2026-12-24",
       "category": "market",
       "tags": [
         "data",
         "inbound-trends",
         "china"
-      ]
+      ],
+      "publishedLabel": "初回 2026.04.24"
     },
     {
       "slug": "douyin-restaurant-inbound",
