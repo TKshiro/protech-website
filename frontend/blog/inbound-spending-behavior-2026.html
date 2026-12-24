@@ -1,73 +1,263 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7QYC9JLZ1M"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7QYC9JLZ1M');</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google" content="notranslate">
-    <title>訪日外国人の消費行動データ分析【2026年最新】国籍別・カテゴリ別の傾向と集客への活かし方 | PROTECH株式会社</title>
-    <meta name="description" content="訪日外国人の消費行動を国籍別・カテゴリ別に徹底分析。中国・韓国・台湾・欧米別の購買傾向・消費額データから、インバウンド集客戦略に活かすポイントまで2026年最新情報。">
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+
+    <title>訪日外国人・中国人観光客の数と消費額・割合【2026年最新データ】｜PROTECH</title>
+    <meta name="description" content="JNTO（2026年11月推計）と観光庁（2026年7-9月期2次速報・2025年確報）の公式データで、訪日外客数・訪日中国人の消費額と構成比・1人当たり買物代を整理。2026年の人数減でも中国SNS集客が重要な理由と予算配分を解説します。">
     <link rel="canonical" href="https://pro-tech.jp/blog/inbound-spending-behavior-2026">
-    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
-    <meta property="og:title" content="訪日外国人の消費行動データ分析【2026年最新】国籍別・カテゴリ別の傾向と集客への活かし方 | PROTECH株式会社">
-    <meta property="og:description" content="訪日外国人の消費行動を国籍別・カテゴリ別に徹底分析。購買傾向・消費額データからインバウンド集客戦略に活かすポイントまで2026年最新情報。">
+
+    <meta property="og:title" content="訪日外国人・中国人観光客の数と消費額・割合【2026年最新データ】｜PROTECH">
+    <meta property="og:description" content="JNTO（2026年11月推計）と観光庁（2026年7-9月期2次速報・2025年確報）の公式データで、訪日外客数・訪日中国人の消費額と構成比・1人当たり買物代を整理。2026年の人数減でも中国SNS集客が重要な理由と予算配分を解説します。">
     <meta property="og:type" content="article">
-    <meta property="article:published_time" content="2026-04-24">
-    <meta property="article:author" content="PROTECH株式会社">
     <meta property="og:url" content="https://pro-tech.jp/blog/inbound-spending-behavior-2026">
     <meta property="og:locale" content="ja_JP">
-    <meta property="og:image" content="https://pro-tech.jp/assets/images/blog-inbound-spending-data.jpeg">
+    <meta property="og:image" content="https://pro-tech.jp/assets/images/inbound-consumption-dutyfree.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="669">
+    <meta property="article:published_time" content="2026-04-24T00:00:00+09:00">
+    <meta property="article:modified_time" content="2026-12-24T12:00:00+09:00">
+    <meta property="article:author" content="PROTECH株式会社">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="訪日外国人の消費行動データ分析【2026年最新】">
-    <meta name="twitter:description" content="国籍別・カテゴリ別の購買傾向データからインバウンド集客戦略に活かすポイントまで徹底解説。">
+    <meta name="twitter:title" content="訪日外国人・中国人観光客の数と消費額・割合【2026年最新データ】｜PROTECH">
+    <meta name="twitter:description" content="JNTO（2026年11月推計）と観光庁（2026年7-9月期2次速報・2025年確報）の公式データで、訪日外客数・訪日中国人の消費額と構成比・1人当たり買物代を整理。2026年の人数減でも中国SNS集客が重要な理由と予算配分を解説します。">
+    <meta name="twitter:image" content="https://pro-tech.jp/assets/images/inbound-consumption-dutyfree.webp">
 
-    <link href="../assets/css/tailwind.css?v=0dcde9de" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/tailwind.css?v=0dcde9de">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/aos.css?v=1aa8845f" media="print" onload="this.media='all'">
 
     <style>
-        :root { --tech-blue: #001A33; --coral: #B4495A; --font-h1: 48px; --font-h2: 24px; --font-body: 15px; }
-        body { font-family: 'Noto Sans JP', sans-serif; font-size: var(--font-body); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
-        h1 { font-size: clamp(28px, 4vw, var(--font-h1)); }
-        h2 { font-size: var(--font-h2); }
-        .glass-nav { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); }
-        .nav-link { transition: color 0.2s; }
-        .nav-link:hover { color: var(--coral); }
-        .btn-coral { background: var(--coral); color: white; transition: opacity 0.2s; }
+        :root { --tech-blue: #001A33; --coral: #B4495A; }
+        .btn-coral { background-color: #B4495A !important; color: white !important; transition: opacity 0.2s; }
         .btn-coral:hover { opacity: 0.85; }
-        .hamburger line { transition: all 0.3s; transform-origin: center; }
+        .nav-link { transition: color 0.2s; }
+        .nav-link:hover { color: #B4495A !important; }
+        body { font-family: 'Noto Sans JP', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        .serif { font-family: 'Noto Serif JP', serif; }
+        .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+        #mobile-menu { transition: transform 0.3s ease-in-out; }
+        .hamburger line { transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-origin: center; }
         .hamburger.active #line1 { transform: translateY(7px) rotate(45deg); }
-        .hamburger.active #line2 { opacity: 0; }
+        .hamburger.active #line2 { opacity: 0; transform: translateX(-10px); }
         .hamburger.active #line3 { transform: translateY(-7px) rotate(-45deg); }
-        .article-body h2 { font-size: var(--font-h2); font-weight: 700; color: var(--tech-blue); margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #B4495A; }
-        .article-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--tech-blue); margin-top: 1.8rem; margin-bottom: 0.6rem; }
-        .article-body p { color: #475569; line-height: 2; margin-bottom: 1.4rem; }
-        .article-body ul, .article-body ol { color: #475569; line-height: 2; margin-bottom: 1.4rem; padding-left: 1.5rem; }
-        .article-body li { margin-bottom: 0.4rem; }
-        .article-body strong { color: var(--tech-blue); font-weight: 700; }
-        .article-body blockquote { border-left: 4px solid var(--coral); padding: 1rem 1.5rem; background: #FFF0F1; border-radius: 0 0.5rem 0.5rem 0; margin: 1.5rem 0; color: #64748b; }
+
+        .blog-content h2 { font-size: 1.5rem; font-weight: 700; color: #001A33; margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #e5e7eb; }
+        .blog-content h3 { font-size: 1.25rem; font-weight: 700; color: #001A33; margin-top: 2rem; margin-bottom: 0.75rem; }
+        .blog-content p { color: #475569; line-height: 2; margin-bottom: 1.5rem; }
+        .blog-content ul, .blog-content ol { color: #475569; line-height: 2; margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        .blog-content ul { list-style-type: disc; }
+        .blog-content ol { list-style-type: decimal; }
+        .blog-content li { margin-bottom: 0.5rem; }
+        .blog-content strong { color: #001A33; }
+        .blog-content a { color: #2563eb; text-decoration: underline; }
+        .blog-content a:hover { color: #1d4ed8; }
+        .blog-content a[target="_blank"] { overflow-wrap: anywhere; }
+        .blog-content blockquote { border-left: 4px solid #001A33; padding-left: 1rem; color: #64748b; font-style: italic; margin: 1.5rem 0; }
+        .blog-content hr { border-top: 1px solid #e5e7eb; margin: 2.5rem 0; }
+        .blog-content code { background: #f1f5f9; padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-size: 0.875rem; }
+        .blog-content pre { background: #0f172a; color: #e2e8f0; padding: 1.5rem; border-radius: 0.75rem; overflow-x: auto; margin-bottom: 1.5rem; }
+        .blog-content pre code { background: transparent; padding: 0; }
+        .blog-content img { border-radius: 0.75rem; margin: 1.5rem 0; max-width: 100%; height: auto; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .dual-cta { margin: 2rem 0 0; }
+        .dual-cta-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        @media (min-width: 768px) { .dual-cta-grid { grid-template-columns: 1fr 1fr; } }
+        .dual-cta-card { border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.25rem; min-width: 0; }
+        .dual-cta-travel { background: #ecfdf5; border-color: #a7f3d0; }
+        .dual-cta-business { background: #f8fafc; }
+        .dual-cta-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+        .dual-cta-travel .dual-cta-kicker { color: #047857; }
+        .dual-cta-business .dual-cta-kicker { color: #B4495A; }
+        .dual-cta-title { font-weight: 700; color: #001A33; font-size: 1.05rem; }
+        .blog-content .dual-cta p { line-height: 1.7; margin-bottom: 0.75rem; }
+        .blog-content .dual-cta a.dual-cta-btn { display: inline-flex; align-items: center; margin: 0 0.4rem 0.4rem 0; padding: 0.45rem 0.8rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #001A33; text-decoration: none; font-size: 0.8125rem; font-weight: 700; line-height: 1.4; }
+        .blog-content .dual-cta a.dual-cta-btn-primary { background: #B4495A; border-color: #B4495A; color: #fff; }
+        .dual-cta-actions { margin-bottom: 0 !important; }
+
+        .article-toc { border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1rem 1.25rem; margin: 0 0 1.5rem; background: #f8fafc; }
+        .article-toc-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: #001A33; margin-bottom: 0.5rem; }
+        .blog-content .article-toc ol { margin-bottom: 0; }
+        .blog-content .article-toc a { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 24px; text-decoration: none; }
+        .blog-column { min-width: 0; max-width: 100%; }
+        .table-wrap { overflow-x: auto; max-width: 100%; margin: 0 0 1.5rem; -webkit-overflow-scrolling: touch; }
+        .blog-content table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; line-height: 1.6; min-width: 760px; }
+        .blog-content th, .blog-content td { border: 1px solid #e2e8f0; padding: 0.55rem 0.65rem; vertical-align: top; text-align: left; }
+        .blog-content th { background: #f8fafc; color: #001A33; }
+        .blog-content caption { caption-side: bottom; text-align: left; color: #64748b; font-size: 0.75rem; padding-top: 0.5rem; }
+        .blog-hero { width: 100%; max-width: none; margin-left: auto; margin-right: auto; }
+        .blog-hero figcaption { color: #64748b; font-size: 0.75rem; line-height: 1.7; margin: 0.75rem 0 0; text-align: left; }
+        .blog-hero img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; border-radius: 1.5rem; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+        @media (max-width: 767px) {
+            .blog-hero { width: calc(100% + 4rem); max-width: none; margin-left: -2rem; margin-right: -2rem; }
+            .blog-hero img { border-radius: 0; }
+            .blog-hero figcaption { margin-left: 2rem; margin-right: 2rem; }
+        }
+        .blog-content figure { margin: 0 0 1.75rem; }
+        .blog-content figure img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; border-radius: 0.75rem; }
+        .blog-content figcaption { color: #64748b; font-size: 0.75rem; line-height: 1.7; margin: 0.65rem 0 0; text-align: left; }
+        .verify-badge { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0 0 1.25rem; padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; }
+        .tag-row a { display: inline-flex; align-items: center; min-height: 24px; padding: 0.2rem 0.7rem; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: #334155; text-decoration: none; font-size: 0.75rem; font-weight: 700; }
+        .blog-content .tag-row a { color: #334155; text-decoration: none; }
+
         .toc-link { transition: color 0.2s; }
         .toc-link:hover { color: var(--coral); }
         .toc-link.active { color: var(--coral); font-weight: 700; }
-        .point-card { border-left: 4px solid var(--coral); background: #f8f9fa; padding: 1.25rem 1.5rem; border-radius: 0 0.75rem 0.75rem 0; margin: 1.5rem 0; }
-        .data-table th { background: var(--tech-blue); color: white; padding: 0.75rem 1rem; text-align: left; font-size: 0.875rem; }
-        .data-table td { padding: 0.75rem 1rem; border-bottom: 1px solid #e5e7eb; font-size: 0.875rem; color: #475569; }
-        .data-table tr:last-child td { border-bottom: none; }
-        .data-table tr:nth-child(even) td { background: #f8fafc; }
-        .stat-card { background: linear-gradient(135deg, #001A33, #003366); color: white; border-radius: 1rem; padding: 1.5rem; text-align: center; }
-        .stat-num { font-size: 2.2rem; font-weight: 900; color: #B4495A; line-height: 1.1; }
-        .nationality-bar { height: 0.5rem; border-radius: 999px; margin: 0.25rem 0; }
+        #auto-toc a.toc-link { display: flex; align-items: center; box-sizing: border-box; min-height: 24px; }
+        #auto-toc a.toc-sublink { display: flex; align-items: center; box-sizing: border-box; min-height: 24px; padding-top: 0.25rem; padding-bottom: 0.25rem; line-height: 1.4; }
+        .sidebar-sticky { display: flex; flex-direction: column; gap: 1.5rem; }
+        @media (min-width: 1024px) {
+            .sidebar-sticky {
+                position: sticky;
+                top: 7rem;
+                max-height: calc(100vh - 8.5rem);
+                z-index: 20;
+            }
+            .sidebar-sticky .author-card,
+            .sidebar-sticky .cta-card { flex-shrink: 0; }
+            .sidebar-sticky .toc-card {
+                flex: 1 1 auto;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+            .sidebar-sticky .toc-card > h3 { flex-shrink: 0; }
+            .sidebar-sticky .toc-scroll {
+                flex: 1 1 auto;
+                min-height: 0;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                scrollbar-width: thin;
+                scrollbar-color: #cbd5e1 transparent;
+                padding-right: 0.35rem;
+            }
+            .sidebar-sticky .toc-scroll::-webkit-scrollbar { width: 6px; }
+            .sidebar-sticky .toc-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        }
+
+        .blog-content figure.flow-guide { max-width: 32rem; margin-left: auto; margin-right: auto; }
+        .blog-content figure.flow-guide img { width: 100%; max-width: 32rem; height: auto; margin-left: auto; margin-right: auto; }
+            .point-card { border-left: 4px solid var(--coral, #B4495A); background: #f8f9fa; padding: 1.25rem 1.5rem; border-radius: 0 0.75rem 0.75rem 0; margin: 1.5rem 0; }
     </style>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://pro-tech.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://pro-tech.jp/blog"},{"@type":"ListItem","position":3,"name":"訪日外国人の消費行動データ分析【2026年最新】"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"ja","headline":"訪日外国人の消費行動データ分析【2026年最新】国籍別・カテゴリ別の傾向と集客への活かし方","description":"訪日外国人の消費行動を国籍別・カテゴリ別に徹底分析。購買傾向・消費額データからインバウンド集客戦略に活かすポイントまで2026年最新情報。","image":"https://pro-tech.jp/assets/images/blog-inbound-spending-data.jpeg","url":"https://pro-tech.jp/blog/inbound-spending-behavior-2026","datePublished":"2026-04-24","publisher":{"@type":"Organization","name":"PROTECH株式会社","logo":{"@type":"ImageObject","url":"https://pro-tech.jp/assets/images/favicon.png"}},"author":{"@type":"Organization","name":"PROTECH株式会社"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://pro-tech.jp/blog/inbound-spending-behavior-2026"},"dateModified":"2026-04-24"}</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "inLanguage": "ja",
+  "headline": "訪日外国人・中国人観光客の数と消費額・割合【2026年最新データ】",
+  "description": "JNTO（2026年11月推計）と観光庁（2026年7-9月期2次速報・2025年確報）の公式データで、訪日外客数・訪日中国人の消費額と構成比・1人当たり買物代を整理。2026年の人数減でも中国SNS集客が重要な理由と予算配分を解説します。",
+  "datePublished": "2026-04-24T00:00:00+09:00",
+  "dateModified": "2026-12-24T12:00:00+09:00",
+  "image": "https://pro-tech.jp/assets/images/inbound-consumption-dutyfree.webp",
+  "articleSection": "市場データ・トレンド",
+  "keywords": [
+    "訪日外客数",
+    "訪日中国人",
+    "旅行消費額",
+    "買物代",
+    "JNTO",
+    "観光庁",
+    "2026年"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "PROTECH株式会社",
+    "url": "https://pro-tech.jp"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PROTECH株式会社",
+    "url": "https://pro-tech.jp",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://pro-tech.jp/assets/images/favicon.png",
+      "width": 974,
+      "height": 594
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://pro-tech.jp/blog/inbound-spending-behavior-2026"
+  },
+  "url": "https://pro-tech.jp/blog/inbound-spending-behavior-2026"
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://pro-tech.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://pro-tech.jp/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "市場データ・トレンド",
+      "item": "https://pro-tech.jp/blog/category/market"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "訪日外国人・中国人観光客の数と消費額・割合【2026年最新データ】",
+      "item": "https://pro-tech.jp/blog/inbound-spending-behavior-2026"
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "統計の「中国」に香港や台湾は含まれていますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。JNTO「訪日外客数」および観光庁「インバウンド消費動向調査」のいずれも、中国・香港・台湾は別々の国・地域として集計されています。本記事の中国の数値にも香港・台湾は含まれません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026年は中国からの訪日人数が減っていますが、中国SNS対策は後回しにすべきですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "小売・免税・飲食・高単価宿泊など「1人当たり消費額・買物代」が売上に直結する業種では、後回しにすると高単価層の取りこぼしにつながります。2026年7-9月期（2次速報）でも中国の消費割合は16.7％（2位）、1人当たり支出は303,672円（+25.9％）、買物代は全市場1位です。人海戦術ではなく、小紅書や大衆点評で「指名来店」をつくる設計への切り替えが有効です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026年年間の確定データや10-12月期のデータはいつ出ますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026年12月24日時点では、JNTOは2026年11月推計値まで、観光庁は2026年7-9月期（2次速報）までが最新です。2026年12月・年間推計値（JNTO）および2026年10-12月期速報（観光庁）は例年翌年1月中旬に公表されるため、公表後に本記事の数値を更新します。"
+      }
+    }
+  ]
+}
+</script>
     <link rel="stylesheet" href="/assets/css/ux.css?v=5bb79c95">
 </head>
 
-<body class="bg-white text-slate-900">
-            <!-- NAV -->
+<body class="bg-white">
+
+<!-- NAV -->
     <nav class="fixed w-full z-50 glass-nav">
         <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
             <a href="/" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
@@ -91,7 +281,6 @@
                             <a href="/miniprogram" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#07C160] transition-colors text-xs font-bold">微信小程序</a>
                             <a href="/creative" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-violet-600 transition-colors text-xs font-bold">クリエイティブ制作</a>
                             <a href="/kol" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-amber-600 transition-colors text-xs font-bold">KOL/KOC施策</a>
-                            
                             <div class="h-px bg-gray-100 mx-2 my-1"></div>
                             <a href="/pricing" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-coral transition-colors text-xs font-bold">料金プラン</a>
                         </div>
@@ -103,18 +292,6 @@
                 <a href="/blog" class="nav-link text-coral font-bold">ブログ</a>
                 <a href="/download" class="nav-download-link nav-link whitespace-nowrap shrink-0">資料ダウンロード</a>
                 <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">お問合せ</a>
-                
-                
-                <div class="relative group ml-4">
-                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest">
-                        🌐 JA
-                    </button>
-                    <div class="absolute right-0 top-full mt-2 w-28 bg-white border border-gray-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 py-1">
-                        <a href="https://pro-tech.jp/blog/inbound-spending-behavior-2026" class="block px-4 py-2 text-xs font-bold text-gray-700 hover:bg-slate-50 transition">日本語</a>
-                        
-                        
-                    </div>
-                </div>
             </div>
             <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="メニューを開く">
                 <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -138,7 +315,6 @@
                 <a href="/miniprogram" class="text-sm font-bold text-slate-500 hover:text-[#07C160]">微信小程序</a>
                 <a href="/creative" class="text-sm font-bold text-slate-500 hover:text-violet-600">クリエイティブ制作</a>
                 <a href="/kol" class="text-sm font-bold text-slate-500 hover:text-amber-600">KOL/KOC施策</a>
-                
                 <a href="/pricing" class="text-sm font-bold text-slate-500 hover:text-coral">料金プラン</a>
             </div>
             <a href="/company" class="text-lg font-bold text-slate-700 hover:text-coral transition-colors">会社概要</a>
@@ -146,282 +322,554 @@
             <a href="/blog" class="text-lg font-bold text-coral font-bold">ブログ</a>
             <a href="/download" class="text-lg font-bold text-slate-700">資料ダウンロード</a>
             <a href="/contact" class="text-lg font-bold text-slate-700">お問合せ</a>
-            
-            
-            <div class="flex gap-4 border-t border-gray-100 pt-6 mt-4 w-full justify-center text-xs">
-                <a href="https://pro-tech.jp/blog/inbound-spending-behavior-2026" class="text-slate-500 hover:text-coral font-bold">JP</a>
-                
-                
-            </div>
         </div>
     </div>
-    <div class="pt-24 md:pt-32 pb-0 bg-gradient-to-b from-slate-50 to-white">
-        <div class="max-w-3xl mx-auto px-6 md:px-8">
-            <nav class="text-xs text-slate-500 mb-6 flex items-center gap-2" data-aos="fade-up">
-                <a href="/" class="hover:text-coral transition">トップ</a><span>›</span>
-                <a href="/blog" class="hover:text-coral transition">ブログ</a><span>›</span>
-                <span class="text-gray-600">訪日外国人の消費行動データ分析</span>
+
+
+
+
+    <article class="pt-40 pb-32">
+        <header class="max-w-4xl mx-auto px-8 mb-20 text-center">
+            <nav class="mb-6 flex flex-wrap justify-center gap-1 text-xs" aria-label="パンくず">
+                <a href="/" class="text-blue-700">ホーム</a>
+                <span class="px-1 text-slate-500" aria-hidden="true">/</span>
+                <a href="/blog" class="text-blue-700">ブログ</a>
+                <span class="px-1 text-slate-500" aria-hidden="true">/</span>
+                <a href="/blog/category/market" class="text-blue-700">市場データ・トレンド</a>
+                <span class="px-1 text-slate-500" aria-hidden="true">/</span>
+                <span class="text-slate-700">訪日外国人・中国人観光客の数と消費額・割合</span>
             </nav>
-            <div class="flex items-center gap-3 mb-5" data-aos="fade-up">
-                <span class="text-xs font-bold bg-purple-50 text-purple-600 px-3 py-1 rounded-full tracking-widest uppercase">データ分析</span>
-                <span class="text-xs text-slate-500">2026.04.24</span>
+            <div class="flex items-center justify-center gap-4 mb-8" data-aos="fade-up">
+                <span class="text-sm text-slate-500 font-mono">更新 2026.12.24</span>
+                <a href="/blog/category/market" class="text-xs font-bold text-blue-600 border border-blue-600 px-3 py-1 rounded-full tracking-widest">市場データ・トレンド</a>
             </div>
-            <h1 class="text-3xl md:text-4xl font-bold text-tech-blue leading-tight mb-8">
-                訪日外国人の消費行動データ分析【2026年最新】国籍別・カテゴリ別の傾向と集客への活かし方
+            <h1 class="text-3xl md:text-5xl font-bold serif text-tech-blue leading-tight mb-16">
+                訪日外国人・中国人観光客の数と消費額・割合【2026年最新データ】
             </h1>
-            <div class="rounded-2xl overflow-hidden shadow-xl mb-0" data-aos="zoom-in">
-                <img src="../assets/images/blog-inbound-spending-data.jpeg" alt="訪日外国人の消費行動データ分析【2026年最新】" class="w-full h-64 md:h-96 object-cover" onerror="this.src='../assets/images/inbound-data-ai-hero.jpeg'" width="1600" height="872">
+            <figure class="blog-hero">
+                <img src="/assets/images/inbound-consumption-dutyfree.webp" width="1200" height="669" alt="免税店で買い物をする訪日客の様子（イメージ）" fetchpriority="high" loading="eager" decoding="async">
+                <figcaption>訪日客の買い物風景（イメージ）。実際の店舗や公式統計の図表ではありません</figcaption>
+            </figure>
+        </header>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-8 mt-12 flex flex-col lg:flex-row gap-12">
+            <div class="blog-column w-full lg:w-2/3">
+                <main class="blog-content mb-16" data-aos="fade-up">
+<p class="verify-badge">最終確認日：2026年12月24日</p>
+<p>「2026年は中国からの訪日客が大きく減っているが、中国向けインバウンド施策は続けるべきか」「社内稟議のために、最新の訪日人数と中国人消費割合の一次データを押さえたい」——こうした相談を、小売・飲食・宿泊・商業施設の担当者様から多くいただきます。</p>
+<p>結論から言うと、<strong>2026年は中国の訪日人数こそ前年同期比で半減しているものの、旅行消費額の構成比は2026年7-9月期（2次速報）で16.7％（全市場2位）まで持ち直し、買物代は総額（1,535億円）・1人当たり（125,633円）ともに全市場1位を維持しています</strong>。</p>
+<p>本記事では、日本政府観光局（JNTO）が2026年12月16日に公表した「訪日外客数（2026年11月推計値）」と、観光庁が2026年12月24日に公表した「インバウンド消費動向調査 2026年7-9月期（2次速報）」および「2025年暦年（確報）」の公式資料のみをもとに、日本企業のマーケティング・予算配分に直結する数字を整理します。</p>
+<blockquote>
+<p><strong>データ利用上の注記</strong></p>
+<ul>
+<li>本記事の統計値はすべて2026年12月24日時点でJNTOおよび観光庁の公表PDFで確認した数値です。2026年分は推計値・2次速報であり、今後の改定で変動する場合があります。</li>
+<li>JNTOおよび観光庁の統計では、<strong>「中国」に香港は含まれません</strong>（香港は別市場として集計されています）。</li>
+<li>公表値をもとにPROTECHが算出した比率には「（計算）」と明記しています。</li>
+</ul>
+</blockquote>
+<p class="tag-row" aria-label="タグ">
+<a href="/blog/tag/data">データ・統計</a>
+<a href="/blog/tag/inbound-trends">訪日トレンド</a>
+<a href="/blog/tag/china">中国市場</a>
+</p>
+<nav class="article-toc" aria-label="目次">
+<p class="article-toc-label">目次</p>
+<ol>
+<li><a href="#overview">1. まず押さえる全体像：2026年の訪日外客数と中国市場の位置づけ（JNTO）</a></li>
+<li><a href="#spending">2. 訪日外国人旅行消費額と中国人の消費割合（観光庁）</a></li>
+<li><a href="#why-spend">3. なぜ「人数半減でも消費2位」なのか：1人当たり支出と買物代のデータ</a></li>
+<li><a href="#strategy">4. データから導く日本企業の2Bインバウンド戦略と予算配分</a></li>
+<li><a href="#faq">5. よくある質問（FAQ）</a></li>
+<li><a href="#sources">6. 公式出典一覧（2026年12月24日確認）</a></li>
+<li><a href="#consult">データをもとに貴社の中国インバウンド施策を整理しませんか？</a></li>
+</ol>
+</nav>
+
+<h2 id="overview">1. まず押さえる全体像：2026年の訪日外客数と中国市場の位置づけ（JNTO）</h2>
+<p>JNTOが2026年12月16日に公表した「訪日外客数（2026年11月推計値）」によると、2026年11月の訪日外客数は<strong>362万3,300人</strong>（前年同月比3.0％増）で、11月として過去最高を更新しました。一方、2026年1〜11月累計は<strong>3,826万6,500人</strong>（前年同期比2.0％減）となっています（参考：2025年年間の確定値は<strong>4,268万3,301人</strong>）。</p>
+<p>主要市場別の人数を並べると、2026年は「韓国・台湾・欧米の伸長」と「中国の大幅減」がはっきり分かれています。</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>国・地域</th>
+<th>2026年11月（推計値）</th>
+<th>前年同月比</th>
+<th>2026年1〜11月累計（推計値）</th>
+<th>前年同期比</th>
+<th>累計構成比（計算）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>総数</strong></td>
+<td><strong>3,623,300人</strong></td>
+<td><strong>+3.0%</strong></td>
+<td><strong>38,266,500人</strong></td>
+<td><strong>-2.0%</strong></td>
+<td><strong>100.0%</strong></td>
+</tr>
+<tr>
+<td>韓国</td>
+<td>967,700人</td>
+<td>+17.4%</td>
+<td>10,266,200人</td>
+<td>+21.0%</td>
+<td>26.8%</td>
+</tr>
+<tr>
+<td>台湾</td>
+<td>600,700人</td>
+<td>+10.8%</td>
+<td>7,232,900人</td>
+<td>+17.1%</td>
+<td>18.9%</td>
+</tr>
+<tr>
+<td><strong>中国（香港を除く）</strong></td>
+<td><strong>340,400人</strong></td>
+<td><strong>-39.5%</strong></td>
+<td><strong>4,055,700人</strong></td>
+<td><strong>-53.7%</strong></td>
+<td><strong>10.6%</strong></td>
+</tr>
+<tr>
+<td>米国</td>
+<td>323,000人</td>
+<td>+6.8%</td>
+<td>3,197,300人</td>
+<td>+5.3%</td>
+<td>8.4%</td>
+</tr>
+<tr>
+<td>香港（別集計）</td>
+<td>218,200人</td>
+<td>+5.1%</td>
+<td>2,383,900人</td>
+<td>+7.1%</td>
+<td>6.2%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>出典：日本政府観光局（JNTO）「訪日外客数（2026年11月推計値）」（2026年12月16日公表）。累計構成比は同資料の数値からPROTECHが計算。</p>
+<p>JNTOは中国の減少要因として、2025年11月以降に中国政府から日本への渡航を避けるよう注意喚起が複数回あったこと、訪日需要が落ち着く時期であること、航空便の減便などの影響を挙げています。単月の詳しい市場動向は<a href="/blog/inbound-november-2026-report">訪日客2026年11月は362万人で同月最多｜市場別データ</a>でも整理しています。</p>
+
+<h2 id="spending">2. 訪日外国人旅行消費額と中国人の消費割合（観光庁）</h2>
+<p>人数だけを見ると中国市場は縮小したように見えますが、観光庁「インバウンド消費動向調査」の消費額・構成比を並べると、企業の投資判断で外せない構造が見えてきます。</p>
+<h3 id="spending-2025">2-1. 2025年暦年（確報）：中国は2兆58億円・構成比21.2％で1位</h3>
+<p>2025年暦年（確報、2026年3月31日公表）の訪日外国人旅行消費額は<strong>9兆4,549億円</strong>（2024年比16.4％増）と過去最高でした。国籍・地域別の上位5市場は以下の通りです。</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>順位</th>
+<th>国・地域</th>
+<th>2025年旅行消費額（確報）</th>
+<th>構成比</th>
+<th>一般客1人当たり旅行支出（全目的）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1位</td>
+<td><strong>中国（香港を除く）</strong></td>
+<td><strong>20,058億円</strong>（+16.2%）</td>
+<td><strong>21.2%</strong></td>
+<td><strong>246,550円</strong>（-10.9%）</td>
+</tr>
+<tr>
+<td>2位</td>
+<td>台湾</td>
+<td>12,033億円（+10.4%）</td>
+<td>12.7%</td>
+<td>184,413円（-1.7%）</td>
+</tr>
+<tr>
+<td>3位</td>
+<td>米国</td>
+<td>11,186億円（+24.1%）</td>
+<td>11.8%</td>
+<td>339,708円（+2.3%）</td>
+</tr>
+<tr>
+<td>4位</td>
+<td>韓国</td>
+<td>9,906億円（+3.2%）</td>
+<td>10.5%</td>
+<td>105,058円（-3.7%）</td>
+</tr>
+<tr>
+<td>5位</td>
+<td>香港（別集計）</td>
+<td>5,614億円（-15.0%）</td>
+<td>5.9%</td>
+<td>226,011円（-9.2%）</td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>全国籍・地域 合計</strong></td>
+<td><strong>94,549億円</strong>（+16.4%）</td>
+<td><strong>100.0%</strong></td>
+<td><strong>228,782円</strong>（+0.9%）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>出典：観光庁「インバウンド消費動向調査 2025年暦年の調査結果（確報）の概要」（2026年3月31日公表）。</p>
+<h3 id="spending-2026q">2-2. 2026年四半期推移（2次速報）：7-9月期に中国の消費割合は16.7％（2位）へ回復</h3>
+<p>2026年に入ってからの四半期推移（いずれも2次速報）を見ると、全体の消費額は前年同期比プラスを維持する一方、中国の消費額・構成比は1-3月期・4-6月期から7-9月期にかけて再び上昇しています。</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>調査期間（公表日）</th>
+<th>全体旅行消費額（前年同期比）</th>
+<th>中国消費額（前年同期比）</th>
+<th>中国の構成比</th>
+<th>中国の順位</th>
+<th>香港消費額（構成比）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026年1-3月期 2次速報（2026/6/30）</td>
+<td>2兆3,373億円（+2.5%）</td>
+<td>2,740億円（-50.0%）</td>
+<td>11.7%</td>
+<td>3位</td>
+<td>1,482億円（6.3%）</td>
+</tr>
+<tr>
+<td>2026年4-6月期 2次速報（2026/9/30）</td>
+<td>2兆5,125億円（+0.3%）</td>
+<td>2,635億円（-48.0%）</td>
+<td>10.5%</td>
+<td>3位</td>
+<td>1,439億円（5.7%）</td>
+</tr>
+<tr>
+<td><strong>2026年7-9月期 2次速報（2026/12/24）</strong></td>
+<td><strong>2兆2,091億円（+3.3%）</strong></td>
+<td><strong>3,694億円（-37.9%）</strong></td>
+<td><strong>16.7%</strong></td>
+<td><strong>2位</strong></td>
+<td><strong>1,562億円（7.1%）</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>出典：観光庁「インバウンド消費動向調査」各期2次速報（2026年1-3月期・4-6月期・7-9月期）。</p>
+<p>2026年7-9月期（2次速報）の上位5市場は、1位 台湾（3,816億円・17.3％）、<strong>2位 中国（3,694億円・16.7％）</strong>、3位 韓国（2,877億円・13.0％）、4位 米国（2,377億円・10.8％）、5位 香港（1,562億円・7.1％）です。なお、<strong>中国と香港を合算した中華圏本土・香港ベースでは5,256億円・構成比23.8％（計算）</strong>となります。</p>
+
+<h2 id="why-spend">3. なぜ「人数半減でも消費2位」なのか：1人当たり支出と買物代のデータ</h2>
+<p>人数が前年同期比で大きく減少しているにもかかわらず、中国が消費額2位を維持している理由は、<strong>1人当たり旅行支出の急上昇と、突出した「買物代」の比重</strong>にあります。</p>
+<h3 id="spend-items">3-1. 2026年7-9月期（2次速報）の国籍別・費目別データ</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>国・地域</th>
+<th>1人当たり旅行支出（全目的・前年比）</th>
+<th>うち宿泊費</th>
+<th>うち飲食費</th>
+<th>うち買物代</th>
+<th>買物代総額（費目別）</th>
+<th>平均泊数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>全国籍・地域</strong></td>
+<td>233,824円（+6.2%）</td>
+<td>82,222円</td>
+<td>53,233円</td>
+<td>65,434円</td>
+<td>6,210億円</td>
+<td>10.2泊</td>
+</tr>
+<tr>
+<td><strong>中国（香港を除く）</strong></td>
+<td><strong>303,672円（+25.9%）</strong></td>
+<td><strong>84,524円</strong></td>
+<td><strong>60,213円</strong></td>
+<td><strong>125,633円（1位）</strong></td>
+<td><strong>1,535億円（1位）</strong></td>
+<td><strong>12.2泊</strong></td>
+</tr>
+<tr>
+<td>台湾</td>
+<td>198,939円（+9.6%）</td>
+<td>60,426円</td>
+<td>43,531円</td>
+<td>68,458円</td>
+<td>1,326億円</td>
+<td>7.0泊</td>
+</tr>
+<tr>
+<td>韓国</td>
+<td>111,572円（+11.0%）</td>
+<td>35,710円</td>
+<td>32,181円</td>
+<td>29,811円</td>
+<td>770億円</td>
+<td>4.1泊</td>
+</tr>
+<tr>
+<td>米国</td>
+<td>339,488円（+6.8%）</td>
+<td>135,171円</td>
+<td>74,956円</td>
+<td>67,438円</td>
+<td>472億円</td>
+<td>12.7泊</td>
+</tr>
+<tr>
+<td>香港（別集計）</td>
+<td>236,800円（+12.9%）</td>
+<td>72,990円</td>
+<td>55,881円</td>
+<td>80,677円</td>
+<td>533億円</td>
+<td>6.5泊</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>出典：観光庁「インバウンド消費動向調査 2026年7-9月期（2次速報）」（2026年12月24日公表）図表3・図表5。</p>
+<p>この表から、日本企業のマーケティング判断に直結する3つの事実が読み取れます。</p>
+<ol>
+<li><strong>中国の1人当たり旅行支出が303,672円（前年同期比+25.9％）へ急伸</strong>：全体平均（233,824円）を大きく上回り、2025年暦年確報（246,550円）よりもさらに高単価化しています。</li>
+<li><strong>「買物代」は総額・1人当たりともに全市場トップ</strong>：2026年7-9月期の訪日外国人全体の買物代6,210億円のうち、中国は<strong>1,535億円（全体の24.7％・計算）</strong>を占めて1位。1人当たり買物代は<strong>125,633円</strong>で、韓国（29,811円）の約4.2倍、台湾（68,458円）の約1.8倍です。</li>
+<li><strong>2025年確報でも構造は一貫</strong>：2025年暦年確報でも中国の買物代は7,619億円（全体の買物代25,541億円の<strong>29.8％・計算</strong>、中国消費額の38.0％・計算）、1人当たり買物代は91,457円でした。つまり「人数が変動しても、実際に来日する中国人客の購買力と買物比重は突出している」構造が続いています。</li>
+</ol>
+
+<h2 id="strategy">4. データから導く日本企業の2Bインバウンド戦略と予算配分</h2>
+<p>2026年のデータは、「訪日客全体は過去最高水準（韓国・台湾・欧米が牽引）」「中国市場は人数減・高単価化」という二層構造を示しています。日本企業が取るべきアクションは、「中国市場から撤退する」ではなく、<strong>高単価・目的買いの訪日中国人を取りこぼさない導線へ切り替えること</strong>です。</p>
+<h3 id="by-industry">4-1. 業種別の優先アプローチ</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>業種</th>
+<th>データから見た狙い目</th>
+<th>優先すべき中国向け施策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>小売・ドラッグストア・百貨店・免税店</strong></td>
+<td>買物代の約4分の1（2026年Q3で24.7％・計算）を中国が占め、1人当たり買物代は12.6万円と突出</td>
+<td>来日前に「買う商品リスト」に入れてもらう<a href="/red">小紅書（RED）運用代行</a>と、店頭・品目の最適化（春節向け品目は<a href="/blog/chinese-visitors-buy-spring-festival-2027">訪日中国人が買うもの・食べるもの｜春節2027</a>を参照）</td>
+</tr>
+<tr>
+<td><strong>飲食店・商業施設</strong></td>
+<td>人数が減った局面では「通りすがり」が減り、事前検索と口コミ評価で店を選ぶ層が残る</td>
+<td>来日中の店探し・予約・クーポン導線を整える<a href="/dianping">大衆点評の店舗掲載・運用支援</a>と、小紅書での実食レビュー蓄積</td>
+</tr>
+<tr>
+<td><strong>ホテル・旅館・地方観光施設</strong></td>
+<td>2026年Q3の中国の平均泊数は12.2泊（前年同期比+0.9泊）と長期化。宿泊費は1人当たり84,524円</td>
+<td>連泊・地方周遊を計画する個人客向けに、小紅書でのエリア体験発信と中国語予約導線の整備</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="three-reviews">4-2. 「人数が減った今」だからこそ必要な3つの実務見直し</h3>
+<ol>
+<li><strong>店頭POP待ちから「旅前指名」へ切り替える</strong>：来日者数が減るほど、駅前の通行量頼みの集客は落ちます。旅行計画段階で検索される小紅書で、商品名・店舗名・アクセス・免税条件を中国語で先に出しておくことが不可欠です。</li>
+<li><strong>「中国本土＋香港・台湾」の中華圏横断でクリエイティブを設計する</strong>：2026年7-9月期の消費額は、台湾（17.3％）・中国（16.7％）・香港（7.1％）の3市場で全体の<strong>41.1％（計算）</strong>を占めます。簡体字・繁体字の表記と主要プラットフォームの違いを押さえつつ、商品訴求の資産を横展開すると投資効率が上がります。</li>
+<li><strong>固定費を抑えて検証から始める</strong>：大規模な広告出稿の前に、公式アカウント整備・大衆点評の店舗情報正常化・少数の実体験投稿（KOC/KOL）から検証し、来店・指名購入の反応を見て予算を配分するのが現実的です。具体的な支援範囲と月額目安（月額5万円〜25万円）は<a href="/services">中国SNS運用代行サービス一覧</a>および<a href="/pricing">料金プラン</a>で確認できます。</li>
+</ol>
+
+<h2 id="faq">5. よくある質問（FAQ）</h2>
+<h3 id="faq-china-def">Q1. 統計の「中国」に香港や台湾は含まれていますか？</h3>
+<p>いいえ。JNTO「訪日外客数」および観光庁「インバウンド消費動向調査」のいずれも、<strong>中国・香港・台湾は別々の国・地域として集計</strong>されています。本記事の中国の数値にも香港・台湾は含まれません。</p>
+<h3 id="faq-sns">Q2. 2026年は中国からの訪日人数が減っていますが、中国SNS対策は後回しにすべきですか？</h3>
+<p>小売・免税・飲食・高単価宿泊など「1人当たり消費額・買物代」が売上に直結する業種では、後回しにすると高単価層の取りこぼしにつながります。2026年7-9月期（2次速報）でも中国の消費割合は16.7％（2位）、1人当たり支出は303,672円（+25.9％）、買物代は全市場1位です。人海戦術ではなく、小紅書や大衆点評で「指名来店」をつくる設計への切り替えが有効です。</p>
+<h3 id="faq-next">Q3. 2026年年間の確定データや10-12月期のデータはいつ出ますか？</h3>
+<p>2026年12月24日時点では、JNTOは2026年11月推計値まで、観光庁は2026年7-9月期（2次速報）までが最新です。2026年12月・年間推計値（JNTO）および2026年10-12月期速報（観光庁）は例年翌年1月中旬に公表されるため、公表後に本記事の数値を更新します。</p>
+
+<h2 id="sources">6. 公式出典一覧（2026年12月24日確認）</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>資料名</th>
+<th>公表機関</th>
+<th>公表日</th>
+<th>対象期間・区分</th>
+<th>公式URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>訪日外客数（2026年11月推計値）報道発表</td>
+<td>日本政府観光局（JNTO）</td>
+<td>2026年12月16日</td>
+<td>2026年11月・1〜11月累計（推計値）、2025年（確定値）</td>
+<td><a href="https://www.jnto.go.jp/news/press/20261216_monthly%20.html" target="_blank" rel="noopener">https://www.jnto.go.jp/news/press/20261216_monthly%20.html</a></td>
+</tr>
+<tr>
+<td>訪日外客数（2026年11月推計値）全体版PDF</td>
+<td>日本政府観光局（JNTO）</td>
+<td>2026年12月16日</td>
+<td>同上</td>
+<td><a href="https://www.jnto.go.jp/news/_files/20261216_1615.pdf" target="_blank" rel="noopener">https://www.jnto.go.jp/news/_files/20261216_1615.pdf</a></td>
+</tr>
+<tr>
+<td>インバウンド消費動向調査 2025年暦年の調査結果（確報）の概要</td>
+<td>観光庁</td>
+<td>2026年3月31日</td>
+<td>2025年暦年（確報）</td>
+<td><a href="https://www.mlit.go.jp/kankocho/content/002020046.pdf" target="_blank" rel="noopener">https://www.mlit.go.jp/kankocho/content/002020046.pdf</a></td>
+</tr>
+<tr>
+<td>インバウンド消費動向調査 2026年1-3月期の調査結果（2次速報）の概要</td>
+<td>観光庁</td>
+<td>2026年6月30日</td>
+<td>2026年1-3月期（2次速報）</td>
+<td><a href="https://www.mlit.go.jp/kankocho/content/002024442.pdf" target="_blank" rel="noopener">https://www.mlit.go.jp/kankocho/content/002024442.pdf</a></td>
+</tr>
+<tr>
+<td>インバウンド消費動向調査 2026年4-6月期の調査結果（2次速報）の概要</td>
+<td>観光庁</td>
+<td>2026年9月30日</td>
+<td>2026年4-6月期（2次速報）</td>
+<td><a href="https://www.mlit.go.jp/kankocho/content/002024946.pdf" target="_blank" rel="noopener">https://www.mlit.go.jp/kankocho/content/002024946.pdf</a></td>
+</tr>
+<tr>
+<td>インバウンド消費動向調査 2026年7-9月期の調査結果（2次速報）の概要</td>
+<td>観光庁</td>
+<td>2026年12月24日</td>
+<td>2026年7-9月期（2次速報）</td>
+<td><a href="https://www.mlit.go.jp/kankocho/content/002027752.pdf" target="_blank" rel="noopener">https://www.mlit.go.jp/kankocho/content/002027752.pdf</a></td>
+</tr>
+<tr>
+<td>インバウンド消費動向調査 統計ページ</td>
+<td>観光庁</td>
+<td>随時更新</td>
+<td>各期一覧</td>
+<td><a href="https://www.mlit.go.jp/kankocho/tokei_hakusyo/gaikokujinshohidoko.html" target="_blank" rel="noopener">https://www.mlit.go.jp/kankocho/tokei_hakusyo/gaikokujinshohidoko.html</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="consult">データをもとに貴社の中国インバウンド施策を整理しませんか？</h2>
+<p>PROTECHでは、観光庁・JNTOの最新データと中国SNSの現場知見をもとに、貴社の業種・商圏・予算に合わせた施策設計をご提案しています。</p>
+<ul>
+<li>サービス全体を見る：<a href="/services">中国SNS運用代行サービス一覧</a></li>
+<li>費用感を確認する：<a href="/pricing">料金プラン（月額5万円〜）</a></li>
+<li>社内検討用の資料を入手する：<a href="/download">無料資料ダウンロード</a></li>
+<li>個別に相談する：<a href="/contact">無料相談・お問い合わせ</a></li>
+</ul>
+<div class="dual-cta">
+<div class="dual-cta-grid">
+<section class="dual-cta-card dual-cta-business">
+<p class="dual-cta-kicker">店舗・企業の方へ</p>
+<p class="dual-cta-title">データをもとに貴社の中国インバウンド施策を整理しませんか？</p>
+<p>PROTECHでは、観光庁・JNTOの最新データと中国SNSの現場知見をもとに、貴社の業種・商圏・予算に合わせた施策設計をご提案しています。</p>
+<p class="dual-cta-actions"><a class="dual-cta-btn" href="/services">サービス一覧</a><a class="dual-cta-btn" href="/pricing">料金プラン</a><a class="dual-cta-btn" href="/download">資料ダウンロード</a><a class="dual-cta-btn dual-cta-btn-primary" href="/contact">無料相談</a></p>
+</section>
+</div>
+</div>
+                </main>
+
+                <footer class="pt-12 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-8 mb-16">
+                    <a href="/blog" class="group flex items-center gap-4 text-xs font-bold tracking-[0.2em] uppercase transition">
+                        <span class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center group-hover:bg-tech-blue group-hover:text-white transition">←</span>
+                        ブログ一覧へ戻る
+                    </a>
+                    <div class="flex items-center gap-8">
+                        <span class="text-xs font-bold tracking-[0.3em] text-slate-500 uppercase">共有</span>
+                        <div class="flex items-center gap-6">
+                            <a id="line-share" href="#" target="_blank" rel="noopener noreferrer"><svg class="w-6 h-6 fill-[#06C755]" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 5.51 2 9.83c0 2.45 1.45 4.62 3.73 6.02-.19.68-.69 2.46-.79 2.83-.16.58.19.57.4.43.16-.11 2.58-1.75 3.63-2.47.33.05.67.07 1.03.07 5.52 0 10-3.51 10-7.83S17.52 2 12 2z" /></svg><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">LINEで共有</span></a>
+                            <a id="x-share" href="#" target="_blank" rel="noopener noreferrer"><svg class="w-5 h-5 fill-slate-800" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Xで共有</span></a>
+                            <a id="fb-share" href="#" target="_blank" rel="noopener noreferrer"><svg class="w-6 h-6 fill-slate-800" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Facebookで共有</span></a>
+                        </div>
+                    </div>
+                </footer>
             </div>
+
+            <aside class="w-full lg:w-1/3">
+                <div class="sidebar-sticky">
+                    <div class="author-card bg-slate-50 rounded-xl p-6 border border-gray-100">
+                        <h3 class="font-bold text-tech-blue mb-4 pb-2 border-b border-gray-200">編集者</h3>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-tech-blue flex items-center justify-center text-white font-bold">PR</div>
+                            <div>
+                                <p class="font-bold text-sm">PROTECH 編集部</p>
+                                <p class="text-xs text-gray-500">インバウンド・DX専門チーム</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600">日本の店舗・企業向けに、中国SNSや訪日集客に関する情報を発信しています。</p>
+                    </div>
+                    <div class="toc-card bg-slate-50 rounded-2xl p-6">
+                        <h3 class="font-bold text-tech-blue text-sm mb-4 tracking-wider">目次</h3>
+                        <ol id="auto-toc" class="toc-scroll space-y-2 text-sm text-gray-500"></ol>
+                    </div>
+                    <div class="cta-card bg-tech-blue rounded-2xl p-6 text-white text-center">
+                        <p class="font-bold text-sm mb-2">無料相談受付中</p>
+                        <p class="text-xs text-white/60 mb-4 leading-relaxed">インバウンド集客のお悩みを<br>プロに相談してみませんか？</p>
+                        <a href="/contact" class="btn-coral px-6 py-2.5 rounded-full text-xs font-bold tracking-widest inline-block">相談する</a>
+                    </div>
+                </div>
+            </aside>
         </div>
-    </div>
 
-    <!-- ARTICLE LAYOUT -->
-    <div class="max-w-6xl mx-auto px-6 md:px-8 py-16 flex flex-col lg:flex-row gap-16">
-        <article class="lg:w-2/3 article-body" data-aos="fade-up">
-
-            <p>インバウンド集客を成功させるには、「誰が」「何に」「いくら使うか」を正しく把握することが不可欠です。ここでは観光庁の<a href="https://www.mlit.go.jp/kankocho/content/002020046.pdf" target="_blank" rel="noopener">インバウンド消費動向調査 2025年暦年確報</a>と、<a href="https://www.mlit.go.jp/kankocho/content/002027623.pdf" target="_blank" rel="noopener">2026年7〜9月期の1次速報</a>に掲載された総額・構成比・1人当たり支出を使います。</p>
-
-            <h2 id="section-1">訪日外国人の消費総額と国籍別シェア</h2>
-            <p>2025年の訪日外国人旅行消費額（確報）は<strong>9兆4,549億円</strong>で、2024年比16.4%増です。一般客1人当たり旅行支出は全体で228,782円（2024年比0.9%増）です。</p>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-8">
-                <div class="stat-card">
-                    <div class="stat-num">中国</div>
-                    <p class="text-white/70 text-xs mt-2">構成比21.2%（20,058億円）<br>一般客1人当たり246,550円（-10.9%）</p>
+    <section class="max-w-7xl mx-auto px-6 md:px-8 mt-24 pt-16 border-t border-gray-100" data-aos="fade-up">
+        <h2 class="text-xl md:text-2xl font-bold serif text-tech-blue mb-3 tracking-wide">あわせて読みたい</h2>
+        <p class="text-sm text-slate-500 mb-8">11月の訪日外客数と、春節に向けた中国人客の買い物・店舗準備の記事です。</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <a href="/blog/inbound-november-2026-report" class="group block bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <div class="aspect-video overflow-hidden">
+                    <img src="/assets/images/inbound-november-2026-report-cover.webp" alt="訪日客2026年11月は362万人で同月最多｜市場別データ" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" width="1200" height="675">
                 </div>
-                <div class="stat-card">
-                    <div class="stat-num">台湾</div>
-                    <p class="text-white/70 text-xs mt-2">構成比12.7%（12,033億円）<br>一般客1人当たり184,413円（-1.7%）</p>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs text-slate-500 font-mono tracking-tighter">2026.12.21</span>
+                        <span class="text-xs font-bold bg-slate-100 text-tech-blue px-2 py-0.5 rounded tracking-widest">市場データ・トレンド</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-tech-blue group-hover:text-blue-600 transition line-clamp-2 leading-snug">訪日客2026年11月は362万人で同月最多｜市場別データ</h3>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-num">韓国</div>
-                    <p class="text-white/70 text-xs mt-2">構成比10.5%（9,906億円）<br>一般客1人当たり105,058円（-3.7%）</p>
+            </a>
+            <a href="/blog/chinese-visitors-buy-spring-festival-2027" class="group block bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <div class="aspect-video overflow-hidden">
+                    <img src="/assets/images/chinese-visitors-buy-spring-festival-2027-cover-640.webp" alt="訪日中国人が買うもの・食べるもの｜春節2027の品目と店頭の出し方" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" width="640" height="360">
                 </div>
-                <div class="stat-card">
-                    <div class="stat-num">米国</div>
-                    <p class="text-white/70 text-xs mt-2">構成比11.8%（11,186億円）<br>一般客1人当たり339,708円（+2.3%）</p>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs text-slate-500 font-mono tracking-tighter">2026.12.17</span>
+                        <span class="text-xs font-bold bg-slate-100 text-tech-blue px-2 py-0.5 rounded tracking-widest">集客ノウハウ・費用</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-tech-blue group-hover:text-blue-600 transition line-clamp-2 leading-snug">訪日中国人が買うもの・食べるもの｜春節2027の品目と店頭の出し方</h3>
                 </div>
-            </div>
+            </a>
+            <a href="/blog/inbound-october-2026-report" class="group block bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <div class="aspect-video overflow-hidden">
+                    <img src="/assets/images/inbound-october-2026-report-cover-640.webp" alt="訪日客2026年10月は391万人で単月最高｜市場別データ" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" width="640" height="360">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs text-slate-500 font-mono tracking-tighter">2026.12.02</span>
+                        <span class="text-xs font-bold bg-slate-100 text-tech-blue px-2 py-0.5 rounded tracking-widest">市場データ・トレンド</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-tech-blue group-hover:text-blue-600 transition line-clamp-2 leading-snug">訪日客2026年10月は391万人で単月最高｜市場別データ</h3>
+                </div>
+            </a>
+        </div>
+    </section>
 
-            <p>2025年の訪日外客数は韓国が9,459,711人で最多です（<a href="https://www.jnto.go.jp/statistics/data/_files/20260819_1615-6.pdf" target="_blank" rel="noopener">JNTO確定値</a>）。一般客1人当たり旅行支出は、ドイツ392,251円、英国391,320円、オーストラリア386,512円、米国339,708円が、中国の246,550円を上回ります。人数の多い市場と、1人当たりの高い市場は分かれます。</p>
-            <p>2026年7〜9月期の1次速報では、旅行消費額は<strong>2兆2,076億円</strong>（2025年同期比3.2%増）です。中国の消費額は3,583億円（構成比16.2%、同期比-39.8%）で、一般客1人当たり旅行支出は<strong>294,560円</strong>（同期比+22.1%）です。</p>
-
-            <h2 id="section-2">消費カテゴリ別の傾向</h2>
-            <p>2025年暦年確報の費目別構成比は、宿泊費36.6%、買物代27.0%、飲食費21.9%、交通費10.0%、娯楽等サービス費4.5%です。国籍別の百分率は、同じ資料の費目別金額を各国の旅行消費額で割り、小数第1位に丸めています。</p>
-
-            <div class="overflow-x-auto my-6">
-                <table class="data-table w-full rounded-xl overflow-hidden border border-gray-100">
-                    <thead>
-                        <tr><th>費目</th><th>全体</th><th>中国</th><th>韓国</th><th>米国</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td><strong>宿泊費</strong></td><td>36.6%（34,578億円）</td><td>29.3%（5,881億円）</td><td>34.6%（3,428億円）</td><td>43.4%（4,855億円）</td></tr>
-                        <tr><td><strong>買物代</strong></td><td>27.0%（25,541億円）</td><td>38.0%（7,619億円）</td><td>24.5%（2,423億円）</td><td>19.8%（2,216億円）</td></tr>
-                        <tr><td><strong>飲食費</strong></td><td>21.9%（20,688億円）</td><td>20.7%（4,145億円）</td><td>27.3%（2,701億円）</td><td>20.5%（2,292億円）</td></tr>
-                        <tr><td><strong>交通費</strong></td><td>10.0%（9,449億円）</td><td>7.8%（1,558億円）</td><td>8.5%（841億円）</td><td>11.8%（1,324億円）</td></tr>
-                        <tr><td><strong>娯楽等サービス費</strong></td><td>4.5%（4,236億円）</td><td>4.2%（844億円）</td><td>5.2%（511億円）</td><td>4.4%（497億円）</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p class="text-xs text-slate-500">全体の構成比は観光庁の公表値です。国籍別の百分率は公表金額からの計算で、丸めにより合計が100.0%から0.1ポイントずれることがあります。出典は<a href="https://www.mlit.go.jp/kankocho/content/002020046.pdf" target="_blank" rel="noopener">2025年暦年確報</a>です。</p>
-
-            <h3>中国人観光客：買物代の金額が最も大きい</h3>
-            <p>中国の費目別では買物代が7,619億円（構成比38.0%）と最も大きく、一般客1人当たりの買物代は91,457円です。宿泊費は5,881億円（29.3%）です。化粧品・医薬品・食品など持ち帰れる商品への支出が目立ち、体験への関心も並んで見られます。</p>
-
-            <h3>韓国人観光客：飲食費の構成比が中国・米国より高い</h3>
-            <p>韓国の飲食費は構成比27.3%で、中国の20.7%、米国の20.5%より高いです。費目の内訳では宿泊費が34.6%で最大です。リピーターが多いため、観光地の定番ではなく「地元民が通う店」「SNSで話題の穴場」への志向が高まっています。具体的な集客手法については、<a href="/blog/korea-inbound-strategy-2026" class="text-coral underline hover:opacity-80">訪日韓国人向けインバウンドマーケティング戦略</a>で詳しく解説しています。</p>
-
-            <h3>欧米豪：1人当たり支出と宿泊費の比率が高い</h3>
-            <p>2025年暦年確報の一般客（全目的）では、米国の1人当たり旅行支出は339,708円、平均泊数は12.0泊です。英国は391,320円・14.4泊、オーストラリアは386,512円・13.5泊です。米国の宿泊費構成比は43.4%で、全体の36.6%を上回ります。旅館・温泉・和食体験・伝統工芸ワークショップなど、滞在と体験に紐づく需要があります。</p>
-
-            <img src="../assets/images/blog-inbound-spending-body.jpeg" alt="訪日外国人の国籍別消費行動データ分析：中国・韓国・台湾・欧米の消費シェア比較" class="w-full h-auto object-cover rounded-2xl my-8" onerror="this.src='../assets/images/inbound-outbound-compare.jpg'" width="1600" height="872" loading="lazy" decoding="async">
-
-            <h2 id="section-3">「爆買い」から「コト消費」へのシフト</h2>
-            <p>2015〜2016年頃に話題になった中国人観光客の「爆買い」は、現在では大きく変化しています。</p>
-            <ul>
-                <li><strong>モノ消費の高度化</strong>：化粧品・医薬品ではなく、日本の職人が作る伝統工芸品・高級食品への関心が高まっている</li>
-                <li><strong>コト消費の拡大</strong>：茶道体験・着物レンタル・料理教室・日本酒テイスティングなど、「日本にしかできない体験」への投資が急増</li>
-                <li><strong>地方への分散</strong>：東京・大阪・京都の「ゴールデンルート」から離れ、北海道・九州・四国などの地方を訪れるリピーターが増加</li>
-                <li><strong>FIT（個人旅行）化</strong>：団体ツアーから個人旅行へのシフトが加速。SNSで自分で情報を収集し、独自の旅程を組む傾向</li>
-            </ul>
-
-            <blockquote>
-                この変化は、飲食店・体験施設・旅館にとって大きなチャンスです。「物を売る」より「体験を売る」コンセプトへの転換が、高単価インバウンド客の獲得に直結します。
-            </blockquote>
-
-            <h2 id="section-4">消費行動データを集客戦略に活かす3つのアプローチ</h2>
-
-            <h3>① ターゲット国籍を絞って訴求メッセージを最適化</h3>
-            <p>「全国籍向けに訴求」するより、<strong>特定の国籍に特化したメッセージ</strong>の方が費用対効果は高いです。例えば、飲食店なら「韓国人向け＝SNS映え・本場感の訴求」「中国人向け＝特別感・プレミアム体験の訴求」と差別化します。</p>
-
-            <h3>② 消費ピーク時期に合わせた広告・プロモーション</h3>
-            <p>中国のゴールデンウィーク（国慶節：10月）・春節（1〜2月）、韓国の秋夕（旧盆）など、<strong>各国の祝日に合わせてキャンペーンを集中投下</strong>することで、限られた予算で最大のリーチを獲得できます。詳しくは<a href="/blog/inbound-calendar-2026" class="text-coral underline hover:opacity-80">インバウンド祝日カレンダー2026</a>をご参照ください。</p>
-
-            <h3>③ 「体験」をコンテンツ化してSNSで拡散させる</h3>
-            <p>コト消費の増加に伴い、<strong>「体験そのものをSNSコンテンツ化」</strong>する施策が非常に効果的です。食材の切り方を体験できる料理教室、職人によるものづくり体験、着付け体験など、「やってみた」コンテンツは小紅書・Instagramで高い拡散力を持ちます。</p>
-
-            <h2 id="section-5">業種別：データに基づくインバウンド施策の方向性</h2>
-
-            <div class="overflow-x-auto my-6">
-                <table class="data-table w-full rounded-xl overflow-hidden border border-gray-100">
-                    <thead>
-                        <tr><th>業種</th><th>狙うべき国籍</th><th>訴求ポイント</th><th>使うべきプラットフォーム</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>飲食店・レストラン</strong></td>
-                            <td>韓国・中国・台湾</td>
-                            <td>本場感・映えスポット・シェフのこだわり</td>
-                            <td>小紅書、大衆点評、Naver</td>
-                        </tr>
-                        <tr>
-                            <td><strong>旅館・ホテル</strong></td>
-                            <td>欧米・中国・台湾</td>
-                            <td>日本文化体験・温泉・長期滞在プラン</td>
-                            <td>Instagram、小紅書、YouTube</td>
-                        </tr>
-                        <tr>
-                            <td><strong>小売・ドラッグストア</strong></td>
-                            <td>中国・台湾</td>
-                            <td>日本製品の品質・免税対応・まとめ買い</td>
-                            <td>小紅書、大衆点評、WeChat</td>
-                        </tr>
-                        <tr>
-                            <td><strong>体験・観光施設</strong></td>
-                            <td>欧米・中国・韓国</td>
-                            <td>日本にしかない体験・プレミアム感</td>
-                            <td>Instagram、TikTok、小紅書</td>
-                        </tr>
-                        <tr>
-                            <td><strong>地方観光地</strong></td>
-                            <td>中国・欧米（リピーター）</td>
-                            <td>非ゴールデンルート・秘境感・自然</td>
-                            <td>小紅書、YouTube、Naver</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <h2 id="section-6">まとめ：データに基づいた「選択と集中」が勝利の鍵</h2>
-            <p>インバウンド集客において「全方位対応」はリソースの無駄遣いになりがちです。消費データを読み解き、<strong>「どの国籍」の「どのニーズ」に「どのプラットフォーム」で訴求するか</strong>を明確にすることが、予算を最大限に活かすことにつながります。特に、リピーターを獲得するための地方誘客戦略は、<a href="/blog/xiaohongshu-local-tourism-2026" class="text-coral underline hover:opacity-80">小紅書を活用した観光地・地方創生集客戦略</a>も合わせてご参照ください。</p>
-            <p>PROTECHでは、観光庁データや各国SNSのトレンド分析をもとに、貴社に最適なインバウンド戦略をご提案しています。データ分析から施策実行まで、ぜひご相談ください。</p>
-
-            <!-- CTA -->
-            <div class="mt-12 p-8 bg-slate-50 rounded-2xl text-center">
-                <p class="font-bold text-tech-blue text-lg mb-2">データに基づいたインバウンド戦略をご提案します</p>
-                <p class="text-sm text-gray-500 mb-6">貴社の業種・ターゲット国籍・予算に合わせた最適な集客プランを初回無料でご提案します。</p>
-                <a href="/contact" class="btn-coral px-8 py-3 rounded-full text-xs font-bold tracking-widest inline-block">無料相談を申し込む</a>
-            </div>
-
-            <!-- Share -->
-            <div class="mt-12 pt-8 border-t border-gray-100 flex items-center gap-6">
-                <span class="text-xs font-bold text-slate-500 tracking-widest uppercase">Share</span>
-                <a id="x-share" href="#" target="_blank" class="text-slate-500 hover:text-slate-700 transition"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-                <a id="fb-share" href="#" target="_blank" class="text-slate-500 hover:text-blue-600 transition"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-                <a id="line-share" href="#" target="_blank" class="text-slate-500 hover:text-green-500 transition"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.51 2 9.83c0 2.45 1.45 4.62 3.73 6.02-.19.68-.69 2.46-.79 2.83-.16.58.19.57.4.43.16-.11 2.58-1.75 3.63-2.47.33.05.67.07 1.03.07 5.52 0 10-3.51 10-7.83S17.52 2 12 2z"/></svg></a>
-            </div>
-        <div class="point-card" data-b2b-internal-links>
+    <div class="point-card" data-b2b-internal-links>
 <strong>関連サービスと資料</strong>
 <p>運用を任せたい場合は<a href="/services" class="text-coral underline">中国SNS運用代行サービス一覧</a>をご覧ください。実績は<a href="/cases" class="text-coral underline">導入事例</a>、費用の考え方は<a href="/pricing" class="text-coral underline">料金プラン</a>、資料は<a href="/download" class="text-coral underline">無料資料ダウンロード</a>から確認できます。</p>
 </div>
 </article>
 
-        <aside class="lg:w-1/3">
-            <div class="sticky top-28 space-y-6">
-                <div class="bg-slate-50 rounded-xl p-6 border border-gray-100">
-                    <h3 class="font-bold text-tech-blue mb-4 pb-2 border-b border-gray-200">編集者</h3>
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-full bg-tech-blue flex items-center justify-center text-white font-bold">PR</div>
-                        <div><p class="font-bold text-sm">PROTECH 編集部</p><p class="text-xs text-gray-500">インバウンド・DX専門チーム</p></div>
-                    </div>
-                    <p class="text-xs text-gray-600">中国をはじめとするアジア市場向けのインバウンドマーケティングをワンストップで支援。テクノロジーと独自のデータを活用し、数多くの企業の海外進出を成功に導いています。</p>
-                </div>
-                <div class="bg-slate-50 rounded-2xl p-6">
-                    <h3 class="font-bold text-tech-blue text-sm mb-4 tracking-wider">目次</h3>
-                    <ol id="auto-toc" class="space-y-2 text-sm text-gray-500"></ol>
-                </div>
-                <div class="bg-tech-blue rounded-2xl p-6 text-white text-center">
-                    <p class="font-bold text-sm mb-2">無料相談受付中</p>
-                    <p class="text-xs text-white/60 mb-4 leading-relaxed">データに基づいたインバウンド戦略を<br>ご提案します。</p>
-                    <a href="/contact" class="btn-coral px-6 py-2.5 rounded-full text-xs font-bold tracking-widest inline-block">相談する</a>
-                </div>
-                <div class="bg-purple-50 rounded-2xl p-6 border border-purple-100">
-                    <p class="text-xs font-bold text-purple-700 tracking-widest uppercase mb-3">関連データ記事</p>
-                    <a href="/blog/inbound-foreign-tourist-trends-2026" class="block font-bold text-tech-blue hover:text-coral transition text-sm mb-2">→ 訪日外国人動向【2026年最新】</a>
-                    <a href="/blog/inbound-march-2026-report" class="block font-bold text-tech-blue hover:text-coral transition text-sm mb-2">→ 2026年3月インバウンドレポート</a>
-                    <a href="/blog/inbound-calendar-2026" class="block font-bold text-tech-blue hover:text-coral transition text-sm">→ インバウンドカレンダー2026</a>
-                </div>
-            </div>
-        </aside>
-    </div>
 
-    <!-- Related Articles -->
-    <div class="max-w-6xl mx-auto px-6 md:px-8 py-12 border-t border-gray-100">
-        <h3 class="text-2xl font-bold text-tech-blue mb-8 text-center">関連記事</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <a href="/blog/inbound-foreign-tourist-trends-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-gray-50">
-                <div class="h-40 bg-slate-100 overflow-hidden"><img src="../assets/images/inbound-outbound-compare.jpg" alt="訪日外国人動向" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="1200" height="669" loading="lazy" decoding="async"></div>
-                <div class="p-6"><h4 class="font-bold text-sm text-tech-blue group-hover:text-coral transition leading-snug">訪日外国人旅行の現状と課題：6,000万人達成に向けたインバウンド戦略【2026年最新】</h4></div>
-            </a>
-            <a href="/blog/korea-inbound-strategy-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-gray-50">
-                <div class="h-40 bg-slate-100 overflow-hidden"><picture style="display:contents"><source srcset="../assets/images/blog-korea-inbound-hero.webp" type="image/webp"><img src="../assets/images/blog-korea-inbound-hero.webp" alt="韓国インバウンド" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='../assets/images/inbound-market-insights-taiwan-korea-us-china.jpg'" width="1600" height="872" loading="lazy" decoding="async"></picture></div>
-                <div class="p-6"><h4 class="font-bold text-sm text-tech-blue group-hover:text-coral transition leading-snug">訪日韓国人向けインバウンドマーケティング戦略【2026年最新】</h4></div>
-            </a>
-            <a href="/blog/inbound-data-ai-dx-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-gray-50">
-                <div class="h-40 bg-slate-100 overflow-hidden"><img src="../assets/images/inbound-dx-solution.jpg" alt="インバウンドDX" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="1200" height="669" loading="lazy" decoding="async"></div>
-                <div class="p-6"><h4 class="font-bold text-sm text-tech-blue group-hover:text-coral transition leading-snug">公表された訪日統計を店舗の判断に使う手順</h4></div>
-            </a>
-        </div>
-    </div>
 
-    
-    <!-- Latest Articles at Bottom -->
-    <div class="max-w-6xl mx-auto px-6 md:px-8 py-16 border-t border-gray-100">
-        <h3 class="text-2xl font-bold text-tech-blue mb-8 text-center">最新の記事</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <a href="/blog/china-sns-inbound-guide" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-gray-50">
-                <div class="h-40 bg-slate-100 overflow-hidden">
-                    <img src="../assets/images/blog-sns-strategy-2026.jpg" alt="SNS戦略2026" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="1200" height="669" loading="lazy" decoding="async">
-                </div>
-                <div class="p-6">
-                    <div class="mb-3">
-                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded tracking-widest uppercase">マーケティング</span>
-                    </div>
-                    <h4 class="font-bold text-sm text-tech-blue group-hover:text-coral transition leading-snug">中国人観光客を集客するSNS戦略2026年版</h4>
-                </div>
-            </a>
-            <a href="/blog/miniprogram-cost-period" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-gray-50">
-                <div class="h-40 bg-slate-100 overflow-hidden">
-                    <img src="../assets/images/blog-miniprogram-cost.jpg" alt="ミニプログラム開発" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="1200" height="669" loading="lazy" decoding="async">
-                </div>
-                <div class="p-6">
-                    <div class="mb-3">
-                        <span class="text-xs font-bold bg-green-50 text-green-600 px-2 py-1 rounded tracking-widest uppercase">開発・費用</span>
-                    </div>
-                    <h4 class="font-bold text-sm text-tech-blue group-hover:text-coral transition leading-snug">WeChat小程序（ミニプログラム）開発の費用と期間の目安</h4>
-                </div>
-            </a>
-            <a href="/blog/dazhong-dianping-guide" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-gray-50">
-                <div class="h-40 bg-slate-100 overflow-hidden">
-                    <img src="../assets/images/dazhong-dianping-inbound.jpg" alt="大衆点評ガイド" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='../assets/images/case-tourism.jpg'" width="1200" height="654" loading="lazy" decoding="async">
-                </div>
-                <div class="p-6">
-                    <div class="mb-3">
-                        <span class="text-xs font-bold bg-purple-50 text-purple-500 px-2 py-1 rounded tracking-widest uppercase">マーケティング</span>
-                    </div>
-                    <h4 class="font-bold text-sm text-tech-blue group-hover:text-coral transition leading-snug">大衆点評とは？簡単な使い方とインバウンド集客活用法</h4>
-                </div>
-            </a>
-        </div>
-    </div>
-
-    <div class="max-w-3xl mx-auto px-8 pb-20 flex justify-between items-center border-t border-gray-100 pt-8">
-        <a href="/blog" class="flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-coral transition tracking-widest uppercase">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>ブログ一覧へ
-        </a>
-    </div>
-
-                        <!-- FOOTER -->
+    <!-- FOOTER -->
     <footer class="bg-[#0a1628] text-white pt-16 md:pt-20 pb-8 px-6">
         <div class="max-w-7xl mx-auto">
             <div class="grid md:grid-cols-4 gap-12 md:gap-8 mb-16">
@@ -472,38 +920,103 @@
     <script src="/assets/js/aos.js?v=f268612b" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            (window.protechInitAos||(window.protechInitAos=function(o){var run=function(){if(window.AOS)AOS.init(o)};if(window.AOS)run();else document.addEventListener("DOMContentLoaded",run)}))({ duration: 800, once: true });
+            (window.protechInitAos||(window.protechInitAos=function(o){var run=function(){if(window.AOS)AOS.init(o)};if(window.AOS)run();else document.addEventListener("DOMContentLoaded",run)}))({ duration: 1000, once: true });
+
             const menuBtn = document.getElementById('menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
             if (menuBtn && mobileMenu) {
-                menuBtn.addEventListener('click', e => { e.stopPropagation(); menuBtn.classList.toggle('active'); mobileMenu.classList.toggle('translate-x-full'); });
-                document.addEventListener('click', e => { if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) { menuBtn.classList.remove('active'); mobileMenu.classList.add('translate-x-full'); } });
+                menuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    menuBtn.classList.toggle('active');
+                    mobileMenu.classList.toggle('translate-x-full');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+                        menuBtn.classList.remove('active');
+                        mobileMenu.classList.add('translate-x-full');
+                    }
+                });
+                window.addEventListener('resize', () => {
+                    if (window.innerWidth >= 768) {
+                        menuBtn.classList.remove('active');
+                        mobileMenu.classList.add('translate-x-full');
+                    }
+                });
             }
-            const url = encodeURIComponent(window.location.href);
-            const title = encodeURIComponent(document.title);
-            const xShare = document.getElementById('x-share');
-            const fbShare = document.getElementById('fb-share');
-            const lineShare = document.getElementById('line-share');
-            if (xShare) xShare.href = `https://twitter.com/intent/tweet?url=${url}&text=${title}`;
-            if (fbShare) fbShare.href = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
-            if (lineShare) lineShare.href = `https://social-plugins.line.me/lineit/share?url=${url}`;
+
             const tocList = document.getElementById('auto-toc');
-            if (tocList) {
-                const article = document.querySelector('.article-body');
-                if (article) {
-                    let h3Counter = 0;
-                    article.querySelectorAll('h2[id], h3').forEach(h => {
-                        if (h.tagName === 'H2') { const li = document.createElement('li'); li.innerHTML = `<a href="#${h.id}" class="toc-link hover:text-coral font-medium block py-0.5">${h.textContent}</a>`; tocList.appendChild(li); }
-                        else if (h.tagName === 'H3') { if (!h.id) { h.id = 'h3-' + (++h3Counter); } let lastH2Li = tocList.lastElementChild; if (!lastH2Li) return; let sub = lastH2Li.querySelector('ol'); if (!sub) { sub = document.createElement('ol'); sub.className = 'mt-1 ml-3 space-y-0.5 text-xs text-slate-500'; lastH2Li.appendChild(sub); } const subLi = document.createElement('li'); subLi.innerHTML = `<a href="#${h.id}" class="toc-link hover:text-coral block py-0.5 pl-1 border-l border-gray-200">${h.textContent}</a>`; sub.appendChild(subLi); }
-                    });
-                }
+            const article = document.querySelector('.blog-content');
+            if (tocList && article) {
+                let h3Counter = 0;
+                article.querySelectorAll('h2, h3').forEach(h => {
+                    if (!h.id) h.id = (h.tagName === 'H2' ? 'section-' : 'h3-') + (++h3Counter);
+                    if (h.tagName === 'H2') {
+                        const li = document.createElement('li');
+                        const a = document.createElement('a');
+                        a.href = '#' + h.id;
+                        a.className = 'toc-link hover:text-coral font-medium block py-0.5';
+                        a.textContent = h.textContent;
+                        li.appendChild(a);
+                        tocList.appendChild(li);
+                    } else if (h.tagName === 'H3') {
+                        const lastH2Li = tocList.lastElementChild;
+                        if (!lastH2Li) return;
+                        let sub = lastH2Li.querySelector('ol');
+                        if (!sub) {
+                            sub = document.createElement('ol');
+                            sub.className = 'mt-1 ml-3 space-y-0.5 text-xs text-slate-500';
+                            lastH2Li.appendChild(sub);
+                        }
+                        const subLi = document.createElement('li');
+                        const a = document.createElement('a');
+                        a.href = '#' + h.id;
+                        a.className = 'toc-link toc-sublink hover:text-coral block pl-1 border-l border-gray-200';
+                        a.textContent = h.textContent;
+                        subLi.appendChild(a);
+                        sub.appendChild(subLi);
+                    }
+                });
             }
-            const sections = document.querySelectorAll('h2[id]');
-            const tocLinks = document.querySelectorAll('.toc-link');
-            window.addEventListener('scroll', () => { let current = ''; sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; }); tocLinks.forEach(l => { l.classList.toggle('active', l.getAttribute('href') === '#' + current); }); });
+
+            const sections = document.querySelectorAll('.blog-content h2[id]');
+            const tocLinks = document.querySelectorAll('#auto-toc .toc-link');
+            const revealInToc = (link) => {
+                const scroller = link.closest('.toc-scroll');
+                if (!scroller || scroller.scrollHeight <= scroller.clientHeight + 1) return;
+                const linkRect = link.getBoundingClientRect();
+                const box = scroller.getBoundingClientRect();
+                if (linkRect.top < box.top + 4) scroller.scrollTop -= (box.top + 4 - linkRect.top);
+                else if (linkRect.bottom > box.bottom - 4) scroller.scrollTop += (linkRect.bottom - (box.bottom - 4));
+            };
+            const syncToc = () => {
+                let current = '';
+                sections.forEach(s => {
+                    const top = s.getBoundingClientRect().top + window.scrollY;
+                    if (window.scrollY >= top - 120) current = s.id;
+                });
+                tocLinks.forEach(link => {
+                    const active = link.getAttribute('href') === '#' + current;
+                    link.classList.toggle('active', active);
+                    if (active) revealInToc(link);
+                });
+            };
+            window.addEventListener('scroll', syncToc, { passive: true });
+            syncToc();
+
+            const currentUrl = encodeURIComponent(window.location.href);
+            const pageTitle = encodeURIComponent(document.title);
+            const lineShare = document.getElementById('line-share');
+            if (lineShare) lineShare.href = `https://social-plugins.line.me/lineit/share?url=${currentUrl}`;
+            const xShare = document.getElementById('x-share');
+            if (xShare) xShare.href = `https://twitter.com/intent/tweet?url=${currentUrl}&text=${pageTitle}`;
+            const fbShare = document.getElementById('fb-share');
+            if (fbShare) fbShare.href = `https://www.facebook.com/sharer/sharer.php?u=${currentUrl}`;
         });
     </script>
-<script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
+
+    <script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
     <script defer src="/assets/js/ux.js?v=82d7c38b"></script>
+
 </body>
+
 </html>
