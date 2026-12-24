@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+
+    <title>大衆点評の口コミ返信・クーポン・予約導線の運用実務｜日本の飲食店・店舗が来店率を高める手順 | PROTECH</title>
+    <meta name="description" content="日本の飲食店・店舗向けに、大衆点評（Dianping）の店舗情報整備、中国語での口コミ返信テンプレート（好評・低評価）、クーポン・セット設計、予約導線と店頭オペレーション連携までを4ステップで解説します。">
+    <link rel="canonical" href="https://pro-tech.jp/blog/dianping-review-coupon-operations">
+
+    <meta property="og:title" content="大衆点評の口コミ返信・クーポン・予約導線の運用実務｜日本の飲食店・店舗が来店率を高める手順 | PROTECH">
+    <meta property="og:description" content="日本の飲食店・店舗向けに、大衆点評（Dianping）の店舗情報整備、中国語での口コミ返信テンプレート（好評・低評価）、クーポン・セット設計、予約導線と店頭オペレーション連携までを4ステップで解説します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pro-tech.jp/blog/dianping-review-coupon-operations">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:image" content="https://pro-tech.jp/assets/images/dianping-review-coupon-operations-cover-og.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:published_time" content="2026-12-24T12:00:00+09:00">
+    <meta property="article:modified_time" content="2026-12-24T12:00:00+09:00">
+    <meta property="article:author" content="PROTECH株式会社">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="大衆点評の口コミ返信・クーポン・予約導線の運用実務｜日本の飲食店・店舗が来店率を高める手順 | PROTECH">
+    <meta name="twitter:description" content="日本の飲食店・店舗向けに、大衆点評（Dianping）の店舗情報整備、中国語での口コミ返信テンプレート（好評・低評価）、クーポン・セット設計、予約導線と店頭オペレーション連携までを4ステップで解説します。">
+    <meta name="twitter:image" content="https://pro-tech.jp/assets/images/dianping-review-coupon-operations-cover-og.webp">
+
+    <link rel="stylesheet" href="/assets/css/tailwind.css?v=0dcde9de">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/aos.css?v=1aa8845f" media="print" onload="this.media='all'">
+
+    <style>
+        :root { --tech-blue: #001A33; --coral: #B4495A; }
+        .btn-coral { background-color: #B4495A !important; color: white !important; transition: opacity 0.2s; }
+        .btn-coral:hover { opacity: 0.85; }
+        .nav-link { transition: color 0.2s; }
+        .nav-link:hover { color: #B4495A !important; }
+        body { font-family: 'Noto Sans JP', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        .serif { font-family: 'Noto Serif JP', serif; }
+        .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+        #mobile-menu { transition: transform 0.3s ease-in-out; }
+        .hamburger line { transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-origin: center; }
+        .hamburger.active #line1 { transform: translateY(7px) rotate(45deg); }
+        .hamburger.active #line2 { opacity: 0; transform: translateX(-10px); }
+        .hamburger.active #line3 { transform: translateY(-7px) rotate(-45deg); }
+
+        .blog-content h2 { font-size: 1.5rem; font-weight: 700; color: #001A33; margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #e5e7eb; }
+        .blog-content h3 { font-size: 1.25rem; font-weight: 700; color: #001A33; margin-top: 2rem; margin-bottom: 0.75rem; }
+        .blog-content p { color: #475569; line-height: 2; margin-bottom: 1.5rem; }
+        .blog-content ul, .blog-content ol { color: #475569; line-height: 2; margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        .blog-content ul { list-style-type: disc; }
+        .blog-content ol { list-style-type: decimal; }
+        .blog-content li { margin-bottom: 0.5rem; }
+        .blog-content strong { color: #001A33; }
+        .blog-content a { color: #2563eb; text-decoration: underline; }
+        .blog-content a:hover { color: #1d4ed8; }
+        .blog-content a[target="_blank"] { overflow-wrap: anywhere; }
+        .blog-content blockquote { border-left: 4px solid #001A33; padding-left: 1rem; color: #64748b; font-style: italic; margin: 1.5rem 0; }
+        .blog-content hr { border-top: 1px solid #e5e7eb; margin: 2.5rem 0; }
+        .blog-content code { background: #f1f5f9; padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-size: 0.875rem; }
+        .blog-content pre { background: #0f172a; color: #e2e8f0; padding: 1.5rem; border-radius: 0.75rem; overflow-x: auto; margin-bottom: 1.5rem; }
+        .blog-content pre code { background: transparent; padding: 0; }
+        .blog-content img { border-radius: 0.75rem; margin: 1.5rem 0; max-width: 100%; height: auto; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .dual-cta { margin: 2rem 0 0; }
+        .dual-cta-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        @media (min-width: 768px) { .dual-cta-grid { grid-template-columns: 1fr 1fr; } }
+        .dual-cta-card { border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.25rem; min-width: 0; }
+        .dual-cta-travel { background: #ecfdf5; border-color: #a7f3d0; }
+        .dual-cta-business { background: #f8fafc; }
+        .dual-cta-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+        .dual-cta-travel .dual-cta-kicker { color: #047857; }
+        .dual-cta-business .dual-cta-kicker { color: #B4495A; }
+        .dual-cta-title { font-weight: 700; color: #001A33; font-size: 1.05rem; }
+        .blog-content .dual-cta p { line-height: 1.7; margin-bottom: 0.75rem; }
+        .blog-content .dual-cta a.dual-cta-btn { display: inline-flex; align-items: center; margin: 0 0.4rem 0.4rem 0; padding: 0.45rem 0.8rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #001A33; text-decoration: none; font-size: 0.8125rem; font-weight: 700; line-height: 1.4; }
+        .blog-content .dual-cta a.dual-cta-btn-primary { background: #B4495A; border-color: #B4495A; color: #fff; }
+        .dual-cta-actions { margin-bottom: 0 !important; }
+
+        .article-toc { border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1rem 1.25rem; margin: 0 0 1.5rem; background: #f8fafc; }
+        .article-toc-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: #001A33; margin-bottom: 0.5rem; }
+        .blog-content .article-toc ol { margin-bottom: 0; }
+        .blog-content .article-toc a { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 24px; text-decoration: none; }
+        .blog-column { min-width: 0; max-width: 100%; }
+        .table-wrap { overflow-x: auto; max-width: 100%; margin: 0 0 1.5rem; -webkit-overflow-scrolling: touch; }
+        .blog-content table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; line-height: 1.6; min-width: 760px; }
+        .blog-content th, .blog-content td { border: 1px solid #e2e8f0; padding: 0.55rem 0.65rem; vertical-align: top; text-align: left; }
+        .blog-content th { background: #f8fafc; color: #001A33; }
+        .blog-content caption { caption-side: bottom; text-align: left; color: #64748b; font-size: 0.75rem; padding-top: 0.5rem; }
+        .blog-hero { width: 100%; max-width: none; margin-left: auto; margin-right: auto; }
+        .blog-hero figcaption { color: #64748b; font-size: 0.75rem; line-height: 1.7; margin: 0.75rem 0 0; text-align: left; }
+        .blog-hero img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; border-radius: 1.5rem; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+        @media (max-width: 767px) {
+            .blog-hero { width: calc(100% + 4rem); max-width: none; margin-left: -2rem; margin-right: -2rem; }
+            .blog-hero img { border-radius: 0; }
+            .blog-hero figcaption { margin-left: 2rem; margin-right: 2rem; }
+        }
+        .blog-content figure { margin: 0 0 1.75rem; }
+        .blog-content figure img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; border-radius: 0.75rem; }
+        .blog-content figcaption { color: #64748b; font-size: 0.75rem; line-height: 1.7; margin: 0.65rem 0 0; text-align: left; }
+        .verify-badge { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0 0 1.25rem; padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; }
+        .tag-row a { display: inline-flex; align-items: center; min-height: 24px; padding: 0.2rem 0.7rem; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: #334155; text-decoration: none; font-size: 0.75rem; font-weight: 700; }
+        .blog-content .tag-row a { color: #334155; text-decoration: none; }
+        .summary-box { border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 1rem; padding: 1.15rem 1.25rem; margin: 0 0 1.5rem; }
+        .summary-box-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: #001A33; margin-bottom: 0.5rem; }
+        .blog-content .summary-box ul { margin-bottom: 0; }
+
+        .toc-link { transition: color 0.2s; }
+        .toc-link:hover { color: var(--coral); }
+        .toc-link.active { color: var(--coral); font-weight: 700; }
+        #auto-toc a.toc-link { display: flex; align-items: center; box-sizing: border-box; min-height: 24px; }
+        #auto-toc a.toc-sublink { display: flex; align-items: center; box-sizing: border-box; min-height: 24px; padding-top: 0.25rem; padding-bottom: 0.25rem; line-height: 1.4; }
+        .sidebar-sticky { display: flex; flex-direction: column; gap: 1.5rem; }
+        @media (min-width: 1024px) {
+            .sidebar-sticky {
+                position: sticky;
+                top: 7rem;
+                max-height: calc(100vh - 8.5rem);
+                z-index: 20;
+            }
+            .sidebar-sticky .author-card,
+            .sidebar-sticky .cta-card { flex-shrink: 0; }
+            .sidebar-sticky .toc-card {
+                flex: 1 1 auto;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+            .sidebar-sticky .toc-card > h3 { flex-shrink: 0; }
+            .sidebar-sticky .toc-scroll {
+                flex: 1 1 auto;
+                min-height: 0;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                scrollbar-width: thin;
+                scrollbar-color: #cbd5e1 transparent;
+                padding-right: 0.35rem;
+            }
+            .sidebar-sticky .toc-scroll::-webkit-scrollbar { width: 6px; }
+            .sidebar-sticky .toc-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        }
+
+        .blog-content figure.flow-guide { max-width: 520px; margin-left: auto; margin-right: auto; }
+        .blog-content figure.flow-guide img { width: 100%; max-width: 520px; height: auto; margin-left: auto; margin-right: auto; border-radius: 1rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+        .blog-content figure.flow-guide figcaption { text-align: center; }
+            .point-card { border-left: 4px solid var(--coral, #B4495A); background: #f8f9fa; padding: 1.25rem 1.5rem; border-radius: 0 0.75rem 0.75rem 0; margin: 1.5rem 0; }
+    </style>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"大衆点評の口コミ返信・クーポン・予約導線の運用実務｜日本の飲食店・店舗が来店率を高める手順","description":"日本の飲食店・店舗向けに、大衆点評（Dianping）の店舗情報整備、中国語での口コミ返信テンプレート（好評・低評価）、クーポン・セット設計、予約導線と店頭オペレーション連携までを4ステップで解説します。","image":["https://pro-tech.jp/assets/images/dianping-review-coupon-operations-cover-og.webp","https://pro-tech.jp/assets/images/dianping-review-coupon-operations-cover.webp","https://pro-tech.jp/assets/images/dianping-review-coupon-operations-flow-guide.webp"],"datePublished":"2026-12-24T12:00:00+09:00","dateModified":"2026-12-24T12:00:00+09:00","author":{"@type":"Organization","name":"PROTECH株式会社","url":"https://pro-tech.jp"},"publisher":{"@type":"Organization","name":"PROTECH株式会社","url":"https://pro-tech.jp","logo":{"@type":"ImageObject","url":"https://pro-tech.jp/assets/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://pro-tech.jp/blog/dianping-review-coupon-operations"},"inLanguage":"ja"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://pro-tech.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://pro-tech.jp/blog"},{"@type":"ListItem","position":3,"name":"プラットフォーム運用","item":"https://pro-tech.jp/blog/category/platform"},{"@type":"ListItem","position":4,"name":"大衆点評の口コミ返信・クーポン・予約導線の運用実務","item":"https://pro-tech.jp/blog/dianping-review-coupon-operations"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"大衆点評の口コミ返信は中国語（簡体字）で書くべきですか？","acceptedAnswer":{"@type":"Answer","text":"はい。大衆点評の主な利用者は中国語（簡体字）話者であるため、簡体字で丁寧かつ具体的に返信する方が来店検討者にも伝わりやすくなります。社内に中国語担当がいない場合は、よくあるシチュエーション別の簡体字テンプレートを用意し、個別対応が必要な低評価のみバイリンガル担当や運用支援会社に確認する体制が現実的です。"}},{"@type":"Question","name":"大衆点評で低評価（ネガティブな口コミ）がついたときはどう対応すればよいですか？","acceptedAnswer":{"@type":"Answer","text":"感情的に反論したり、放置したりせず、まずは来店への感謝と不快な思いをさせた点へのお詫びを簡潔に伝えます。次に店内で事実関係（提供時間、案内方法、会計など）を確認し、改善した点や今後の対応方針を誠実に返信します。悪質な虚偽やガイドライン違反が疑われる場合は、プラットフォーム所定の手続きに沿って確認します。"}},{"@type":"Question","name":"大衆点評のクーポンは大幅な割引にしないと使われませんか？","acceptedAnswer":{"@type":"Answer","text":"必ずしも大幅値引きは必要ありません。日本の飲食店・店舗では、人気メニューをまとめた体験セット、閑散時間帯（平日ランチ後半や早めのディナー）限定の特典、季節ドリンクや小鉢のサービスなど、粗利を守りながら「初めての訪日客でも注文しやすい」設計にする方がリピートや高評価につながりやすくなります。"}},{"@type":"Question","name":"大衆点評からの予約や来店で起きやすいトラブルは何ですか？","acceptedAnswer":{"@type":"Answer","text":"多いのは、営業時間・定休日の表記ずれ、地図ピンのズレによる迷子、クーポンの利用条件（対象時間帯や人数、他割引との併用可否）の認識違い、店頭スタッフへの共有漏れです。店舗ページの情報更新とあわせて、店頭の受付フローや写真付きメニューをそろえておくことで防げます。"}},{"@type":"Question","name":"大衆点評の運用を自社だけで回せない場合、どこまで外部に依頼できますか？","acceptedAnswer":{"@type":"Answer","text":"店舗情報の整備、中国語でのメニュー・クーポン設計、口コミ返信の運用ルール作成と代行、月次レポートまで一括または部分的に依頼できます。PROTECHでは共通サポートプラン（月額5万円〜／12万円〜／25万円〜）のほか、大衆点評単体の掲載・運用や複数店舗展開は店舗数や範囲に応じた個別見積もりで対応しています。"}}]}</script>
+</head>
+
+<body class="bg-white">
+
+<!-- NAV -->
+    <nav class="fixed w-full z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+            <a href="/" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
+            <div class="ja-nav-row hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest items-center uppercase">
+                <a href="/" class="nav-link text-slate-600 hover:text-coral transition-colors">トップ</a>
+
+                <div class="relative group">
+                    <a href="/services" class="nav-link text-slate-600 hover:text-coral transition-colors flex items-center gap-1">サービス
+                        <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    <div class="absolute top-full left-0 pt-4 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                        <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-2 flex flex-col space-y-1">
+                            <a href="/services" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-coral transition-colors text-xs font-bold">すべてのサービス</a>
+                            <div class="h-px bg-gray-100 mx-2 my-1"></div>
+                            <a href="/dianping" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#C2410C] transition-colors text-xs font-bold">大衆点評</a>
+                            <a href="/red" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#C8102E] transition-colors text-xs font-bold">小紅書</a>
+                            <a href="/douyin" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#00f2fe] transition-colors text-xs font-bold">抖音 (Douyin)</a>
+                            <a href="/wechat" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#07C160] transition-colors text-xs font-bold">WeChat運用代行</a>
+                            <a href="/miniprogram" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#07C160] transition-colors text-xs font-bold">微信小程序</a>
+                            <a href="/creative" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-violet-600 transition-colors text-xs font-bold">クリエイティブ制作</a>
+                            <a href="/kol" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-amber-600 transition-colors text-xs font-bold">KOL/KOC施策</a>
+                            <div class="h-px bg-gray-100 mx-2 my-1"></div>
+                            <a href="/pricing" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-coral transition-colors text-xs font-bold">料金プラン</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="/company" class="nav-link text-slate-600 hover:text-coral transition-colors">会社概要</a>
+                <a href="/cases" class="nav-link text-slate-600 hover:text-coral transition-colors">導入事例</a>
+                <a href="/blog" class="nav-link text-coral font-bold">ブログ</a>
+                <a href="/download" class="nav-download-link nav-link whitespace-nowrap shrink-0">資料ダウンロード</a>
+                <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">お問合せ</a>
+            </div>
+            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="メニューを開く">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <line id="line1" x1="4" y1="6" x2="20" y2="6"></line>
+                    <line id="line2" x1="4" y1="12" x2="20" y2="12"></line>
+                    <line id="line3" x1="4" y1="18" x2="20" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-64 bg-white shadow-lg z-40 transform translate-x-full md:hidden overflow-y-auto">
+        <div class="flex flex-col items-center justify-center min-h-full space-y-8 py-20">
+            <a href="/" class="text-lg font-bold text-slate-700 hover:text-coral transition-colors">トップ</a>
+            <div class="flex flex-col items-center space-y-4">
+                <a href="/services" class="text-lg font-bold text-slate-700 hover:text-coral transition-colors">サービス</a>
+                <a href="/dianping" class="text-sm font-bold text-slate-500 hover:text-[#C2410C]">大衆点評</a>
+                <a href="/red" class="text-sm font-bold text-slate-500 hover:text-[#C8102E]">小紅書</a>
+                <a href="/douyin" class="text-sm font-bold text-slate-500 hover:text-[#00f2fe]">抖音 (Douyin)</a>
+                <a href="/wechat" class="text-sm font-bold text-slate-500 hover:text-[#07C160]">WeChat運用代行</a>
+                <a href="/miniprogram" class="text-sm font-bold text-slate-500 hover:text-[#07C160]">微信小程序</a>
+                <a href="/creative" class="text-sm font-bold text-slate-500 hover:text-violet-600">クリエイティブ制作</a>
+                <a href="/kol" class="text-sm font-bold text-slate-500 hover:text-amber-600">KOL/KOC施策</a>
+                <a href="/pricing" class="text-sm font-bold text-slate-500 hover:text-coral">料金プラン</a>
+            </div>
+            <a href="/company" class="text-lg font-bold text-slate-700 hover:text-coral transition-colors">会社概要</a>
+            <a href="/cases" class="text-lg font-bold text-slate-700 hover:text-coral transition-colors">導入事例</a>
+            <a href="/blog" class="text-lg font-bold text-coral font-bold">ブログ</a>
+            <a href="/download" class="text-lg font-bold text-slate-700">資料ダウンロード</a>
+            <a href="/contact" class="text-lg font-bold text-slate-700">お問合せ</a>
+        </div>
+    </div>
+
+
+
+    <article class="pt-40 pb-32">
+        <header class="max-w-4xl mx-auto px-8 mb-20 text-center">
+            <nav class="mb-6 flex flex-wrap justify-center gap-1 text-xs" aria-label="パンくず">
+                <a href="/" class="text-blue-700">ホーム</a>
+                <span class="px-1 text-slate-500" aria-hidden="true">/</span>
+                <a href="/blog" class="text-blue-700">ブログ</a>
+                <span class="px-1 text-slate-500" aria-hidden="true">/</span>
+                <a href="/blog/category/platform" class="text-blue-700">プラットフォーム運用</a>
+                <span class="px-1 text-slate-500" aria-hidden="true">/</span>
+                <span class="text-slate-700">大衆点評の口コミ返信・クーポン・予約導線の運用実務</span>
+            </nav>
+            <div class="flex items-center justify-center gap-4 mb-8" data-aos="fade-up">
+                <span class="text-sm text-slate-500 font-mono">2026.12.24</span>
+                <a href="/blog/category/platform" class="text-xs font-bold text-blue-600 border border-blue-600 px-3 py-1 rounded-full tracking-widest">プラットフォーム運用</a>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-bold serif text-tech-blue leading-tight mb-16">
+                大衆点評の口コミ返信・クーポン・予約導線の運用実務｜日本の飲食店・店舗が来店率を高める手順
+            </h1>
+            <figure class="blog-hero">
+                <img src="/assets/images/dianping-review-coupon-operations-cover.webp" width="1280" height="720" alt="夕暮れの日本の飲食店前で、タブレットを手にした店長が中国人旅行者を笑顔で迎える様子（イメージ）" fetchpriority="high" loading="eager" decoding="async">
+                <figcaption>大衆点評の店舗ページ整備から口コミ返信、予約・店頭案内の連携までを一貫設計する（イメージ）</figcaption>
+            </figure>
+        </header>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-8 mt-12 flex flex-col lg:flex-row gap-12">
+            <div class="blog-column w-full lg:w-2/3">
+                <main class="blog-content mb-16" data-aos="fade-up">
+
+<p class="verify-badge">2026年12月24日確認</p>
+<p>大衆点評（Dianping）に店舗ページを掲載したものの、「閲覧はあるのに来店や予約につながらない」「中国語の口コミが入ってもどう返信すればよいか分からない」と感じている日本の飲食店・小売・サービス店舗の担当者は少なくありません。訪日中国人旅行者の多くは、旅行前や現地での食事・買い物先を決める際に、店舗の基本情報だけでなく<strong>最新の写真、直近の口コミと店舗の返信姿勢、使いやすいクーポンやセット、予約のしやすさ</strong>をセットで比較します。</p>
+<p>この記事では、大衆点評の掲載を「置いておくだけ」で終わらせず、実際の来店率と客単価を高めるための運用実務を、<strong>店舗情報整備・口コミ返信・クーポン設計・予約と店頭連携</strong>の4ステップに分けて解説します。大衆点評の基本構造から確認したい場合は<a href="/blog/dazhong-dianping-guide">大衆点評（Dianping）とは？読み方・使い方と日本の店舗での活用法</a>、見積もり内訳を先に知りたい場合は<a href="/blog/dianping-listing-operation-cost">大衆点評の掲載・運用にかかる費用は？見積もりの内訳と確認事項</a>もあわせてご覧ください。</p>
+
+<h2 id="why-listing-is-not-enough">大衆点評は「掲載しただけ」で来店が増えない理由</h2>
+<p>日本のグルメサイトと同じ感覚で「まずは店舗情報を登録しておけば自然に来店が増える」と考えると、大衆点評では機会損失が起きやすくなります。理由は、訪日旅行者が<strong>言語の壁や失敗への不安を抱えながら店を選んでいる</strong>からです。</p>
+<p>たとえば、営業時間や定休日の記載が古いままだったり、メニュー写真が数枚しかなく価格帯やボリューム感が分からなかったりすると、候補から外れやすくなります。さらに、直近の口コミに店舗からの返信が一切ない状態と、丁寧な中国語で感謝や改善点が書かれている状態では、初見の来店検討者が受ける安心感に大きな差が出ます。</p>
+
+<figure class="my-8">
+    <img src="/assets/images/dianping-review-coupon-operations-store-page.webp" width="1280" height="720" alt="飲食店オーナーとバイリンガル担当者がテーブルで料理写真と店舗情報を確認している様子（イメージ）" loading="lazy" decoding="async" class="w-full rounded-xl shadow-sm">
+    <figcaption class="text-xs text-slate-500 mt-2 text-center">掲載後の情報更新と写真の鮮度が、来店検討者の第一印象を左右する（イメージ）</figcaption>
+</figure>
+
+<p>つまり、大衆点評の運用実務で重要なのは「広告費を増やす前に、ページを見てから入店・会計するまでの不安を一つずつ潰すこと」です。次章で、店舗が無理なく回せる4ステップの全体像を整理します。</p>
+
+<h2 id="four-step-overview">運用実務の全体像：4ステップで整える来店導線</h2>
+<p>大衆点評の運用は、思いつきでクーポンを出したり口コミに返信したりするのではなく、<strong>①土台（店舗情報・写真）→②信頼（口コミ返信）→③来店動機（クーポン・セット）→④取りこぼし防止（予約・店頭連携）</strong>の順に整えるのが効率的です。</p>
+
+<figure class="my-8 max-w-xl mx-auto">
+    <img src="/assets/images/dianping-review-coupon-operations-flow-guide.webp" width="1080" height="1440" alt="大衆点評の運用実務を4ステップ（店舗情報整備・口コミ返信・クーポン設計・予約と店頭連携）で整理した手順マップ（イメージ）" loading="lazy" decoding="async" class="w-full rounded-2xl shadow-md">
+    <figcaption class="text-xs text-slate-500 mt-2 text-center">大衆点評 運用実務ガイド：来店率を高める4ステップの進め方（イメージ）</figcaption>
+</figure>
+
+<div class="overflow-x-auto my-8">
+    <table class="w-full border-collapse text-sm">
+        <thead>
+            <tr class="bg-slate-100 text-tech-blue">
+                <th class="border border-slate-200 p-3 text-left">ステップ</th>
+                <th class="border border-slate-200 p-3 text-left">主な実務内容</th>
+                <th class="border border-slate-200 p-3 text-left">期待できる効果</th>
+                <th class="border border-slate-200 p-3 text-left">見直し頻度の目安</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="border border-slate-200 p-3 font-bold">01. 店舗情報・写真の統一</td>
+                <td class="border border-slate-200 p-3">営業時間・地図ピン・外観写真・看板料理写真・決済対応の最新化</td>
+                <td class="border border-slate-200 p-3">来店前の離脱・道迷い・臨時休業トラブルの防止</td>
+                <td class="border border-slate-200 p-3">月1回＋季節・祝日変更時</td>
+            </tr>
+            <tr class="bg-slate-50">
+                <td class="border border-slate-200 p-3 font-bold">02. 口コミ返信の運用ルール</td>
+                <td class="border border-slate-200 p-3">簡体字での好評返信・低評価の事実確認と改善反映</td>
+                <td class="border border-slate-200 p-3">初見ユーザーへの安心感向上・現場品質の改善</td>
+                <td class="border border-slate-200 p-3">週2〜3回（低評価は優先確認）</td>
+            </tr>
+            <tr>
+                <td class="border border-slate-200 p-3 font-bold">03. クーポン・セット設計</td>
+                <td class="border border-slate-200 p-3">看板メニュー体験セット・時間帯特典・簡体字での利用条件明記</td>
+                <td class="border border-slate-200 p-3">注文の迷い解消・閑散時間帯の稼働向上・客単価安定</td>
+                <td class="border border-slate-200 p-3">季節・商戦期（春節・夏休み等）ごと</td>
+            </tr>
+            <tr class="bg-slate-50">
+                <td class="border border-slate-200 p-3 font-bold">04. 予約導線と店頭連携</td>
+                <td class="border border-slate-200 p-3">予約窓口の一本化・写真付きメニュー・決済案内・スタッフ共有</td>
+                <td class="border border-slate-200 p-3">予約後の無断キャンセル抑制・店頭オペレーション負荷軽減</td>
+                <td class="border border-slate-200 p-3">施策開始前＋月次振り返り</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="step1-store-info">ステップ1：店舗情報・写真・地図ピンの整備（来店前の離脱を防ぐ）</h2>
+<p>口コミ返信やクーポン施策を始める前に、まず確認したいのが店舗ページの基本情報です。自店ページがそもそも検索で見つからない場合や、第三者が作成した重複・誤情報ページが残っている場合は、先に<a href="/blog/dianping-store-not-found">大衆点評で自店が見つからないときの確認手順</a>や<a href="/blog/dianping-store-information-update">大衆点評の店舗情報を修正したいときのチェックリスト</a>に沿って土台を整えておく必要があります。</p>
+
+<div class="overflow-x-auto my-8">
+    <table class="w-full border-collapse text-sm">
+        <thead>
+            <tr class="bg-slate-100 text-tech-blue">
+                <th class="border border-slate-200 p-3 text-left">点検項目</th>
+                <th class="border border-slate-200 p-3 text-left">店舗側で確認すべきポイント</th>
+                <th class="border border-slate-200 p-3 text-left">放置した場合のリスク</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="border border-slate-200 p-3 font-bold">営業時間・ラストオーダー・祝日営業</td>
+                <td class="border border-slate-200 p-3">ランチ／ディナーの中休み、L.O.時刻、年末年始・春節など特別営業を反映</td>
+                <td class="border border-slate-200 p-3">「営業中と見て行ったのに閉まっていた」という低評価の直接原因になる</td>
+            </tr>
+            <tr class="bg-slate-50">
+                <td class="border border-slate-200 p-3 font-bold">住所・地図ピン・最寄駅からの目印</td>
+                <td class="border border-slate-200 p-3">ビル階数、入口の外観写真、最寄駅出口からの徒歩目安を記載</td>
+                <td class="border border-slate-200 p-3">雑居ビルや路地裏の店舗で迷子が発生し、来店を諦められやすい</td>
+            </tr>
+            <tr>
+                <td class="border border-slate-200 p-3 font-bold">看板メニュー写真と価格感</td>
+                <td class="border border-slate-200 p-3">料理のボリュームが分かる明るい写真と、おおよその予算感をそろえる</td>
+                <td class="border border-slate-200 p-3">「何を頼めばよいか分からない」「高すぎるのでは」という不安で離脱する</td>
+            </tr>
+            <tr class="bg-slate-50">
+                <td class="border border-slate-200 p-3 font-bold">決済手段・言語・設備案内</td>
+                <td class="border border-slate-200 p-3">Alipay・WeChat Pay・クレジットカード対応、中国語メニュー、個室・禁煙の有無</td>
+                <td class="border border-slate-200 p-3">キャッシュレス派やファミリー層が比較段階で別店舗へ流れる</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="step2-review-reply">ステップ2：口コミ返信の運用ルール（好評・低評価の中国語テンプレート）</h2>
+<p>大衆点評の口コミ返信は、投稿してくれたお客さま本人だけでなく、<strong>「これから店を選ぶ数百人・数千人の訪日客」が見ている公開メッセージ</strong>です。返信がある店舗は「海外客を歓迎している」「現場が丁寧に運営されている」という印象を与えやすく、来店前の心理的ハードルを下げます。</p>
+
+<figure class="my-8">
+    <img src="/assets/images/dianping-review-coupon-operations-review-reply.webp" width="1280" height="720" alt="営業後のカウンターでノートパソコンを使い、丁寧にお客さまの口コミへ返信する日本店舗の店長（イメージ）" loading="lazy" decoding="async" class="w-full rounded-xl shadow-sm">
+    <figcaption class="text-xs text-slate-500 mt-2 text-center">好評への丁寧な返信は、次にページを見る来店検討者の安心材料になる（イメージ）</figcaption>
+</figure>
+
+<h3>返信時に守りたい4つの実務ルール</h3>
+<ul class="list-disc pl-6 space-y-2 my-4">
+    <li><strong>コピペ一辺倒を避け、1文だけ具体要素を入れる：</strong>「ご来店ありがとうございます」だけの同一文面を繰り返すと機械的な印象になります。注文された料理名や利用シーン（ご家族での来店、ディナー利用など）に1文触れるだけで誠実さが伝わります。</li>
+    <li><strong>低評価には感情的に反論しない：</strong>たとえ誤解が含まれる口コミでも、公開の場で言い争うと第三者の印象が悪化します。まずは不快な思いをさせた点をお詫びし、事実確認と改善姿勢を簡潔に伝えます。</li>
+    <li><strong>割引や特典と引き換えに高評価を誘導しない：</strong>プラットフォームの規約違反やアカウント評価低下につながる恐れがあるため、「★5を書いてくれたらサービス」といった誘導は避けます。</li>
+    <li><strong>現場チームへのフィードバックをセットにする：</strong>「メニューの説明が分かりにくかった」「待ち時間の案内がなかった」などの指摘は、返信して終わりではなく朝礼やシフト共有で改善につなげます。</li>
+</ul>
+
+<figure class="my-8">
+    <img src="/assets/images/dianping-review-coupon-operations-negative-review.webp" width="1280" height="720" alt="店長・料理長・ホールスタッフがテーブルを囲み、口コミの指摘をもとに接客や案内動線の改善を話し合う様子（イメージ）" loading="lazy" decoding="async" class="w-full rounded-xl shadow-sm">
+    <figcaption class="text-xs text-slate-500 mt-2 text-center">低評価の背景をチームで振り返り、案内やメニュー表記の改善へつなげる（イメージ）</figcaption>
+</figure>
+
+<h3>シチュエーション別：中国語（簡体字）口コミ返信テンプレート</h3>
+<p>社内に中国語ネイティブ担当が常駐していない場合でも、以下のベース文面を店舗名・料理名に合わせて調整することで、品質を保ちながら返信業務を継続しやすくなります。</p>
+
+<div class="overflow-x-auto my-8">
+    <table class="w-full border-collapse text-sm">
+        <thead>
+            <tr class="bg-slate-100 text-tech-blue">
+                <th class="border border-slate-200 p-3 text-left">口コミのタイプ</th>
+                <th class="border border-slate-200 p-3 text-left">中国語（簡体字）返信ベース例</th>
+                <th class="border border-slate-200 p-3 text-left">日本語の意味・運用ポイント</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="border border-slate-200 p-3 font-bold">① 料理・接客への高評価</td>
+                <td class="border border-slate-200 p-3">非常感谢您的光临与好评！很高兴您喜欢我们的【看板料理名】。我们也会继续用心准备每一道料理，期待您下次来日本旅行时再次光临！</td>
+                <td class="border border-slate-200 p-3">来店と高評価へのお礼＋具体的な料理名に触れ、次回の訪日時の再訪を歓迎する表現。</td>
+            </tr>
+            <tr class="bg-slate-50">
+                <td class="border border-slate-200 p-3 font-bold">② 待ち時間・混雑への指摘</td>
+                <td class="border border-slate-200 p-3">感谢您的宝贵反馈，很抱歉在高峰时段让您久等了。我们已与门店团队复盘叫号与出餐流程，今后会更清晰地告知预计等待时间。祝您旅途愉快！</td>
+                <td class="border border-slate-200 p-3">ピーク時の待ち時間をお詫びし、案内・提供フローを見直した事実を簡潔に伝える。</td>
+            </tr>
+            <tr>
+                <td class="border border-slate-200 p-3 font-bold">③ メニュー・価格・言語の行き違い</td>
+                <td class="border border-slate-200 p-3">感谢您的坦诚意见，很抱歉在点单说明上未能让您充分理解。我们已优化中文菜单与套餐说明，方便海外顾客更清楚地了解菜品内容与费用。欢迎您再次提出建议。</td>
+                <td class="border border-slate-200 p-3">お通し代・席料・セット内容の誤解は頻出。言い訳せず中国語表記を改善した旨を記載。</td>
+            </tr>
+            <tr class="bg-slate-50">
+                <td class="border border-slate-200 p-3 font-bold">④ 事実確認が必要な重いクレーム</td>
+                <td class="border border-slate-200 p-3">非常抱歉本次用餐体验未能让您满意。我们高度重视您的反馈，目前正在向当班负责人核实具体情况，并将切实改进服务流程。再次向您致歉，感谢您的指正。</td>
+                <td class="border border-slate-200 p-3">即時に事実確認できない場合は、まず真摯にお詫びし、社内確認と改善を進める姿勢を明示。</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="step3-coupon-design">ステップ3：クーポン・セットメニュー設計の実務ポイント</h2>
+<p>大衆点評でクーポンや事前購入パッケージ・特典を用意する目的は、単に安売りすることではありません。訪日客にとって最大のハードルである<strong>「何を頼めば失敗しないか分からない」「予算が読めない」という不安を解消し、来店を決断してもらうこと</strong>が本質です。</p>
+
+<figure class="my-8">
+    <img src="/assets/images/dianping-review-coupon-operations-coupon-design.webp" width="1280" height="720" alt="日本の料理人がカウンター越しに海外からのゲストへ看板料理の体験セットと季節のドリンクを提供する場面（イメージ）" loading="lazy" decoding="async" class="w-full rounded-xl shadow-sm">
+    <figcaption class="text-xs text-slate-500 mt-2 text-center">値引き一辺倒ではなく、人気料理を迷わず頼める体験セット設計が有効（イメージ）</figcaption>
+</figure>
+
+<div class="overflow-x-auto my-8">
+    <table class="w-full border-collapse text-sm">
+        <thead>
+            <tr class="bg-slate-100 text-tech-blue">
+                <th class="border border-slate-200 p-3 text-left">施策パターン</th>
+                <th class="border border-slate-200 p-3 text-left">向いている業種・状況</th>
+                <th class="border border-slate-200 p-3 text-left">設計時の注意点</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="border border-slate-200 p-3 font-bold">看板メニュー体験セット</td>
+                <td class="border border-slate-200 p-3">焼肉・寿司・居酒屋・和食など、単品注文が難しく客単価を安定させたい店舗</td>
+                <td class="border border-slate-200 p-3">何名向けか、税・サービス料・お通しを含むかを簡体字で明記し会計時の齟齬を防ぐ</td>
+            </tr>
+            <tr class="bg-slate-50">
+                <td class="border border-slate-200 p-3 font-bold">時間帯限定・閑散時間帯特典</td>
+                <td class="border border-slate-200 p-3">ピーク帯は満席だが、平日14〜17時や早めのディナーを埋めたい店舗</td>
+                <td class="border border-slate-200 p-3">対象曜日・入店締切時刻をはっきり書き、ピーク帯の通常客とのトラブルを避ける</td>
+            </tr>
+            <tr>
+                <td class="border border-slate-200 p-3 font-bold">付加価値特典（ドリンク・小鉢・お土産）</td>
+                <td class="border border-slate-200 p-3">ブランド価値や定価を維持したい高単価店・美容サロン・小売店</td>
+                <td class="border border-slate-200 p-3">原価を抑えつつ写真映えや満足度が高い一品を選び、1組・1名あたりの適用条件を明記</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<p>いずれのパターンでも、<strong>「店頭スタッフが画面を見た瞬間に適用条件を判断できること」</strong>が欠かせません。利用条件が複雑すぎると、レジやテーブルでスタッフと来店客の双方が戸惑い、かえって口コミ評価を下げる原因になります。</p>
+
+<h2 id="step4-reservation-funnel">ステップ4：予約導線と店頭オペレーションの連携</h2>
+<p>GSCの検索動向を見ても、大衆点評に関して「予約方法」や「使い方」が頻繁に調べられています。裏を返せば、来店検討者は<strong>「大衆点評で見つけたあと、どう予約してどう行けばスムーズに入れるか」</strong>を気にしているということです。SNSや大衆点評から実店舗へつなぐ全体設計は<a href="/blog/inbound-funnel-design">小紅書・大衆点評から来店につなぐ導線設計</a>も参考になります。</p>
+
+<figure class="my-8">
+    <img src="/assets/images/dianping-review-coupon-operations-reservation-funnel.webp" width="1280" height="720" alt="スマートフォンの地図を見ながら日本の商店街を歩き、店頭でスタッフに迎えられる中国人旅行者（イメージ）" loading="lazy" decoding="async" class="w-full rounded-xl shadow-sm">
+    <figcaption class="text-xs text-slate-500 mt-2 text-center">検索から予約・地図案内・店頭での出迎えまで途切れない導線が来店率を高める（イメージ）</figcaption>
+</figure>
+
+<h3>予約から会計までを取りこぼさない店頭チェックリスト</h3>
+<ul class="list-disc pl-6 space-y-2 my-4">
+    <li><strong>予約受付チャネルを統一する：</strong>電話予約のみでは海外からの事前予約が難しいため、オンライン予約導線や予約可否ルール（当日席の有無、キャンセル規定、人数制限）を店舗ページと公式サイトでそろえます。</li>
+    <li><strong>店頭に「大衆点評で見たセット・クーポン」をすぐ案内できる指差しシートを置く：</strong>中国語が話せないスタッフでも、写真付きメニューや簡易指差しカードがあれば注文と特典確認が数秒で完了します。</li>
+    <li><strong>決済手段と免税・領収書ルールをレジ前に明示する：</strong>Alipay・WeChat Pay・主要クレジットカードの対応可否を入口とレジ前に掲示します。決済導入の整理は<a href="/blog/cashless-payment-inbound-2026">Alipay・WeChat Pay導入ガイド</a>をご覧ください。</li>
+    <li><strong>月次で「閲覧→予約・クーポン提示→来店」の詰まりを確認する：</strong>閲覧があるのにクーポン提示が少ないなら条件や訴求の見直し、来店後に同じ不満が繰り返されるなら店頭オペレーションの見直し、という形で原因を切り分けます。</li>
+</ul>
+
+<figure class="my-8">
+    <img src="/assets/images/dianping-review-coupon-operations-staff-sop.webp" width="1280" height="720" alt="日本の店舗スタッフが受付カウンターで写真付きメニューとキャッシュレス決済スタンドを海外客へ丁寧に案内する様子（イメージ）" loading="lazy" decoding="async" class="w-full rounded-xl shadow-sm">
+    <figcaption class="text-xs text-slate-500 mt-2 text-center">写真付きメニューとレジ前の案内統一で、現場スタッフの負担を抑えながら接客品質を保てる（イメージ）</figcaption>
+</figure>
+
+<h2 id="inhouse-vs-agency">自社運用と運用代行の役割分担（PROTECHの支援範囲）</h2>
+<p>大衆点評の運用は「すべて自社で抱える」か「すべて丸投げする」の二択ではありません。日々の料理写真や営業時間の変更、店頭オペレーションは店舗側が最も正確に把握しているため、<strong>店舗側は現場情報の提供と接客改善に集中し、中国語での口コミ返信・クーポン表現・ページ最適化を外部パートナーと分担する体制</strong>がもっとも継続しやすい形です。</p>
+
+<div class="overflow-x-auto my-8">
+    <table class="w-full border-collapse text-sm">
+        <thead>
+            <tr class="bg-slate-100 text-tech-blue">
+                <th class="border border-slate-200 p-3 text-left">業務領域</th>
+                <th class="border border-slate-200 p-3 text-left">自社対応が向くこと</th>
+                <th class="border border-slate-200 p-3 text-left">運用代行・バイリンガル支援を活用すべきこと</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="border border-slate-200 p-3 font-bold">店舗情報・写真素材</td>
+                <td class="border border-slate-200 p-3">臨時休業・季節メニュー・価格改定の一次情報共有、料理や店内の撮影</td>
+                <td class="border border-slate-200 p-3">簡体字での自然な店舗紹介文・メニュー翻訳、検索されやすい情報整理</td>
+            </tr>
+            <tr class="bg-slate-50">
+                <td class="border border-slate-200 p-3 font-bold">口コミ返信</td>
+                <td class="border border-slate-200 p-3">低評価時の現場事実確認、改善アクションの実施</td>
+                <td class="border border-slate-200 p-3">簡体字テンプレート整備、週次の返信運用、トーン調整とリスク確認</td>
+            </tr>
+            <tr>
+                <td class="border border-slate-200 p-3 font-bold">クーポン・予約・効果検証</td>
+                <td class="border border-slate-200 p-3">原価・席稼働を踏まえた特典内容の決定、スタッフへの周知</td>
+                <td class="border border-slate-200 p-3">訪日客に響くセット表現、小紅書など他SNSとの連動設計、月次改善提案</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<p>PROTECHでは、<a href="/dianping">大衆点評（Dianping）運用支援サービス</a>として、店舗ページの立ち上げ・情報整備から、中国語での口コミ返信ルール構築、クーポン・予約導線の設計、小紅書やKOL/KOC施策との連動まで一貫してサポートしています。共通サポートプランの目安は<a href="/pricing">料金プランページ</a>（月額5万円〜／12万円〜／25万円〜の3段階）でご確認いただけるほか、大衆点評単体の掲載・運用や複数店舗展開は店舗数・支援範囲に応じて個別にお見積もりいたします。</p>
+
+<h2 id="faq">よくある質問（FAQ）</h2>
+<div class="space-y-4 my-6">
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200">
+        <h3 class="text-base font-bold text-tech-blue mt-0 mb-2">Q1. 大衆点評の口コミ返信は中国語（簡体字）で書くべきですか？</h3>
+        <p class="text-sm text-slate-700 mb-0">はい。主な閲覧者は中国語（簡体字）話者のため、簡体字で丁寧に返信する方が来店検討者にも安心感が伝わります。定型パターンを簡体字で用意し、個別のクレームのみバイリンガル担当や支援会社に確認する体制にすると負担を抑えられます。</p>
+    </div>
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200">
+        <h3 class="text-base font-bold text-tech-blue mt-0 mb-2">Q2. 低評価（ネガティブな口コミ）がついたときはどう対応すればよいですか？</h3>
+        <p class="text-sm text-slate-700 mb-0">感情的に反論したり放置したりせず、まずは来店への感謝と不快な思いをさせた点へのお詫びを簡潔に伝えます。そのうえで店内の事実関係を確認し、改善した内容や今後の対応方針を誠実に返信してください。</p>
+    </div>
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200">
+        <h3 class="text-base font-bold text-tech-blue mt-0 mb-2">Q3. クーポンは大幅な割引にしないと使われませんか？</h3>
+        <p class="text-sm text-slate-700 mb-0">大幅値引きは必須ではありません。看板料理を組み合わせた体験セット、閑散時間帯限定の特典、季節ドリンクや小鉢のサービスなど、粗利を守りながら「初めてでも注文しやすい」設計が効果的です。</p>
+    </div>
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200">
+        <h3 class="text-base font-bold text-tech-blue mt-0 mb-2">Q4. 予約や来店時に起きやすいトラブルを防ぐには？</h3>
+        <p class="text-sm text-slate-700 mb-0">営業時間・定休日の更新漏れ、地図ピンのズレ、クーポン適用条件の認識違い、店頭スタッフへの共有漏れが大半です。ページ更新と同時に、店頭で使える写真付きメニューや簡易指差しシートを用意しておくとスムーズです。</p>
+    </div>
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200">
+        <h3 class="text-base font-bold text-tech-blue mt-0 mb-2">Q5. 自社で中国語運用が難しい場合、どこから相談できますか？</h3>
+        <p class="text-sm text-slate-700 mb-0">現在の店舗ページの診断や、口コミ・クーポン運用の優先順位整理からご相談いただけます。<a href="/download">無料資料ダウンロード</a>で支援概要を確認いただくか、<a href="/contact">無料相談フォーム</a>より店舗URL・業種をお知らせください。</p>
+    </div>
+</div>
+
+<div class="my-10 p-6 md:p-8 rounded-2xl bg-slate-50 border border-slate-200">
+    <p class="text-xs font-bold tracking-widest text-coral uppercase mb-2">PROTECH 大衆点評 運用支援</p>
+    <h3 class="text-xl font-bold text-tech-blue mt-0 mb-3">自店の大衆点評ページ・口コミ・予約導線をまとめて見直しませんか？</h3>
+    <p class="text-sm text-slate-700 mb-5">「掲載はしたが来店につながらない」「中国語の口コミ返信やクーポン設計を任せたい」「春節や観光シーズン前に導線を整えたい」という日本企業・店舗さま向けに、現状診断と最適な運用プランをご案内しています。</p>
+    <div class="flex flex-wrap gap-3">
+        <a href="/contact" class="btn-coral px-6 py-3 rounded-full text-sm font-bold inline-block">無料相談を申し込む</a>
+        <a href="/download" class="px-6 py-3 rounded-full text-sm font-bold border border-tech-blue text-tech-blue hover:bg-tech-blue hover:text-white transition inline-block">サービス資料を無料ダウンロード</a>
+        <a href="/dianping" class="px-6 py-3 rounded-full text-sm font-bold border border-slate-300 text-slate-700 hover:border-tech-blue hover:text-tech-blue transition inline-block">大衆点評支援サービスを見る</a>
+    </div>
+</div>
+
+<div class="mt-10 pt-6 border-t border-slate-200 flex flex-wrap items-center gap-2 text-xs">
+    <span class="font-bold text-slate-500 mr-1">タグ：</span>
+    <a href="/blog/tag/dianping" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-tech-blue hover:text-white transition">大衆点評</a>
+    <a href="/blog?tag=store-ops" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-tech-blue hover:text-white transition">店舗運営</a>
+    <a href="/blog/tag/checklist" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-tech-blue hover:text-white transition">チェックリスト</a>
+    <a href="/blog?tag=funnel" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-tech-blue hover:text-white transition">導線設計</a>
+</div>
+
+                </main>
+                <footer class="pt-12 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-8 mb-16">
+                    <a href="/blog" class="group flex items-center gap-4 text-xs font-bold tracking-[0.2em] uppercase transition">
+                        <span class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center group-hover:bg-tech-blue group-hover:text-white transition">←</span>
+                        ブログ一覧へ戻る
+                    </a>
+                    <div class="flex items-center gap-8">
+                        <span class="text-xs font-bold tracking-[0.3em] text-slate-500 uppercase">共有</span>
+                        <div class="flex items-center gap-6">
+                            <a id="line-share" href="#" target="_blank" rel="noopener noreferrer"><svg class="w-6 h-6 fill-[#06C755]" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 5.51 2 9.83c0 2.45 1.45 4.62 3.73 6.02-.19.68-.69 2.46-.79 2.83-.16.58.19.57.4.43.16-.11 2.58-1.75 3.63-2.47.33.05.67.07 1.03.07 5.52 0 10-3.51 10-7.83S17.52 2 12 2z" /></svg><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">LINEで共有</span></a>
+                            <a id="x-share" href="#" target="_blank" rel="noopener noreferrer"><svg class="w-5 h-5 fill-slate-800" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Xで共有</span></a>
+                            <a id="fb-share" href="#" target="_blank" rel="noopener noreferrer"><svg class="w-6 h-6 fill-slate-800" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Facebookで共有</span></a>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+
+            <aside class="w-full lg:w-1/3">
+                <div class="sidebar-sticky">
+                    <div class="author-card bg-slate-50 rounded-xl p-6 border border-gray-100">
+                        <h3 class="font-bold text-tech-blue mb-4 pb-2 border-b border-gray-200">編集者</h3>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-tech-blue flex items-center justify-center text-white font-bold">PR</div>
+                            <div>
+                                <p class="font-bold text-sm">PROTECH 編集部</p>
+                                <p class="text-xs text-gray-500">インバウンド・DX専門チーム</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600">日本の店舗・企業向けに、中国SNSや訪日集客に関する情報を発信しています。</p>
+                    </div>
+                    <div class="toc-card bg-slate-50 rounded-2xl p-6">
+                        <h3 class="font-bold text-tech-blue text-sm mb-4 tracking-wider">目次</h3>
+                        <ol id="auto-toc" class="toc-scroll space-y-2 text-sm text-gray-500"></ol>
+                    </div>
+                    <div class="cta-card bg-tech-blue rounded-2xl p-6 text-white text-center">
+                        <p class="font-bold text-sm mb-2">無料相談受付中</p>
+                        <p class="text-xs text-white/60 mb-4 leading-relaxed">インバウンド集客のお悩みを<br>プロに相談してみませんか？</p>
+                        <a href="/contact" class="btn-coral px-6 py-2.5 rounded-full text-xs font-bold tracking-widest inline-block">相談する</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+
+    <section class="max-w-7xl mx-auto px-6 md:px-8 mt-24 pt-16 border-t border-gray-100" data-aos="fade-up">
+        <h2 class="text-xl md:text-2xl font-bold serif text-tech-blue mb-3 tracking-wide">あわせて読みたい</h2>
+        <p class="text-sm text-slate-500 mb-8">WeChatの導入前整理、ミニプログラムの費用、代理店選定、見積もりの分け方の記事です。</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <a href="/blog/wechat-marketing-guide-2026" class="group block bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <div class="aspect-video overflow-hidden">
+                    <img src="/assets/images/blog-wechat-marketing-hero.jpeg" alt="WeChatを日本企業が活用するには？公式アカウント・ミニプログラム・決済の違い（イメージ）" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" width="1600" height="893">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs text-slate-500 font-mono tracking-tighter">更新 2026.11.19</span>
+                        <span class="text-xs font-bold bg-slate-100 text-tech-blue px-2 py-0.5 rounded tracking-widest">プラットフォーム運用</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-tech-blue group-hover:text-blue-600 transition line-clamp-2 leading-snug">WeChatを日本企業が活用するには？公式アカウント・ミニプログラム・決済の違い</h3>
+                </div>
+            </a>
+            <a href="/blog/miniprogram-cost-period" class="group block bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <div class="aspect-video overflow-hidden">
+                    <img src="/assets/images/blog-miniprogram-cost.jpg" alt="WeChat小程序（ミニプログラム）開発の費用と期間の目安（イメージ）" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" width="1200" height="669">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs text-slate-500 font-mono tracking-tighter">2026.04.18</span>
+                        <span class="text-xs font-bold bg-slate-100 text-tech-blue px-2 py-0.5 rounded tracking-widest">プラットフォーム運用</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-tech-blue group-hover:text-blue-600 transition line-clamp-2 leading-snug">WeChat小程序（ミニプログラム）開発の費用と期間の目安</h3>
+                </div>
+            </a>
+            <a href="/blog/agency-checklist" class="group block bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <div class="aspect-video overflow-hidden">
+                    <img src="/assets/images/office.webp" alt="小紅書運用代行を選ぶ際の7つのチェックポイント（イメージ）" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" width="1200" height="1200">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs text-slate-500 font-mono tracking-tighter">2026.04.10</span>
+                        <span class="text-xs font-bold bg-slate-100 text-tech-blue px-2 py-0.5 rounded tracking-widest">集客ノウハウ・費用</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-tech-blue group-hover:text-blue-600 transition line-clamp-2 leading-snug">小紅書運用代行を選ぶ際の7つのチェックポイント</h3>
+                </div>
+            </a>
+            <a href="/blog/inbound-marketing-cost-2026" class="group block bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <div class="aspect-video overflow-hidden">
+                    <img src="/assets/images/blog-inbound-cost-hero.jpeg" alt="インバウンド集客の費用は何で決まる？中国SNS・KOLの見積もり比較ガイド（イメージ）" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" width="1600" height="872">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs text-slate-500 font-mono tracking-tighter">更新 2026.11.19</span>
+                        <span class="text-xs font-bold bg-slate-100 text-tech-blue px-2 py-0.5 rounded tracking-widest">集客ノウハウ・費用</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-tech-blue group-hover:text-blue-600 transition line-clamp-2 leading-snug">インバウンド集客の費用は何で決まる？中国SNS・KOLの見積もり比較ガイド</h3>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <p>この記事の内容を店舗運用に落とし込む場合は、<a href="/wechat" class="text-coral underline">WeChat公式アカウント運用代行</a>、実績の確認は<a href="/cases" class="text-coral underline">導入事例</a>、費用感は<a href="/pricing" class="text-coral underline">料金プラン</a>、資料は<a href="/download" class="text-coral underline">無料資料ダウンロード</a>をご覧ください。</p>
+<div class="point-card" data-b2b-internal-links>
+<strong>関連サービスと資料</strong>
+<p>運用を任せたい場合は<a href="/wechat" class="text-coral underline">WeChat公式アカウント運用代行</a>をご覧ください。実績は<a href="/cases" class="text-coral underline">導入事例</a>、費用の考え方は<a href="/pricing" class="text-coral underline">料金プラン</a>、資料は<a href="/download" class="text-coral underline">無料資料ダウンロード</a>から確認できます。</p>
+</div>
+</article>
+
+
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0a1628] text-white pt-16 md:pt-20 pb-8 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 md:gap-8 mb-16">
+                <div class="md:col-span-1">
+                    <div class="text-2xl font-bold tracking-tighter mb-4">PROTECH</div>
+                    <p class="text-white/60 text-xs leading-relaxed">テクノロジーとマーケティングで、<br>ビジネスの境界を越える。</p>
+                </div>
+                <div>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">サービス</h4>
+                    <ul class="space-y-3 text-sm text-white/60">
+                        <li><a href="/dianping" class="hover:text-coral transition">大衆点評(Dianping)集客</a></li>
+                        <li><a href="/red" class="hover:text-coral transition">小紅書(RED)マーケティング</a></li>
+                        <li><a href="/douyin" class="hover:text-coral transition">抖音(Douyin)マーケティング</a></li>
+                        <li><a href="/miniprogram" class="hover:text-coral transition">WeChatミニプログラム開発</a></li>
+                        <li><a href="/creative" class="hover:text-coral transition">中国語クリエイティブ制作</a></li>
+                        <li><a href="/kol" class="hover:text-coral transition">KOL/KOCインフルエンサー施策</a></li>
+                        <li><a href="/pricing" class="hover:text-coral transition">料金プラン</a></li>
+                        <li><a href="/services" class="hover:text-coral transition">すべてのサービス</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">会社情報</h4>
+                    <ul class="space-y-3 text-sm text-white/60">
+                        <li><a href="/company" class="hover:text-coral transition">会社概要</a></li>
+                        <li><a href="/cases" class="hover:text-coral transition">導入事例</a></li>
+                        <li><a href="/blog" class="hover:text-coral transition">ブログ</a></li>
+                        <li><a href="/privacy" class="hover:text-coral transition">プライバシーポリシー</a></li>
+                        <li><a href="/tokushoho" class="hover:text-coral transition">特定商取引法に基づく表記</a></li>
+                        <li><a href="/terms" class="hover:text-coral transition">利用規約</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">リソース</h4>
+                    <ul class="space-y-3 text-sm text-white/60">
+                        <li><a href="/download" class="hover:text-coral transition">お役立ち資料ダウンロード</a></li>
+                        <li><a href="/faq" class="hover:text-coral transition">よくある質問(FAQ)</a></li>
+                        <li><a href="/inbound-ai" class="hover:text-coral transition">インバウンドAI</a></li>
+                        <li><a href="/contact" class="hover:text-coral transition">お問合せ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10 pt-8 text-center">
+            <p class="text-xs text-white/60">© 2026 PROTECH Inc. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/assets/js/aos.js?v=f268612b" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            (window.protechInitAos||(window.protechInitAos=function(o){var run=function(){if(window.AOS)AOS.init(o)};if(window.AOS)run();else document.addEventListener("DOMContentLoaded",run)}))({ duration: 1000, once: true });
+
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    menuBtn.classList.toggle('active');
+                    mobileMenu.classList.toggle('translate-x-full');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+                        menuBtn.classList.remove('active');
+                        mobileMenu.classList.add('translate-x-full');
+                    }
+                });
+                window.addEventListener('resize', () => {
+                    if (window.innerWidth >= 768) {
+                        menuBtn.classList.remove('active');
+                        mobileMenu.classList.add('translate-x-full');
+                    }
+                });
+            }
+
+            const tocList = document.getElementById('auto-toc');
+            const article = document.querySelector('.blog-content');
+            if (tocList && article) {
+                let h3Counter = 0;
+                article.querySelectorAll('h2, h3').forEach(h => {
+                    if (!h.id) h.id = (h.tagName === 'H2' ? 'section-' : 'h3-') + (++h3Counter);
+                    if (h.tagName === 'H2') {
+                        const li = document.createElement('li');
+                        const a = document.createElement('a');
+                        a.href = '#' + h.id;
+                        a.className = 'toc-link hover:text-coral font-medium block py-0.5';
+                        a.textContent = h.textContent;
+                        li.appendChild(a);
+                        tocList.appendChild(li);
+                    } else if (h.tagName === 'H3') {
+                        const lastH2Li = tocList.lastElementChild;
+                        if (!lastH2Li) return;
+                        let sub = lastH2Li.querySelector('ol');
+                        if (!sub) {
+                            sub = document.createElement('ol');
+                            sub.className = 'mt-1 ml-3 space-y-0.5 text-xs text-slate-500';
+                            lastH2Li.appendChild(sub);
+                        }
+                        const subLi = document.createElement('li');
+                        const a = document.createElement('a');
+                        a.href = '#' + h.id;
+                        a.className = 'toc-link toc-sublink hover:text-coral block pl-1 border-l border-gray-200';
+                        a.textContent = h.textContent;
+                        subLi.appendChild(a);
+                        sub.appendChild(subLi);
+                    }
+                });
+            }
+
+            const sections = document.querySelectorAll('.blog-content h2[id]');
+            const tocLinks = document.querySelectorAll('#auto-toc .toc-link');
+            const revealInToc = (link) => {
+                const scroller = link.closest('.toc-scroll');
+                if (!scroller || scroller.scrollHeight <= scroller.clientHeight + 1) return;
+                const linkRect = link.getBoundingClientRect();
+                const box = scroller.getBoundingClientRect();
+                if (linkRect.top < box.top + 4) scroller.scrollTop -= (box.top + 4 - linkRect.top);
+                else if (linkRect.bottom > box.bottom - 4) scroller.scrollTop += (linkRect.bottom - (box.bottom - 4));
+            };
+            const syncToc = () => {
+                let current = '';
+                sections.forEach(s => {
+                    const top = s.getBoundingClientRect().top + window.scrollY;
+                    if (window.scrollY >= top - 120) current = s.id;
+                });
+                tocLinks.forEach(link => {
+                    const active = link.getAttribute('href') === '#' + current;
+                    link.classList.toggle('active', active);
+                    if (active) revealInToc(link);
+                });
+            };
+            window.addEventListener('scroll', syncToc, { passive: true });
+            syncToc();
+
+            const currentUrl = encodeURIComponent(window.location.href);
+            const pageTitle = encodeURIComponent(document.title);
+            const lineShare = document.getElementById('line-share');
+            if (lineShare) lineShare.href = `https://social-plugins.line.me/lineit/share?url=${currentUrl}`;
+            const xShare = document.getElementById('x-share');
+            if (xShare) xShare.href = `https://twitter.com/intent/tweet?url=${currentUrl}&text=${pageTitle}`;
+            const fbShare = document.getElementById('fb-share');
+            if (fbShare) fbShare.href = `https://www.facebook.com/sharer/sharer.php?u=${currentUrl}`;
+        });
+    </script>
+
+    <script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
+    <script defer src="/assets/js/ux.js?v=82d7c38b"></script>
+
+</body>
+
+</html>
