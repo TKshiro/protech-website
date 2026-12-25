@@ -329,16 +329,42 @@
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "PROTECH Inc.",
-      "url": "https://pro-tech.jp/",
-      "logo": "https://pro-tech.jp/assets/images/favicon.png",
-      "description": "An inbound marketing support company providing a one-stop solution from Chinese SNS operations on RED, Dianping, and Douyin to LP production, video production, and WeChat Mini-Program development.",
+      "@id": "https://pro-tech.jp/#organization",
+      "name": "PROTECH株式会社",
+      "legalName": "PROTECH株式会社",
+      "alternateName": ["PROTECH", "PROTECH Inc.", "プロテック"],
+      "url": "https://pro-tech.jp",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://pro-tech.jp/assets/images/favicon.png",
+        "width": 974,
+        "height": 594
+      },
+      "description": "A B2B China SNS and inbound marketing agency for businesses in Japan, covering Xiaohongshu, Dianping, Douyin, and WeChat operations.",
+      "sameAs": [
+        "https://x.com/PROTECH_JP",
+        "https://note.com/protech_jp"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "本郷1-5-17 三洋ビル48",
+        "addressLocality": "文京区",
+        "addressRegion": "東京都",
+        "postalCode": "113-0033",
+        "addressCountry": "JP"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "陳 紅",
+        "jobTitle": "代表取締役"
+      },
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer service",
+        "email": "support@pro-tech.jp",
+        "url": "https://pro-tech.jp/contact",
         "availableLanguage": ["Japanese", "Chinese"]
-      },
-      "sameAs": []
+      }
     }
     </script>
     <script type="application/ld+json">
@@ -347,7 +373,11 @@
       "@type": "WebSite",
       "inLanguage": "en",
       "name": "PROTECH",
-      "url": "https://pro-tech.jp/"
+      "alternateName": ["PROTECH株式会社", "PROTECH Inc.", "プロテック"],
+      "url": "https://pro-tech.jp",
+      "publisher": {
+        "@id": "https://pro-tech.jp/#organization"
+      }
     }
     </script>
         <link rel="stylesheet" href="/assets/css/ux.css?v=5bb79c95">
@@ -1664,7 +1694,7 @@
                     <p class="text-white/60 text-xs leading-relaxed">Crossing business boundaries with<br>technology and marketing.</p>
                 </div>
                 <div>
-                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Services</h4>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Services</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/dianping" class="hover:text-coral transition">Dianping Store Attraction <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
                         <li><a href="/red" class="hover:text-coral transition">RED (Xiaohongshu) Marketing <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
@@ -1678,7 +1708,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Company Info</h4>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Company Info</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/en/company" class="hover:text-coral transition">Company</a></li>
                         <li><a href="/en/cases" class="hover:text-coral transition">Case Studies</a></li>
@@ -1689,7 +1719,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Resources</h4>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Resources</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/download" class="hover:text-coral transition">Download Whitepapers <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
                         <li><a href="/faq" class="hover:text-coral transition">FAQ <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>

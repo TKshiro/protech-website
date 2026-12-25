@@ -33,6 +33,12 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin
