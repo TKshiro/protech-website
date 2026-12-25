@@ -271,6 +271,24 @@
   ],
   "items": [
     {
+      "slug": "retail-drugstore-inbound-marketing-guide",
+      "kind": "post",
+      "url": "/blog/retail-drugstore-inbound-marketing-guide",
+      "title": "小売店・ドラッグストア・商業施設の中国人インバウンド集客ガイド｜小紅書・大衆点評・免税・決済の来店導線",
+      "excerpt": "日本の小売店・ドラッグストア・免税店・商業施設向けに、訪日中国人客の検索から購買までの4ステップ来店導線（小紅書・大衆点評・売場POP・免税決済・月次KPI）を実務ベースで整理します。",
+      "image": "/assets/images/retail-drugstore-inbound-marketing-guide-cover.webp",
+      "dateLabel": "2026.12.25",
+      "sortDate": "2026-12-25",
+      "category": "growth",
+      "tags": [
+        "retail",
+        "xiaohongshu",
+        "dianping",
+        "funnel",
+        "checklist"
+      ]
+    },
+    {
       "slug": "dianping-review-coupon-operations",
       "kind": "post",
       "url": "/blog/dianping-review-coupon-operations",
