@@ -17,9 +17,16 @@
 - 大衆点評: 訪日中国人の62%以上が旅行中に利用（XIGUA調べ、2025年Q1）
 - WeChat: WeixinとWeChatを合算した月間アクティブユーザー 14.49億人（Tencent 2026年第3四半期決算、2026年11月18日）
 
+## 料金 / Pricing
+料金は https://pro-tech.jp/pricing の掲載内容と同一です。
+- 月額SNSプラン（税別）: ライト ¥50,000/月、スタンダード ¥120,000/月、プレミアム ¥250,000/月
+- 初期費用: 通常5万円（税別）、スタンダード以上無料
+- 最低契約期間: 3ヶ月
+- KOL/KOC・LP・動画・WeChatミニプログラム: 個別見積
+
 ## 主要ページ / Core pages
 - Home: https://pro-tech.jp/
-- Services: https://pro-tech.jp/services
+- Services: https://pro-tech.jp/services — 中国SNS運用代行のサービス一覧。小紅書・大衆点評・抖音・WeChatなどを比較し、料金プラン、導入事例、無料資料ダウンロードへ案内します。
 - WeChat運用代行: https://pro-tech.jp/wechat
 - 小紅書（RED）運用代行: https://pro-tech.jp/red
 - 大衆点評の掲載・集客: https://pro-tech.jp/dianping
@@ -30,8 +37,8 @@
 - 料金プラン: https://pro-tech.jp/pricing
 - 導入事例: https://pro-tech.jp/cases
 - よくある質問: https://pro-tech.jp/faq
-- 資料ダウンロード: https://pro-tech.jp/download
-- お問い合わせ: https://pro-tech.jp/contact
+- 資料ダウンロード: https://pro-tech.jp/download — 3つの無料資料（大衆点評インバウンド集客読本・全28ページ、小紅書マーケティング完全攻略マニュアル・全35ページ、最新インバウンドトレンド白書2026・全52ページ）。お名前・メールアドレス・プライバシーポリシー同意のフォーム入力後、PDFをメールで送付します。
+- お問い合わせ: https://pro-tech.jp/contact — 通常24時間以内に返信。必須項目はお名前・メールアドレス・ご相談内容。料金目安は料金プランページを参照。
 - 会社概要: https://pro-tech.jp/company
 - ブログ: https://pro-tech.jp/blog
 
@@ -47,6 +54,7 @@
 ## 2B向けブログガイド / Key B2B guides
 - 中国SNSインバウンド集客ガイド: https://pro-tech.jp/blog/china-sns-inbound-guide
 - 中国SNS運用代行の選び方: https://pro-tech.jp/blog/china-sns-agency-selection-guide
+- ホテル・旅館の中国人インバウンド集客ガイド: https://pro-tech.jp/blog/hotel-ryokan-inbound-marketing-guide
 - 小紅書（RED）とは: https://pro-tech.jp/blog/xiaohongshu-guide-2026
 - 大衆点評の掲載代行・運用: https://pro-tech.jp/blog/dazhong-dianping-guide
 - 大衆点評の掲載代行: https://pro-tech.jp/blog/dianping-listing-agency-guide
