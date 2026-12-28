@@ -25,7 +25,20 @@ const HOME_HTML = path.join(FRONTEND, 'index.html');
 const SITE = 'https://pro-tech.jp';
 const REDIRECT_POSTS = new Set([
     'kol-koc-meaning-fee-2026.html',
-    'what-is-inbound-demand.html'
+    'what-is-inbound-demand.html',
+    'hokkaido-winter-model-course-2027.html',
+    'illumination-2026-2027.html',
+    'izu-ume-kawazu-sakura-2027.html',
+    'japan-autumn-spots-2026.html',
+    'japan-christmas-market-2026.html',
+    'japan-hanabi-guide-2026.html',
+    'japan-new-year-travel-2026-2027.html',
+    'japan-summer-spots-2026.html',
+    'koyo-lightup-december-2026.html',
+    'sapporo-snow-festival-2027.html',
+    'shirakawago-lightup-takayama-kanazawa-2027.html',
+    'ski-resort-opening-2026-2027.html',
+    'winter-onsen-guide-2026-2027.html'
 ]);
 
 function readJson(filePath) {
@@ -67,8 +80,8 @@ function loadModel() {
     if (new Set(categories.map((category) => category.id)).size !== categories.length) {
         throw new Error('Duplicate category id');
     }
-    if (categories.length !== 5) {
-        throw new Error('Expected the 5 fixed primary categories');
+    if (categories.length !== 4) {
+        throw new Error('Expected the 4 fixed primary categories');
     }
     if (new Set(tags.map((tag) => tag.slug)).size !== tags.length) {
         throw new Error('Duplicate tag slug');
@@ -235,9 +248,16 @@ function tagHasHubCopy(tag) {
     return Boolean(seo && seo.title && seo.h1 && seo.description && seo.intro);
 }
 
+function tagHubFile(slug) {
+    return path.join(FRONTEND, 'blog', 'tag', `${slug}.html`);
+}
+
 function isQualifiedTag(context, slug) {
     // Tags with no hub copy stay on /blog?tag=… even after they reach hubThreshold.
-    return tagHasHubCopy(context.tagBySlug[slug]) && (context.tagCounts[slug] || 0) >= context.data.hubThreshold;
+    if (!tagHasHubCopy(context.tagBySlug[slug])) return false;
+    if ((context.tagCounts[slug] || 0) >= context.data.hubThreshold) return true;
+    // Keep the published tourism hub even when listed 2B posts fall below the threshold.
+    return slug === 'tourism' && fs.existsSync(tagHubFile(slug));
 }
 
 function cardHtml(item, context, extra) {
@@ -410,7 +430,7 @@ function renderBlog(context, chrome) {
         })).join('');
 
     const pills = hotTags.map((tag) => {
-        const qualified = tagHasHubCopy(tag) && tag.count >= data.hubThreshold;
+        const qualified = isQualifiedTag(context, tag.slug);
         return `<a href="${esc(tagHref(tag, qualified))}" data-filter-tag="${esc(tag.slug)}" class="tag-pill inline-flex max-w-full items-center rounded-full border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600">${esc(tag.label)} <span class="ml-1 text-xs opacity-90">${tag.count}</span></a>`;
     }).join('');
 
@@ -420,7 +440,7 @@ function renderBlog(context, chrome) {
             .filter((tag) => tag.count > 0)
             .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ja'))
             .map((tag) => {
-                const qualified = tagHasHubCopy(tag) && tag.count >= data.hubThreshold;
+                const qualified = isQualifiedTag(context, tag.slug);
                 const hub = qualified ? `<a href="/blog/tag/${esc(tag.slug)}" class="text-xs font-bold text-blue-700 underline">一覧ページ</a>` : '';
                 return `<li class="flex min-w-0 flex-wrap items-center gap-2"><a href="${esc(tagHref(tag, qualified))}" data-filter-tag="${esc(tag.slug)}" class="tag-pill inline-flex rounded-full border border-slate-200 px-3 py-1 text-xs font-bold text-slate-700">${esc(tag.label)} <span class="ml-1 text-xs opacity-90">${tag.count}</span></a>${hub}</li>`;
             }).join('');
@@ -568,8 +588,7 @@ function hubPages(context) {
         });
     }
     for (const tag of context.tags) {
-        const count = context.tagCounts[tag.slug] || 0;
-        if (count < context.data.hubThreshold || !tagHasHubCopy(tag)) continue;
+        if (!isQualifiedTag(context, tag.slug)) continue;
         pages.push({
             kind: 'tag',
             id: tag.slug,
@@ -590,6 +609,9 @@ function writeHubs(pages, context, chrome) {
     const dirs = ['category', 'tag'].map((name) => path.join(FRONTEND, 'blog', name));
     for (const dir of dirs) fs.mkdirSync(dir, { recursive: true });
     const expected = new Set(pages.map((page) => page.filePath));
+    // Keep the retired seasonal hub: remaining 2C article files still link to it,
+    // while those URLs 301 to travel.pro-tech.jp.
+    expected.add(path.join(FRONTEND, 'blog', 'category', 'seasonal.html'));
     for (const dir of dirs) {
         for (const name of fs.readdirSync(dir)) {
             const full = path.join(dir, name);
@@ -730,8 +752,8 @@ function main() {
     const tagReport = model.tags
         .map((tag) => ({ slug: tag.slug, label: tag.label, count: model.tagCounts[tag.slug] || 0, hub: tagHasHubCopy(tag) }))
         .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ja'));
-    const qualified = tagReport.filter((tag) => tag.hub && tag.count >= model.data.hubThreshold);
-    const thin = tagReport.filter((tag) => tag.count > 0 && !(tag.hub && tag.count >= model.data.hubThreshold));
+    const qualified = tagReport.filter((tag) => isQualifiedTag(model, tag.slug));
+    const thin = tagReport.filter((tag) => tag.count > 0 && !isQualifiedTag(model, tag.slug));
 
     console.log(JSON.stringify({
         posts: model.posts.length,
