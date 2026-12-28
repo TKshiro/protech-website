@@ -79,6 +79,42 @@
             transform: translateY(-4px);
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
         }
+
+        .faq-item {
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            background: #fff8f9;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+            color: var(--coral);
+        }
+
+        .faq-chevron {
+            transition: transform 0.3s ease, color 0.3s ease;
+            color: var(--coral);
+        }
+
+        .fee-range-table th:first-child,
+        .fee-range-table td:first-child {
+            white-space: nowrap;
+        }
     </style>
     <link href="assets/css/tailwind.css?v=0dcde9de" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,8 +124,8 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "inLanguage": "ja",
-    "name": "中国SNS運用代行・インバウンド集客サービス",
-    "description": "小紅書・大衆点評・抖音・KOL・WeChatミニプログラム・中国語LPのサービス一覧。各施策の詳細は専用ページで確認できます。",
+    "name": "中国SNS運用代行",
+    "description": "日本企業向けの中国SNS運用代行。小紅書・大衆点評・抖音・WeChatなどの依頼範囲と料金目安を比較できます。",
     "url": "https://pro-tech.jp/services"
 }
     </script>
@@ -117,6 +153,55 @@
       "position": 2,
       "name": "サービス",
       "item": "https://pro-tech.jp/services"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "中国SNS運用代行では、何を依頼できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "小紅書、大衆点評、抖音、WeChatなどのアカウント整備、中国語コンテンツ制作、投稿・配信、コメントや口コミへの対応、レポートまで相談できます。媒体ごとに依頼範囲が異なるため、対象媒体と作業内容を先に分けて確認します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "中国SNS運用代行の費用はいくらですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "料金プランでは、SNS運用代行を5万〜25万/月として案内しています。ライトは¥50,000 / 月（税別）、スタンダードは¥120,000 / 月（税別）、プレミアムは¥250,000 / 月（税別）です。初期費用は通常5万円（税別）で、スタンダード以上は無料（無料付帯）です。KOL / KOC施策は個別見積、LP・動画・小程序は個別設計です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "最低契約期間はありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SNS代運営プランの最低契約期間は3ヶ月です。詳細は料金プランのページで確認できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "日本語で相談できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。企画と報告は日本語で相談できます。投稿や返信などの運用作業は、中国語ネイティブの体制で進めます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どの媒体から始めるべきですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "目的によって異なります。来店前の比較検討なら大衆点評、発見と保存なら小紅書、動画での認知なら抖音、既存顧客との連絡ならWeChatが候補です。初回相談で、業種・商圏・ターゲットに合わせて推奨チャネルを整理します。"
+      }
     }
   ]
 }
@@ -226,11 +311,63 @@
         <div class="absolute top-0 right-0 w-48 h-full seigaiha-pattern opacity-40"></div>
         <div class="max-w-5xl mx-auto text-center relative z-10">
             <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-4">サービス</span>
-            <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold serif text-tech-blue mb-6 leading-snug">中国SNS運用代行・<br>インバウンド集客サービス</h1>
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold serif text-tech-blue mb-6 leading-snug">中国SNS運用代行</h1>
             <p class="text-gray-500 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-                小紅書・大衆点評・抖音・KOL・WeChatミニプログラム・中国語LPの窓口です。<br class="hidden md:block">
-                運用代行の詳細は<a href="/red" class="text-coral underline">小紅書</a>・<a href="/dianping" class="text-coral underline">大衆点評</a>・<a href="/douyin" class="text-coral underline">抖音</a>・<a href="/kol" class="text-coral underline">KOL</a>・<a href="/wechat" class="text-coral underline">WeChat運用</a>・<a href="/miniprogram" class="text-coral underline">ミニプログラム</a>の各ページへ。
+                日本企業向けの中国SNS運用代行です。小紅書・大衆点評・抖音・WeChatなどの依頼範囲を比較し、インバウンド集客の進め方を確認できます。<br class="hidden md:block">
+                各施策の詳細は<a href="/red" class="text-coral underline">小紅書</a>・<a href="/dianping" class="text-coral underline">大衆点評</a>・<a href="/douyin" class="text-coral underline">抖音</a>・<a href="/kol" class="text-coral underline">KOL</a>・<a href="/wechat" class="text-coral underline">WeChat運用</a>・<a href="/miniprogram" class="text-coral underline">ミニプログラム</a>のページへ。
             </p>
+        </div>
+    </section>
+
+    <!-- FEE RANGE -->
+    <section class="py-16 md:py-20 px-8 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10" data-aos="fade-up">
+                <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-3">料金目安</span>
+                <h2 class="text-2xl md:text-3xl font-bold serif text-tech-blue">中国SNS運用代行の<br class="md:hidden">料金レンジ</h2>
+                <p class="text-sm text-slate-500 mt-4 leading-relaxed">表示金額は<a href="/pricing" class="text-coral underline">料金プラン</a>と同じ内容です。最低契約期間は3ヶ月です。</p>
+            </div>
+            <div class="overflow-x-auto border border-slate-100 rounded-2xl" data-aos="fade-up">
+                <table class="fee-range-table w-full text-sm">
+                    <thead>
+                        <tr class="bg-slate-950 text-white text-left">
+                            <th class="px-5 py-4 text-xs tracking-[0.18em] uppercase">項目</th>
+                            <th class="px-5 py-4 text-xs tracking-[0.18em] uppercase">料金</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-600">
+                        <tr>
+                            <td class="px-5 py-4 font-bold text-tech-blue">SNS運用代行</td>
+                            <td class="px-5 py-4">5万〜25万/月</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-4 font-bold text-tech-blue">ライト</td>
+                            <td class="px-5 py-4">¥50,000 / 月（税別）</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-4 font-bold text-tech-blue">スタンダード</td>
+                            <td class="px-5 py-4">¥120,000 / 月（税別）</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-4 font-bold text-tech-blue">プレミアム</td>
+                            <td class="px-5 py-4">¥250,000 / 月（税別）</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-4 font-bold text-tech-blue">初期費用</td>
+                            <td class="px-5 py-4">通常5万円（税別）。スタンダード以上は無料（無料付帯）</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-4 font-bold text-tech-blue">KOL / KOC施策</td>
+                            <td class="px-5 py-4">個別見積</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-4 font-bold text-tech-blue">LP・動画・小程序</td>
+                            <td class="px-5 py-4">個別設計</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-center mt-6"><a href="/pricing" class="text-coral font-bold text-sm underline">料金プランの詳細を見る</a></p>
         </div>
     </section>
 
@@ -622,6 +759,73 @@
 
 
 
+    <!-- FAQ -->
+    <section class="py-16 md:py-24 bg-white relative">
+        <div class="max-w-3xl mx-auto px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-coral text-xs font-bold tracking-[0.3em] uppercase mb-4">FAQ</p>
+                <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue">中国SNS運用代行のよくある質問</h2>
+            </div>
+            <div class="space-y-0" data-aos="fade-up" data-aos-delay="100">
+                <div class="faq-item py-6 px-4 cursor-pointer rounded-xl" onclick="this.classList.toggle('open')">
+                    <div class="flex justify-between items-center gap-4">
+                        <h3 class="font-bold text-tech-blue">中国SNS運用代行では、何を依頼できますか？</h3>
+                        <svg class="faq-chevron w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer pt-4">
+                        <p class="text-sm text-gray-600 leading-relaxed font-light">小紅書、大衆点評、抖音、WeChatなどのアカウント整備、中国語コンテンツ制作、投稿・配信、コメントや口コミへの対応、レポートまで相談できます。媒体ごとに依頼範囲が異なるため、対象媒体と作業内容を先に分けて確認します。</p>
+                    </div>
+                </div>
+                <div class="faq-item py-6 px-4 cursor-pointer rounded-xl" onclick="this.classList.toggle('open')">
+                    <div class="flex justify-between items-center gap-4">
+                        <h3 class="font-bold text-tech-blue">中国SNS運用代行の費用はいくらですか？</h3>
+                        <svg class="faq-chevron w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer pt-4">
+                        <p class="text-sm text-gray-600 leading-relaxed font-light">料金プランでは、SNS運用代行を5万〜25万/月として案内しています。ライトは¥50,000 / 月（税別）、スタンダードは¥120,000 / 月（税別）、プレミアムは¥250,000 / 月（税別）です。初期費用は通常5万円（税別）で、スタンダード以上は無料（無料付帯）です。KOL / KOC施策は個別見積、LP・動画・小程序は個別設計です。詳細は<a href="/pricing" class="text-coral underline">料金プラン</a>をご覧ください。</p>
+                    </div>
+                </div>
+                <div class="faq-item py-6 px-4 cursor-pointer rounded-xl" onclick="this.classList.toggle('open')">
+                    <div class="flex justify-between items-center gap-4">
+                        <h3 class="font-bold text-tech-blue">最低契約期間はありますか？</h3>
+                        <svg class="faq-chevron w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer pt-4">
+                        <p class="text-sm text-gray-600 leading-relaxed font-light">SNS代運営プランの最低契約期間は3ヶ月です。詳細は料金プランのページで確認できます。</p>
+                    </div>
+                </div>
+                <div class="faq-item py-6 px-4 cursor-pointer rounded-xl" onclick="this.classList.toggle('open')">
+                    <div class="flex justify-between items-center gap-4">
+                        <h3 class="font-bold text-tech-blue">日本語で相談できますか？</h3>
+                        <svg class="faq-chevron w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer pt-4">
+                        <p class="text-sm text-gray-600 leading-relaxed font-light">はい。企画と報告は日本語で相談できます。投稿や返信などの運用作業は、中国語ネイティブの体制で進めます。</p>
+                    </div>
+                </div>
+                <div class="faq-item py-6 px-4 cursor-pointer rounded-xl" onclick="this.classList.toggle('open')">
+                    <div class="flex justify-between items-center gap-4">
+                        <h3 class="font-bold text-tech-blue">どの媒体から始めるべきですか？</h3>
+                        <svg class="faq-chevron w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer pt-4">
+                        <p class="text-sm text-gray-600 leading-relaxed font-light">目的によって異なります。来店前の比較検討なら大衆点評、発見と保存なら小紅書、動画での認知なら抖音、既存顧客との連絡ならWeChatが候補です。初回相談で、業種・商圏・ターゲットに合わせて推奨チャネルを整理します。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Related Blog Articles -->
     <section class="py-20 md:py-24 px-8 bg-white">
         <div class="max-w-7xl mx-auto">
@@ -646,7 +850,7 @@
                     </div>
                     <div class="p-6">
                         <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider">マーケティング</span>
-                        <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-coral transition">大衆点評とは？使い方とインバウンド集客・マーケティング活用法</h3>
+                        <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-coral transition">大衆点評の掲載代行・運用｜費用相場・比較・選び方</h3>
                         <p class="text-xs text-slate-500">2026.04.25</p>
                     </div>
                 </a>
@@ -766,7 +970,7 @@
     </script>
     <script defer src="assets/js/main.js?v=55c03e63"></script>
 <script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
-    <script defer src="/assets/js/ux.js?v=82d7c38b"></script>
+    <script defer src="/assets/js/ux.js?v=c4bd1ec7"></script>
 </body>
 
 </html>

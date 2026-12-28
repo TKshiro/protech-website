@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const { validateContactPayload } = require('./contact-validation');
+const { validateContactPayload, detectContactSpam } = require('./contact-validation');
 
 module.exports = async (req, res) => {
   // Enable CORS
@@ -29,12 +29,9 @@ module.exports = async (req, res) => {
         });
       }
     }
-    if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
-      const honeypot = [payload.website, payload.company_url]
-        .some((value) => typeof value === 'string' && value.trim());
-      if (honeypot) {
-        return res.status(200).json({ success: true });
-      }
+    const spam = detectContactSpam(payload);
+    if (spam) {
+      return res.status(400).json({ error: spam.error, fields: spam.fields, spam: true });
     }
     const validation = validateContactPayload(payload);
     if (!validation.ok) {
