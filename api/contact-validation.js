@@ -1,8 +1,9 @@
 /**
  * Server-side checks for the public contact forms.
  * Required fields match frontend/contact.html, frontend/en/contact.html,
- * frontend/cn/contact.html, and the travel concierge payload in
- * frontend/assets/js/travel.js (inquiry_type, name, company, email, message).
+ * frontend/cn/contact.html (name, email, message). Company and inquiry type
+ * are optional on the B2B forms. Travel concierge payloads in
+ * frontend/assets/js/travel.js still send inquiry_type and company.
  *
  * Email stays required for pro-tech.jp B2B forms. Travel inquiries proxied
  * from travel.pro-tech.jp may send a WeChat / WhatsApp / LINE handle in
@@ -15,11 +16,12 @@ const MESSENGER_ALIASES = ['messenger', 'wechat', 'whatsapp', 'line', 'socialCon
 const HANDLE_RE = /^[\p{L}\p{N}._+\- /()]+$/u;
 
 const REQUIRED_FIELDS = [
-  ['inquiry_type', 'Inquiry type is required.'],
   ['name', 'Name is required.'],
-  ['company', 'Company is required.'],
   ['message', 'Message is required.']
 ];
+
+const MIN_FILL_MS = 2500;
+const MAX_FORM_AGE_MS = 24 * 60 * 60 * 1000;
 
 function asTrimmedString(value) {
   return typeof value === 'string' ? value.trim() : '';
@@ -49,6 +51,29 @@ function readMessenger(body) {
     if (cleaned) return cleaned;
   }
   return '';
+}
+
+function detectContactSpam(body, now = Date.now()) {
+  if (body == null || typeof body !== 'object' || Array.isArray(body)) return null;
+
+  const honeypot = [body.website, body.company_url]
+    .some((value) => typeof value === 'string' && value.trim());
+  if (honeypot) {
+    return { spam: true, error: '送信できませんでした。', fields: { website: 'spam' } };
+  }
+
+  // Travel concierge posts do not use the B2B fill-time field.
+  if (asTrimmedString(body.inquiry_type) === 'travel_custom') return null;
+
+  const startedAt = Number(body.form_started_at);
+  if (!Number.isFinite(startedAt) || now - startedAt < MIN_FILL_MS || now - startedAt > MAX_FORM_AGE_MS) {
+    return {
+      spam: true,
+      error: 'ページを再読み込みしてから、もう一度お試しください。',
+      fields: { form_started_at: 'invalid' }
+    };
+  }
+  return null;
 }
 
 function validateContactPayload(body) {
@@ -119,4 +144,4 @@ function validateContactPayload(body) {
   };
 }
 
-module.exports = { validateContactPayload, MESSENGER_MAX };
+module.exports = { validateContactPayload, detectContactSpam, MESSENGER_MAX, MIN_FILL_MS };

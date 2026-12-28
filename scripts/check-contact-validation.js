@@ -8,7 +8,7 @@
  */
 
 const assert = require('assert');
-const { validateContactPayload } = require('../api/contact-validation');
+const { validateContactPayload, detectContactSpam, MIN_FILL_MS } = require('../api/contact-validation');
 const handler = require('../api/contacts');
 
 function mockRes() {
@@ -34,6 +34,8 @@ function mockRes() {
   };
 }
 
+const NOW = Date.now();
+
 function validBody(overrides = {}) {
   return Object.assign({
     inquiry_type: 'consultation',
@@ -44,7 +46,8 @@ function validBody(overrides = {}) {
     budget: '',
     referral_source: 'web_search',
     message: '小紅書の運用について相談したいです。',
-    status: '未対応'
+    status: '未対応',
+    form_started_at: NOW - MIN_FILL_MS - 500
   }, overrides);
 }
 
@@ -61,8 +64,13 @@ async function expectStatus(body, status) {
   assert.ok(empty.fields.name);
   assert.ok(empty.fields.email);
   assert.ok(empty.fields.message);
-  assert.ok(empty.fields.company);
-  assert.ok(empty.fields.inquiry_type);
+  assert.strictEqual(empty.fields.company, undefined);
+  assert.strictEqual(empty.fields.inquiry_type, undefined);
+
+  const optionalCompany = validateContactPayload(validBody({ company: '', inquiry_type: '' }));
+  assert.strictEqual(optionalCompany.ok, true, 'company and inquiry type must be optional');
+  assert.strictEqual(optionalCompany.value.company, '');
+  assert.strictEqual(optionalCompany.value.inquiry_type, '');
 
   const badEmail = validateContactPayload(validBody({ email: 'not-an-email@' }));
   assert.strictEqual(badEmail.ok, false);
@@ -149,8 +157,13 @@ async function expectStatus(body, status) {
 
   const emptyRes = await expectStatus({}, 400);
   assert.ok(emptyRes.body && emptyRes.body.error);
-  assert.ok(emptyRes.body.fields.name);
+  assert.strictEqual(emptyRes.body.spam, true);
   assert.strictEqual(emptyRes.body.success, undefined);
+
+  const emptyTimedRes = await expectStatus({ form_started_at: NOW - MIN_FILL_MS - 500 }, 400);
+  assert.ok(emptyTimedRes.body && emptyTimedRes.body.error);
+  assert.ok(emptyTimedRes.body.fields.name);
+  assert.strictEqual(emptyTimedRes.body.success, undefined);
 
   const missingRes = await expectStatus(validBody({ email: '', message: '' }), 400);
   assert.ok(missingRes.body.fields.email);
@@ -169,13 +182,27 @@ async function expectStatus(body, status) {
   await handler({ method: 'POST', headers: {}, body: '{not json' }, stringRes);
   assert.strictEqual(stringRes.statusCode, 400);
 
-  // 5) honeypot website field still silently drops spam
-  const honeypotRes = await expectStatus(validBody({ website: 'https://spam.example' }), 200);
-  assert.strictEqual(honeypotRes.body && honeypotRes.body.success, true);
-  const companyUrlRes = await expectStatus(validBody({ company_url: 'https://spam.example' }), 200);
-  assert.strictEqual(companyUrlRes.body && companyUrlRes.body.success, true);
+  // 5) honeypot and fill-time checks reject spam before save/notify
+  const honeypotRes = await expectStatus(validBody({ website: 'https://spam.example' }), 400);
+  assert.strictEqual(honeypotRes.body && honeypotRes.body.spam, true);
+  assert.strictEqual(honeypotRes.body && honeypotRes.body.success, undefined);
+  const companyUrlRes = await expectStatus(validBody({ company_url: 'https://spam.example' }), 400);
+  assert.strictEqual(companyUrlRes.body && companyUrlRes.body.spam, true);
   const emptyTrap = validateContactPayload(validBody({ website: '' }));
   assert.strictEqual(emptyTrap.ok, true);
+
+  assert.strictEqual(detectContactSpam(validBody({ form_started_at: NOW - 400 }), NOW).spam, true);
+  assert.strictEqual(detectContactSpam(validBody({ form_started_at: undefined }), NOW).spam, true);
+  assert.strictEqual(detectContactSpam(validBody(), NOW), null);
+  const tooFastRes = await expectStatus(validBody({ form_started_at: Date.now() }), 400);
+  assert.strictEqual(tooFastRes.body && tooFastRes.body.spam, true);
+  const travelNoTimer = detectContactSpam({
+    inquiry_type: 'travel_custom',
+    name: 'Li Wei',
+    email: 'li@example.com',
+    message: '出行日期：2026-12-01'
+  }, NOW);
+  assert.strictEqual(travelNoTimer, null, 'travel posts skip the B2B fill-time check');
 
   const checked = validateContactPayload(validBody());
   assert.strictEqual(checked.ok, true, 'valid JP contact payload must be accepted');
