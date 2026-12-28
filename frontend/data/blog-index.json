@@ -21,15 +21,6 @@
       "intro": "媒体そのものの仕組み、アカウントの扱い、店舗情報の直し方、決済の導入前に確認することをまとめています。費用の話が中心の記事は「集客ノウハウ・費用」に分けています。"
     },
     {
-      "id": "seasonal",
-      "label": "季節・旅行ガイド",
-      "path": "/blog/category/seasonal",
-      "title": "季節・旅行ガイド | PROTECHブログ",
-      "h1": "季節・旅行ガイド",
-      "description": "花火、夏、紅葉、冬のイルミネーションなど、季節ごとの日本の行き先を整理したPROTECHの旅行ガイド一覧です。",
-      "intro": "花火、夏、紅葉、冬のイルミネーションの行き先を季節ごとに整理したガイドです。各記事の末尾から、旅行相談と店舗向けのサービスページへ進めます。"
-    },
-    {
       "id": "growth",
       "label": "集客ノウハウ・費用",
       "path": "/blog/category/growth",
@@ -189,28 +180,8 @@
       "label": "季節・イベント",
       "tags": [
         {
-          "slug": "summer",
-          "label": "夏"
-        },
-        {
-          "slug": "autumn",
-          "label": "秋"
-        },
-        {
           "slug": "winter",
           "label": "冬"
-        },
-        {
-          "slug": "hanabi",
-          "label": "花火"
-        },
-        {
-          "slug": "foliage",
-          "label": "紅葉"
-        },
-        {
-          "slug": "illumination",
-          "label": "イルミネーション"
         },
         {
           "slug": "calendar",
@@ -394,25 +365,6 @@
       ]
     },
     {
-      "slug": "shirakawago-lightup-takayama-kanazawa-2027",
-      "kind": "post",
-      "url": "/blog/shirakawago-lightup-takayama-kanazawa-2027",
-      "title": "白川郷ライトアップ2027と飛騨高山・金沢の冬旅行｜日程・予約・モデルコース",
-      "excerpt": "第41回（2027年）白川郷ライトアップの開催日（1月11日・17日・24日・31日）と完全事前予約制のルール、兼六園の雪吊り・冬の段（2月6日〜）と飛騨高山を結ぶ2泊3日モデルコースを、2026年12月18日時点の公式情報で整理しました。",
-      "image": "/assets/images/shirakawago-lightup-takayama-kanazawa-2027-cover-640.webp",
-      "dateLabel": "2026.12.18",
-      "sortDate": "2026-12-18",
-      "category": "seasonal",
-      "tags": [
-        "tourism",
-        "winter",
-        "calendar",
-        "hotel",
-        "xiaohongshu"
-      ],
-      "listed": false
-    },
-    {
       "slug": "chinese-visitors-buy-spring-festival-2027",
       "kind": "post",
       "url": "/blog/chinese-visitors-buy-spring-festival-2027",
@@ -429,24 +381,6 @@
         "data",
         "checklist"
       ]
-    },
-    {
-      "slug": "hokkaido-winter-model-course-2027",
-      "kind": "post",
-      "url": "/blog/hokkaido-winter-model-course-2027",
-      "title": "北海道の冬旅行モデルコース｜札幌・小樽・登別と旭川の回り方",
-      "excerpt": "新千歳空港から札幌・小樽・登別・洞爺湖を回る冬のモデルコース。小樽雪あかりの路は2027年2月6日〜13日。旭山動物園の冬期開園と服装の注意を、2026年12月15日に公式サイトで確認した内容でまとめました。",
-      "image": "/assets/images/hokkaido-winter-model-course-2027-cover-640.webp",
-      "dateLabel": "2026.12.15",
-      "sortDate": "2026-12-15",
-      "category": "seasonal",
-      "tags": [
-        "tourism",
-        "winter",
-        "calendar",
-        "hotel"
-      ],
-      "listed": false
     },
     {
       "slug": "spring-festival-2027-retail-hotel",
@@ -467,24 +401,6 @@
       ]
     },
     {
-      "slug": "izu-ume-kawazu-sakura-2027",
-      "kind": "post",
-      "url": "/blog/izu-ume-kawazu-sakura-2027",
-      "title": "伊豆の早春旅行2027｜熱海梅園の梅まつりと河津桜まつりの日程・アクセス・回り方",
-      "excerpt": "熱海梅園梅まつりは2027年1月9日〜3月7日、糸川桜まつりは1月9日〜2月7日、河津桜まつりは2月6日〜3月7日。入園料、ライトアップ、東京からのアクセス、過去の見頃の目安を、2026年12月10日に公式サイトで確認してまとめました。",
-      "image": "/assets/images/izu-ume-kawazu-sakura-2027-cover-640.webp",
-      "dateLabel": "2026.12.10",
-      "sortDate": "2026-12-10",
-      "category": "seasonal",
-      "tags": [
-        "tourism",
-        "winter",
-        "calendar",
-        "xiaohongshu"
-      ],
-      "listed": false
-    },
-    {
       "slug": "restaurant-inbound-new-year-checklist-2027",
       "kind": "post",
       "url": "/blog/restaurant-inbound-new-year-checklist-2027",
@@ -501,24 +417,6 @@
         "dianping",
         "calendar"
       ]
-    },
-    {
-      "slug": "sapporo-snow-festival-2027",
-      "kind": "post",
-      "url": "/blog/sapporo-snow-festival-2027",
-      "title": "さっぽろ雪まつり2027ガイド｜日程・3会場・アクセス・服装",
-      "excerpt": "2027さっぽろ雪まつり（第77回）は2月4日（木）〜11日（木・祝）。大通・すすきの・つどーむ3会場の見学時間とライトアップ、新千歳空港からのアクセス、2月の服装と雪道の歩き方を、2026年12月8日に公式サイトで確認してまとめました。",
-      "image": "/assets/images/sapporo-snow-festival-2027-cover-640.webp",
-      "dateLabel": "2026.12.08",
-      "sortDate": "2026-12-08",
-      "category": "seasonal",
-      "tags": [
-        "tourism",
-        "winter",
-        "calendar",
-        "xiaohongshu"
-      ],
-      "listed": false
     },
     {
       "slug": "xiaohongshu-kol-spring-festival-2027",
@@ -538,60 +436,6 @@
       ]
     },
     {
-      "slug": "japan-new-year-travel-2026-2027",
-      "kind": "post",
-      "url": "/blog/japan-new-year-travel-2026-2027",
-      "title": "年末年始の日本旅行ガイド2026-27｜初詣・初日の出・初売り",
-      "excerpt": "2027年1月2日の皇居の新年一般参賀、元日の日の出時刻（東京6:50、国立天文台）、百貨店の初売り、JR・東京メトロの年末年始ダイヤと大晦日の運転、博物館の休館日を、2026年12月5日に公式サイトで確認してまとめました。",
-      "image": "/assets/images/japan-new-year-travel-2026-2027-cover-640.webp",
-      "dateLabel": "2026.12.05",
-      "sortDate": "2026-12-05",
-      "category": "seasonal",
-      "tags": [
-        "tourism",
-        "winter",
-        "calendar",
-        "xiaohongshu"
-      ],
-      "listed": false
-    },
-    {
-      "slug": "winter-onsen-guide-2026-2027",
-      "kind": "post",
-      "url": "/blog/winter-onsen-guide-2026-2027",
-      "title": "冬の温泉旅行2026-2027｜銀山温泉の冬季規制と草津・野沢・乳頭のアクセス",
-      "excerpt": "銀山温泉は2026年12月19日〜2027年3月7日（予定）、日帰りの車は温泉街に入れず大正ろまん館でシャトルバスに乗り換え。草津・野沢・乳頭温泉郷への電車・バスでの行き方と冬の注意点を、公式サイトで確認してまとめました。",
-      "image": "/assets/images/winter-onsen-guide-2026-2027-cover-640.webp",
-      "dateLabel": "2026.12.04",
-      "sortDate": "2026-12-04",
-      "category": "seasonal",
-      "tags": [
-        "tourism",
-        "winter",
-        "hotel",
-        "xiaohongshu"
-      ],
-      "listed": false
-    },
-    {
-      "slug": "japan-christmas-market-2026",
-      "kind": "post",
-      "url": "/blog/japan-christmas-market-2026",
-      "title": "日本のクリスマスマーケット2026｜東京・横浜・大阪・札幌の期間と料金",
-      "excerpt": "2026年のクリスマスマーケットは6会場とも12月25日（金）まで。東京クリスマスマーケット芝公園会場は12月4日開幕。東京・横浜・大阪・札幌の期間、時間、入場料、最寄り駅を公式サイトで確認してまとめました。",
-      "image": "/assets/images/japan-christmas-market-2026-cover-640.webp",
-      "dateLabel": "2026.12.03",
-      "sortDate": "2026-12-03",
-      "category": "seasonal",
-      "tags": [
-        "tourism",
-        "winter",
-        "food",
-        "xiaohongshu"
-      ],
-      "listed": false
-    },
-    {
       "slug": "inbound-october-2026-report",
       "kind": "post",
       "url": "/blog/inbound-october-2026-report",
@@ -607,24 +451,6 @@
         "korea",
         "china"
       ]
-    },
-    {
-      "slug": "ski-resort-opening-2026-2027",
-      "kind": "post",
-      "url": "/blog/ski-resort-opening-2026-2027",
-      "title": "スキー場オープン2026-27｜ニセコ・白馬・湯沢・蔵王",
-      "excerpt": "ニセコ・白馬・湯沢・蔵王の2026-27シーズンのオープン日と終了予定を、2026年12月1日に各公式サイトで確認して一覧にしました。強風・雪不足の運休や、年末年始・3連休・春節の混みやすい時期も整理しています。",
-      "image": "/assets/images/ski-resort-opening-2026-2027-route-map-640.webp",
-      "dateLabel": "2026.12.01",
-      "sortDate": "2026-12-01",
-      "category": "seasonal",
-      "tags": [
-        "winter",
-        "tourism",
-        "calendar",
-        "hotel"
-      ],
-      "listed": false
     },
     {
       "slug": "xiaohongshu-winter-posts-2026",
@@ -831,93 +657,6 @@
         "store-ops",
         "account-ops"
       ]
-    },
-    {
-      "slug": "illumination-2026-2027",
-      "kind": "post",
-      "url": "/blog/illumination-2026-2027",
-      "title": "冬のイルミネーション2026-2027｜関東・関西・東京",
-      "excerpt": "2026年11月28日時点の公式発表をもとに、東京のクリスマスイルミネーションと関東・関西の冬のイルミネーションを比較します。期間、点灯時間、予約の有無と回り方を公式リンク付きでまとめています。",
-      "image": "/assets/images/illumination-2026-cover.webp",
-      "dateLabel": "2026.11.28",
-      "sortDate": "2026-11-28",
-      "category": "seasonal",
-      "tags": [
-        "illumination",
-        "tourism",
-        "winter"
-      ],
-      "spotlightLabel": "今の季節",
-      "listed": false
-    },
-    {
-      "slug": "koyo-lightup-december-2026",
-      "kind": "post",
-      "url": "/blog/koyo-lightup-december-2026",
-      "title": "【12月最新】2026年の紅葉ライトアップ見頃終盤｜関東・関西",
-      "excerpt": "2026年11月27日時点の公式発表をもとに、12月まで開いている関東・関西の紅葉ライトアップを比較します。期間、時間、予約の有無と、混雑を避ける回り方を公式リンク付きでまとめています。",
-      "image": "/assets/images/blog-koyo-lightup-late-2026.webp",
-      "dateLabel": "2026.11.27",
-      "sortDate": "2026-11-27",
-      "category": "seasonal",
-      "tags": [
-        "foliage",
-        "tourism",
-        "autumn"
-      ],
-      "spotlightLabel": "今の季節",
-      "listed": false
-    },
-    {
-      "slug": "japan-autumn-spots-2026",
-      "kind": "post",
-      "url": "/blog/japan-autumn-spots-2026",
-      "title": "【2026年秋】日本で絶対行くべき紅葉・観光スポット10選｜秋の絶景完全ガイド",
-      "excerpt": "2026年秋に訪日観光客が絶対に訪れるべき日本の観光スポット10選を厳選。京都の歴史ある寺院から、北海道の大自然、息をのむ峡谷美まで、見どころ・アクセス・ベストシーズンを徹底解説します。",
-      "image": "/assets/images/blog-autumn-arashiyama.jpg",
-      "dateLabel": "2026.08.20",
-      "sortDate": "2026-08-20",
-      "category": "seasonal",
-      "tags": [
-        "autumn",
-        "foliage",
-        "tourism"
-      ],
-      "listed": false
-    },
-    {
-      "slug": "japan-hanabi-guide-2026",
-      "kind": "post",
-      "url": "/blog/japan-hanabi-guide-2026",
-      "title": "【2026年保存版】日本の花火大会おすすめ15選｜開催日程・打上数・アクセスを完全網羅",
-      "excerpt": "2026年夏に開催される日本全国の花火大会おすすめ15選を厳選紹介。隅田川・長岡・大曲など、開催日時・打上数・有料席・アクセス情報を完全網羅。インバウンド観光客にも人気の花火イベント情報。",
-      "image": "/assets/images/blog-hanabi-hero-2026.jpg",
-      "dateLabel": "2026.06.18",
-      "sortDate": "2026-06-18",
-      "category": "seasonal",
-      "tags": [
-        "summer",
-        "hanabi",
-        "tourism"
-      ],
-      "listed": false
-    },
-    {
-      "slug": "japan-summer-spots-2026",
-      "kind": "post",
-      "url": "/blog/japan-summer-spots-2026",
-      "title": "【2026年夏】日本で絶対行くべき観光スポット15選｜穴場から定番まで完全ガイド",
-      "excerpt": "2026年夏に訪日観光客が絶対に訪れるべき日本の観光スポット15選を厳選。花火大会・絶景ビーチ・避暑地・夏祭りなど、エリア別に見どころ・アクセス・ベストシーズンを徹底解説します。",
-      "image": "/assets/images/blog-summer-furano-lavender.jpg",
-      "dateLabel": "2026.06.18",
-      "sortDate": "2026-06-18",
-      "category": "seasonal",
-      "tags": [
-        "summer",
-        "tourism",
-        "calendar"
-      ],
-      "listed": false
     },
     {
       "slug": "korea-inbound-strategy-2026",
