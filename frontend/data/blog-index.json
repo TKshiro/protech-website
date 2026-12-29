@@ -242,6 +242,24 @@
   ],
   "items": [
     {
+      "slug": "china-kol-marketing-guide",
+      "kind": "post",
+      "url": "/blog/china-kol-marketing-guide",
+      "title": "中国KOLマーケティングの進め方｜日本企業が小紅書・抖音でKOL施策を依頼する手順",
+      "excerpt": "日本企業・店舗のマーケティング担当者向けに、中国KOLマーケティングの進め方を解説。目標設定、KOLとKOCのティア選定、ブリーフィング、進行、契約と広告表示、見積もりの費用構成、来店・保存・検索・大衆点評の口コミでの効果測定、チェックリストを整理します。",
+      "image": "/assets/images/china-kol-marketing-guide-cover.webp",
+      "dateLabel": "2026.12.29",
+      "sortDate": "2026-12-29",
+      "category": "growth",
+      "tags": [
+        "kol",
+        "xiaohongshu",
+        "douyin",
+        "cost",
+        "checklist"
+      ]
+    },
+    {
       "slug": "hotel-ryokan-inbound-marketing-guide",
       "kind": "post",
       "url": "/blog/hotel-ryokan-inbound-marketing-guide",
