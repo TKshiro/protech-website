@@ -15,14 +15,18 @@
     <meta name="google" content="notranslate">
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
 
-    <title>WeChatミニプログラム開発｜予約・決済｜PROTECH</title>
+    <title>WeChatミニプログラム開発｜API連携・予約・決済</title>
     <meta name="description"
-        content="WeChat（微信）のミニプログラム（小程序）開発。飲食店・ホテル・小売向けの注文、予約、会員管理に対応。費用と期間の目安は解説記事をご覧ください。">
+        content="WeChatミニプログラム（小程序）の開発とAPI連携を支援します。予約・決済、WeChat Pay、既存のPOS・CRMとの連携を、要件整理から実装・検証・公開まで日本語で相談できます。費用は個別見積もりです。">
     <meta name="keywords" content="WeChatミニプログラム, 微信小程序, 小程序開発, 飲食モバイルオーダー, ホテル予約システム, 越境EC, 中国デジタルマーケティング, インバウンドCRM, PROTECH">
     <link rel="canonical" href="https://pro-tech.jp/miniprogram">
 
-    <meta property="og:title" content="WeChatミニプログラム開発｜予約・決済｜PROTECH">
-    <meta property="og:description" content="WeChat（微信）のミニプログラム（小程序）開発。飲食店・ホテル・小売向けの注文、予約、会員管理に対応。費用と期間の目安は解説記事をご覧ください。">
+    <meta property="og:title" content="WeChatミニプログラム開発｜API連携・予約・決済">
+    <meta property="og:description" content="WeChatミニプログラム（小程序）の開発とAPI連携を支援します。予約・決済、WeChat Pay、既存のPOS・CRMとの連携を、要件整理から実装・検証・公開まで日本語で相談できます。費用は個別見積もりです。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WeChatミニプログラム開発｜API連携・予約・決済">
+    <meta name="twitter:description" content="WeChatミニプログラム（小程序）の開発とAPI連携を支援します。予約・決済、WeChat Pay、既存のPOS・CRMとの連携を、要件整理から実装・検証・公開まで日本語で相談できます。費用は個別見積もりです。">
+    <meta name="twitter:image" content="https://pro-tech.jp/img/og-image.jpg">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pro-tech.jp/miniprogram">
     <meta property="og:locale" content="ja_JP">
@@ -209,6 +213,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "このページは開発の依頼窓口です。費用帯と期間の整理は解説記事、公式アカウントや決済との違いはWeChatの活用ガイドを見てください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "WeChat API連携の開発を相談する前に、何を準備すればよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "現在利用している予約、POS、CRMなどのシステム名、同期したいデータ、希望する決済方法をお知らせください。既存システムがAPIやWebhookを提供しているかを確認し、連携できる範囲と費用を個別にご案内します。"
       }
     }
   ]
@@ -609,6 +621,34 @@
         </div>
     </section>
 
+    <section class="py-16 md:py-20 bg-slate-50" id="api-integration">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-10" data-aos="fade-up">
+                <p class="text-green-700 text-xs font-bold tracking-[0.3em] uppercase mb-4">API Integration</p>
+                <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">WeChat API連携開発｜予約・決済・既存システムをつなぐ</h2>
+                <p class="text-slate-600 text-sm max-w-2xl mx-auto leading-relaxed">ミニプログラムと既存の予約・決済・顧客管理をつなぐ場合の確認項目です。費用は要件に応じた個別見積もりです。</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6" data-aos="fade-up">
+                <div class="bg-white rounded-2xl p-6 border border-slate-100">
+                    <h3 class="font-bold text-tech-blue mb-3">連携できる範囲</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">WeChat Pay、予約、既存のPOSやCRMとのデータ同期を検討できます。実際に連携できる範囲は、既存システムが提供する接続方法によって決まります。</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-slate-100">
+                    <h3 class="font-bold text-tech-blue mb-3">連携の条件</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">既存システムがAPIまたはWebhookを提供している必要があります。提供状況が不明な場合は、相談時にシステム名と同期したいデータを確認します。</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-slate-100">
+                    <h3 class="font-bold text-tech-blue mb-3">開発前に準備する情報</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">利用中の予約・POS・CRMのシステム名、同期したいデータ、希望する決済方法をお知らせください。画面要件と運用担当もあわせて整理します。</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-slate-100">
+                    <h3 class="font-bold text-tech-blue mb-3">検証の流れ</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">要件整理のあと、接続可否の確認、実装、決済や予約の動作検証、公開準備の順で進めます。実装と検証の詳細は、開発フロー内の「実装・API連携と徹底した検証」で確認できます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="py-16 md:py-20 bg-white" id="scope">
         <div class="max-w-6xl mx-auto px-8">
             <div class="text-center mb-10" data-aos="fade-up">
@@ -719,6 +759,17 @@
                     </div>
                     <div class="faq-answer pt-4">
                         <p class="text-xs text-gray-600 leading-relaxed font-light">このページは開発の依頼窓口です。費用帯と期間の整理は解説記事、公式アカウントや決済との違いはWeChatの活用ガイドを見てください。</p>
+                    </div>
+                </div>
+                <div class="faq-item py-6 px-4 cursor-pointer rounded-xl bg-white mb-2 shadow-sm" onclick="this.classList.toggle('open')">
+                    <div class="flex justify-between items-center gap-4">
+                        <h3 class="font-bold text-tech-blue text-sm">WeChat API連携の開発を相談する前に、何を準備すればよいですか？</h3>
+                        <svg class="faq-chevron w-5 h-5 text-green-500/40 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer pt-4">
+                        <p class="text-xs text-gray-600 leading-relaxed font-light">現在利用している予約、POS、CRMなどのシステム名、同期したいデータ、希望する決済方法をお知らせください。既存システムがAPIやWebhookを提供しているかを確認し、連携できる範囲と費用を個別にご案内します。</p>
                     </div>
                 </div>
             </div>
