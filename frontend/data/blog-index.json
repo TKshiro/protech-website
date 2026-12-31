@@ -242,6 +242,24 @@
   ],
   "items": [
     {
+      "slug": "xiaohongshu-agency-selection-guide",
+      "kind": "post",
+      "url": "/blog/xiaohongshu-agency-selection-guide",
+      "title": "小紅書（RED）運用代行の選び方｜業者タイプ・依頼範囲・見積もりの比較ポイント",
+      "excerpt": "日本企業・店舗のマーケティング担当者向けに、小紅書（RED）運用代行の選び方を解説。外注と内製の切り分け、業者タイプ4分類、比較基準、見積もりの費用構成、見積依頼の質問、契約前チェックリスト、よくある失敗を整理します。",
+      "image": "/assets/images/xiaohongshu-agency-selection-guide-cover.webp",
+      "dateLabel": "2026.12.31",
+      "sortDate": "2026-12-31",
+      "category": "growth",
+      "tags": [
+        "xiaohongshu",
+        "cost",
+        "checklist",
+        "account-ops",
+        "china"
+      ]
+    },
+    {
       "slug": "china-kol-marketing-guide",
       "kind": "post",
       "url": "/blog/china-kol-marketing-guide",
