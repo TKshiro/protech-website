@@ -26,7 +26,7 @@
 
 ## 主要ページ / Core pages
 - Home: https://pro-tech.jp/
-- Services: https://pro-tech.jp/services
+- 中国SNS運用代行: https://pro-tech.jp/services
 - 料金プラン: https://pro-tech.jp/pricing
 - 導入事例: https://pro-tech.jp/cases
 - よくある質問: https://pro-tech.jp/faq
@@ -73,7 +73,7 @@
 - 小紅書の春節2027準備とKOL・KOC起用: https://pro-tech.jp/blog/xiaohongshu-kol-spring-festival-2027
 
 ## 中国SNS総合 / China SNS overview
-- サービス一覧: https://pro-tech.jp/services
+- 中国SNS運用代行（サービス一覧）: https://pro-tech.jp/services
 - 中国SNSインバウンド集客ガイド: https://pro-tech.jp/blog/china-sns-inbound-guide
 - 中国SNS運用代行の選び方: https://pro-tech.jp/blog/china-sns-agency-selection-guide
 - インバウンドとは: https://pro-tech.jp/blog/inbound-meaning-guide
