@@ -19,62 +19,79 @@
 
 ## 料金 / Pricing
 料金は https://pro-tech.jp/pricing の掲載内容と同一です。
-- 月額SNSプラン（税別）: ライト ¥50,000/月、スタンダード ¥120,000/月、プレミアム ¥250,000/月
+- 月額SNSプラン（税別、小紅書・大衆点評・抖音の共通プラン）: ライト ¥50,000/月、スタンダード ¥120,000/月、プレミアム ¥250,000/月
 - 初期費用: 通常5万円（税別）、スタンダード以上無料
-- 最低契約期間: 3ヶ月
-- KOL/KOC・LP・動画・WeChatミニプログラム: 個別見積
+- 最低契約期間: 原則3ヶ月
+- KOL/KOC・WeChat運用・LP・動画・WeChatミニプログラム: 個別見積
 
 ## 主要ページ / Core pages
 - Home: https://pro-tech.jp/
-- Services: https://pro-tech.jp/services — 中国SNS運用代行のサービス一覧。小紅書・大衆点評・抖音・WeChatなどを比較し、料金プラン、導入事例、無料資料ダウンロードへ案内します。
-- WeChat運用代行: https://pro-tech.jp/wechat
-- 小紅書（RED）運用代行: https://pro-tech.jp/red
-- 大衆点評の掲載・集客: https://pro-tech.jp/dianping
-- 抖音（Douyin）運用代行: https://pro-tech.jp/douyin
-- KOL/KOC: https://pro-tech.jp/kol
-- WeChatミニプログラム開発: https://pro-tech.jp/miniprogram
-- 中国語クリエイティブ: https://pro-tech.jp/creative
+- Services: https://pro-tech.jp/services
 - 料金プラン: https://pro-tech.jp/pricing
 - 導入事例: https://pro-tech.jp/cases
 - よくある質問: https://pro-tech.jp/faq
-- 資料ダウンロード: https://pro-tech.jp/download — 3つの無料資料（大衆点評インバウンド集客読本・全28ページ、小紅書マーケティング完全攻略マニュアル・全35ページ、最新インバウンドトレンド白書2026・全52ページ）。お名前・メールアドレス・プライバシーポリシー同意のフォーム入力後、PDFをメールで送付します。
-- お問い合わせ: https://pro-tech.jp/contact — 通常24時間以内に返信。必須項目はお名前・メールアドレス・ご相談内容。料金目安は料金プランページを参照。
+- 資料ダウンロード: https://pro-tech.jp/download
+- お問い合わせ: https://pro-tech.jp/contact
 - 会社概要: https://pro-tech.jp/company
 - ブログ: https://pro-tech.jp/blog
+- 中国語クリエイティブ: https://pro-tech.jp/creative
 
-## サービス概要 / Services
-- 小紅書（RED）: アカウント開設、中国語の投稿制作、公式広告、KOL/KOC施策。詳細は https://pro-tech.jp/red
-- 大衆点評: 店舗登録、中国語の店舗ページ、口コミ返信、クーポン、広告運用。詳細は https://pro-tech.jp/dianping
-- 抖音: アカウント開設、ショート動画の企画・撮影編集、KOL手配。詳細は https://pro-tech.jp/douyin
-- WeChat: 公式アカウント導入と運用支援。詳細は https://pro-tech.jp/wechat
-- ミニプログラム: 飲食店・ホテル・小売向けの注文、予約、会員管理。詳細は https://pro-tech.jp/miniprogram
-- KOL/KOC: 小紅書・抖音・WeChatのキャスティング、投稿管理、効果測定。詳細は https://pro-tech.jp/kol
-- 中国語クリエイティブ: LP、動画、SNS向け制作。詳細は https://pro-tech.jp/creative
+## 小紅書 / Xiaohongshu
+- 小紅書（RED）運用代行: https://pro-tech.jp/red
+- 小紅書（RED）とは？読み方・使い方: https://pro-tech.jp/blog/xiaohongshu-guide-2026
+- 小紅書運用代行の選び方（業者タイプと比較）: https://pro-tech.jp/blog/xiaohongshu-agency-selection-guide
+- 小紅書運用代行を依頼する前の7つのチェックリスト: https://pro-tech.jp/blog/agency-checklist
+- 小紅書アカウント運用の基本: https://pro-tech.jp/blog/red-account-basics
+- 小紅書と大衆点評を組み合わせた飲食店集客: https://pro-tech.jp/blog/inbound-xiaohongshu-2026
 
-## 2B向けブログガイド / Key B2B guides
-- 中国SNSインバウンド集客ガイド: https://pro-tech.jp/blog/china-sns-inbound-guide
-- 中国SNS運用代行の選び方: https://pro-tech.jp/blog/china-sns-agency-selection-guide
-- 小紅書（RED）運用代行の選び方: https://pro-tech.jp/blog/xiaohongshu-agency-selection-guide
-- 中国KOLマーケティングの進め方: https://pro-tech.jp/blog/china-kol-marketing-guide
-- ホテル・旅館の中国人インバウンド集客ガイド: https://pro-tech.jp/blog/hotel-ryokan-inbound-marketing-guide
-- 小紅書（RED）とは: https://pro-tech.jp/blog/xiaohongshu-guide-2026
-- 大衆点評の掲載代行・運用: https://pro-tech.jp/blog/dazhong-dianping-guide
-- 大衆点評の掲載代行: https://pro-tech.jp/blog/dianping-listing-agency-guide
-- 大衆点評の口コミ返信・クーポン運用: https://pro-tech.jp/blog/dianping-review-coupon-operations
-- WeChatマーケティングガイド: https://pro-tech.jp/blog/wechat-marketing-guide-2026
-- WeChat運用代行の業者一覧と比較: https://pro-tech.jp/blog/wechat-agency-selection-guide
-- KOL/KOCガイド: https://pro-tech.jp/blog/kol-koc-guide
-- ミニプログラムの費用と期間: https://pro-tech.jp/blog/miniprogram-cost-period
-- 代理店選定チェックリスト: https://pro-tech.jp/blog/agency-checklist
-- インバウンドとは: https://pro-tech.jp/blog/inbound-meaning-guide
-- 訪日消費行動の公式データ整理: https://pro-tech.jp/blog/inbound-spending-behavior-2026
-- 小売・ドラッグストアのインバウンド集客: https://pro-tech.jp/blog/retail-drugstore-inbound-marketing-guide
-
-## 大衆点評の店舗トラブルシュート / Dianping store guides
+## 大衆点評 / Dianping
+- 大衆点評の掲載・運用代行: https://pro-tech.jp/dianping
+- 大衆点評とは？読み方・使い方: https://pro-tech.jp/blog/dazhong-dianping-guide
+- 大衆点評の掲載代行ガイド: https://pro-tech.jp/blog/dianping-listing-agency-guide
+- 掲載・運用費用の内訳: https://pro-tech.jp/blog/dianping-listing-operation-cost
+- 口コミ返信・クーポン運用: https://pro-tech.jp/blog/dianping-review-coupon-operations
 - 自店が見つからない: https://pro-tech.jp/blog/dianping-store-not-found
 - 無断掲載の確認: https://pro-tech.jp/blog/dianping-store-listed-without-permission
 - 営業時間・住所・店名の更新: https://pro-tech.jp/blog/dianping-store-information-update
-- 掲載・運用費用の内訳: https://pro-tech.jp/blog/dianping-listing-operation-cost
+
+## WeChat
+- WeChat運用代行: https://pro-tech.jp/wechat
+- WeChatミニプログラム開発: https://pro-tech.jp/miniprogram
+- WeChatマーケティングガイド: https://pro-tech.jp/blog/wechat-marketing-guide-2026
+- WeChat運用代行の業者比較: https://pro-tech.jp/blog/wechat-agency-selection-guide
+- ミニプログラムの費用と期間: https://pro-tech.jp/blog/miniprogram-cost-period
+
+## 抖音 / Douyin
+- 抖音（Douyin）運用代行: https://pro-tech.jp/douyin
+- 飲食店の抖音インバウンド集客: https://pro-tech.jp/blog/douyin-restaurant-inbound
+
+## KOL/KOC
+- 中国KOL・KOCマーケティング支援: https://pro-tech.jp/kol
+- KOL/KOCの記事一覧: https://pro-tech.jp/blog/tag/kol
+- KOCとは？KOLとの違い: https://pro-tech.jp/blog/kol-koc-guide
+- 中国KOLマーケティングの進め方: https://pro-tech.jp/blog/china-kol-marketing-guide
+- 小紅書の春節2027準備とKOL・KOC起用: https://pro-tech.jp/blog/xiaohongshu-kol-spring-festival-2027
+
+## 中国SNS総合 / China SNS overview
+- サービス一覧: https://pro-tech.jp/services
+- 中国SNSインバウンド集客ガイド: https://pro-tech.jp/blog/china-sns-inbound-guide
+- 中国SNS運用代行の選び方: https://pro-tech.jp/blog/china-sns-agency-selection-guide
+- インバウンドとは: https://pro-tech.jp/blog/inbound-meaning-guide
+- インバウンド集客の費用の見方: https://pro-tech.jp/blog/inbound-marketing-cost-2026
+- 小紅書・大衆点評の導線設計: https://pro-tech.jp/blog/inbound-funnel-design
+
+## 訪日データ / Inbound data
+- 訪日消費行動の公式データ整理: https://pro-tech.jp/blog/inbound-spending-behavior-2026
+- 訪日外国人・中国人観光客の動向: https://pro-tech.jp/blog/inbound-foreign-tourist-trends-2026
+- 2026年11月の訪日レポート: https://pro-tech.jp/blog/inbound-november-2026-report
+- データ・統計の記事一覧: https://pro-tech.jp/blog/tag/data
+
+## 業種別 / By industry
+- ホテル・旅館の中国人インバウンド集客: https://pro-tech.jp/blog/hotel-ryokan-inbound-marketing-guide
+- 小売・ドラッグストアのインバウンド集客: https://pro-tech.jp/blog/retail-drugstore-inbound-marketing-guide
+- 飲食店の年末年始・春節準備: https://pro-tech.jp/blog/restaurant-inbound-new-year-checklist-2027
+- 飲食店の小紅書・大衆点評集客: https://pro-tech.jp/blog/inbound-xiaohongshu-2026
+- 飲食店の抖音活用: https://pro-tech.jp/blog/douyin-restaurant-inbound
 
 ## English / 中文
 - English home: https://pro-tech.jp/en
