@@ -83,7 +83,13 @@
         },
         {
           "slug": "kol",
-          "label": "KOL/KOC"
+          "label": "KOL/KOC",
+          "seo": {
+            "title": "KOL/KOCの記事一覧 | PROTECHブログ",
+            "h1": "KOL/KOCの記事",
+            "description": "中国のKOL・KOCの違い、起用の進め方、見積もりの確認項目を扱うPROTECHの記事一覧です。日本企業・店舗向けです。",
+            "intro": "KOLとKOCの役割、依頼の手順、費用の見方を主題に含む記事をまとめています。単価や相場金額はこの一覧には載せていません。"
+          }
         },
         {
           "slug": "cross-border-ec",
@@ -683,7 +689,7 @@
       "kind": "post",
       "url": "/blog/dazhong-dianping-guide",
       "title": "大衆点評（Dianping）とは？読み方・使い方と店舗登録ガイド",
-      "excerpt": "大衆点評（Dianping・大众点评）とは何かを解説。読み方、使い方、日本語での確認方法から、日本の店舗向けの登録手順の確認点、掲載状況、インバウンド集客での活用までまとめました。",
+      "excerpt": "大衆点評（ダージョンディエンピン／Dianping）とは？読み方・使い方・日本語表示、日本の店舗の登録と掲載確認の手順を解説します。",
       "image": "/assets/images/dianping-guide-hero-20261109.jpg",
       "dateLabel": "2026.11.09 更新",
       "sortDate": "2026-11-09",
@@ -862,7 +868,7 @@
       "kind": "post",
       "url": "/blog/douyin-restaurant-inbound",
       "title": "抖音・TikTok運営で飲食店のインバウンド集客を増やす方法",
-      "excerpt": "飲食店にとって中国版TikTok「抖音・TikTok（Douyin）」は強力なインバウンド集客ツールです。抖音・TikTokの特徴と、飲食店が実践すべき運営ノウハウを解説します。",
+      "excerpt": "日本の飲食店向けに、抖音（Douyin）で訪日中国人の来店につなげる準備、動画の作り方、運用代行の依頼範囲を解説します。",
       "image": "/assets/images/blog-douyin-restaurant.jpg",
       "dateLabel": "2026.04.22",
       "sortDate": "2026-04-22",
@@ -894,7 +900,7 @@
       "kind": "post",
       "url": "/blog/miniprogram-cost-period",
       "title": "WeChat小程序（ミニプログラム）開発の費用と期間の目安",
-      "excerpt": "日本企業がWeChat小程序（ミニプログラム）を開発する際の費用相場や期間、必要な準備について解説します。インバウンド集客や越境ECに必須のツールです。",
+      "excerpt": "日本企業向けに、WeChatミニプログラム開発の費用は個別見積であること、費用が変わる要因、期間の見方、開発前の準備を解説します。",
       "image": "/assets/images/blog-miniprogram-cost.jpg",
       "dateLabel": "2026.04.18",
       "sortDate": "2026-04-18",
@@ -910,7 +916,7 @@
       "kind": "post",
       "url": "/blog/xiaohongshu-guide-2026",
       "title": "小紅書（RED）とは？読み方・使い方と企業の活用ガイド",
-      "excerpt": "小紅書（小红书・RED・rednote）の読み方は「しょうこうしょ」。投稿の見方や検索の使い方、個人・企業アカウントの違い、日本企業がインバウンド集客に活用する方法と費用の考え方を解説します。",
+      "excerpt": "小紅書（しょうこうしょ／RED・rednote）の読み方と、日本企業がインバウンド集客で使う投稿・検索・企業アカウントの基本を解説します。",
       "image": "/assets/images/blog-xiaohongshu-guide.jpg",
       "dateLabel": "2026.04.12",
       "sortDate": "2026-04-12",
@@ -925,12 +931,12 @@
       "slug": "agency-checklist",
       "kind": "post",
       "url": "/blog/agency-checklist",
-      "title": "小紅書（RED・rednote）運用代行の選び方｜費用の見方と依頼前の7つのチェックポイント",
-      "excerpt": "小紅書（RED・rednote）の運用代行を検討する日本企業向けに、依頼できる作業範囲、費用の見方、代行会社を選ぶ7つのチェックポイント、自社運用との比較を整理しました。見積もり前に確認したい項目も掲載しています。",
+      "title": "小紅書運用代行を依頼する前の7つのチェックリスト｜費用の見方と自社運用との比較",
+      "excerpt": "小紅書運用代行を依頼する前に、日本企業が確認したい7つのチェックリストです。費用の見方、自社運用との比較、見積もり前にまとめる情報を整理しました。",
       "image": "/assets/images/agency-checklist-cover.webp",
-      "dateLabel": "更新 2026.12.24",
+      "dateLabel": "更新 2027.01.01",
       "publishedLabel": "初回 2026.04.10",
-      "sortDate": "2026-12-24",
+      "sortDate": "2027-01-01",
       "category": "growth",
       "tags": [
         "xiaohongshu",
