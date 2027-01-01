@@ -248,6 +248,24 @@
   ],
   "items": [
     {
+      "slug": "wechat-miniprogram-development-guide",
+      "kind": "post",
+      "url": "/blog/wechat-miniprogram-development-guide",
+      "title": "WeChatミニプログラム開発の進め方｜外部API連携・審査・公開の実務ガイド",
+      "excerpt": "日本企業・店舗向けに、WeChatミニプログラム（小程序）開発の進め方と外部API連携を解説。用途、アカウント前提、要件定義から公開・運用改善までの流れ、予約・会員・在庫・決済とのつなぎ方、RFP、パートナー選定、チェックリストを整理します。",
+      "image": "/assets/images/wechat-miniprogram-development-guide-cover.webp",
+      "dateLabel": "2027.01.01",
+      "sortDate": "2027-01-01",
+      "category": "platform",
+      "tags": [
+        "wechat",
+        "checklist",
+        "account-ops",
+        "funnel",
+        "payment"
+      ]
+    },
+    {
       "slug": "xiaohongshu-agency-selection-guide",
       "kind": "post",
       "url": "/blog/xiaohongshu-agency-selection-guide",

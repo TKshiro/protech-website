@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeChatミニプログラム開発の進め方｜外部API連携・審査・公開の実務ガイド｜PROTECH</title>
+    <meta name="description" content="日本企業・店舗向けに、WeChatミニプログラム（小程序）開発の進め方と外部API連携を解説。用途、アカウント前提、要件定義から公開・運用改善までの流れ、予約・会員・在庫・決済とのつなぎ方、RFP、パートナー選定、チェックリストを整理します。">
+    <link rel="canonical" href="https://pro-tech.jp/blog/wechat-miniprogram-development-guide">
+    <meta property="og:title" content="WeChatミニプログラム開発の進め方｜外部API連携・審査・公開の実務ガイド｜PROTECH">
+    <meta property="og:description" content="日本企業・店舗向けに、WeChatミニプログラム（小程序）開発の進め方と外部API連携を解説。用途、アカウント前提、要件定義から公開・運用改善までの流れ、予約・会員・在庫・決済とのつなぎ方、RFP、パートナー選定、チェックリストを整理します。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pro-tech.jp/blog/wechat-miniprogram-development-guide">
+    <meta property="og:image" content="https://pro-tech.jp/assets/images/wechat-miniprogram-development-guide-cover-og.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="PROTECH">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="article:published_time" content="2027-01-01T12:00:00+09:00">
+    <meta property="article:modified_time" content="2027-01-01T12:00:00+09:00">
+    <meta property="article:author" content="PROTECH株式会社">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WeChatミニプログラム開発の進め方｜外部API連携・審査・公開の実務ガイド｜PROTECH">
+    <meta name="twitter:description" content="日本企業・店舗向けに、WeChatミニプログラム（小程序）開発の進め方と外部API連携を解説。用途、アカウント前提、要件定義から公開・運用改善までの流れ、予約・会員・在庫・決済とのつなぎ方、RFP、パートナー選定、チェックリストを整理します。">
+    <meta name="twitter:image" content="https://pro-tech.jp/assets/images/wechat-miniprogram-development-guide-cover-og.webp">
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+    <link rel="stylesheet" href="/assets/css/tailwind.css?v=0dcde9de">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/aos.css?v=1aa8845f" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root { --tech-blue: #001A33; --coral: #B4495A; }
+        .btn-coral { background-color: #B4495A !important; color: white !important; transition: opacity 0.2s; }
+        .btn-coral:hover { opacity: 0.85; }
+        .nav-link { transition: color 0.2s; }
+        .nav-link:hover { color: #B4495A !important; }
+        body { font-family: 'Noto Sans JP', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        .serif { font-family: 'Noto Serif JP', serif; }
+        .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+        #mobile-menu { transition: transform 0.3s ease-in-out; }
+        .hamburger line { transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-origin: center; }
+        .hamburger.active #line1 { transform: translateY(7px) rotate(45deg); }
+        .hamburger.active #line2 { opacity: 0; transform: translateX(-10px); }
+        .hamburger.active #line3 { transform: translateY(-7px) rotate(-45deg); }
+
+        .blog-content h2 { font-size: 1.5rem; font-weight: 700; color: #001A33; margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #e5e7eb; }
+        .blog-content h3 { font-size: 1.25rem; font-weight: 700; color: #001A33; margin-top: 2rem; margin-bottom: 0.75rem; }
+        .blog-content p { color: #475569; line-height: 2; margin-bottom: 1.5rem; }
+        .blog-content ul, .blog-content ol { color: #475569; line-height: 2; margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        .blog-content ul { list-style-type: disc; }
+        .blog-content ol { list-style-type: decimal; }
+        .blog-content li { margin-bottom: 0.5rem; }
+        .blog-content strong { color: #001A33; }
+        .blog-content a { color: #2563eb; text-decoration: underline; }
+        .blog-content a:hover { color: #1d4ed8; }
+        .blog-content a[target="_blank"] { overflow-wrap: anywhere; }
+        .blog-content blockquote { border-left: 4px solid #001A33; padding-left: 1rem; color: #64748b; font-style: italic; margin: 1.5rem 0; }
+        .blog-content hr { border-top: 1px solid #e5e7eb; margin: 2.5rem 0; }
+        .blog-content code { background: #f1f5f9; padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-size: 0.875rem; }
+        .blog-content pre { background: #0f172a; color: #e2e8f0; padding: 1.5rem; border-radius: 0.75rem; overflow-x: auto; margin-bottom: 1.5rem; }
+        .blog-content pre code { background: transparent; padding: 0; }
+        .blog-content img { border-radius: 0.75rem; margin: 1.5rem 0; max-width: 100%; height: auto; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .dual-cta { margin: 2rem 0 0; }
+        .dual-cta-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        @media (min-width: 768px) { .dual-cta-grid { grid-template-columns: 1fr 1fr; } }
+        .dual-cta-card { border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.25rem; min-width: 0; }
+        .dual-cta-travel { background: #ecfdf5; border-color: #a7f3d0; }
+        .dual-cta-business { background: #f8fafc; }
+        .dual-cta-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+        .dual-cta-travel .dual-cta-kicker { color: #047857; }
+        .dual-cta-business .dual-cta-kicker { color: #B4495A; }
+        .dual-cta-title { font-weight: 700; color: #001A33; font-size: 1.05rem; }
+        .blog-content .dual-cta p { line-height: 1.7; margin-bottom: 0.75rem; }
+        .blog-content .dual-cta a.dual-cta-btn { display: inline-flex; align-items: center; margin: 0 0.4rem 0.4rem 0; padding: 0.45rem 0.8rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #001A33; text-decoration: none; font-size: 0.8125rem; font-weight: 700; line-height: 1.4; }
+        .blog-content .dual-cta a.dual-cta-btn-primary { background: #B4495A; border-color: #B4495A; color: #fff; }
+        .dual-cta-actions { margin-bottom: 0 !important; }
+
+        .article-toc { border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1rem 1.25rem; margin: 0 0 1.5rem; background: #f8fafc; }
+        .article-toc-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: #001A33; margin-bottom: 0.5rem; }
+        .blog-content .article-toc ol { margin-bottom: 0; }
+        .blog-content .article-toc a { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 24px; text-decoration: none; }
+        .blog-column { min-width: 0; max-width: 100%; }
+        .table-wrap { overflow-x: auto; max-width: 100%; margin: 0 0 1.5rem; -webkit-overflow-scrolling: touch; }
+        .blog-content table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; line-height: 1.6; min-width: 760px; }
+        .blog-content th, .blog-content td { border: 1px solid #e2e8f0; padding: 0.55rem 0.65rem; vertical-align: top; text-align: left; }
+        .blog-content th { background: #f8fafc; color: #001A33; }
+        .blog-content caption { caption-side: bottom; text-align: left; color: #64748b; font-size: 0.75rem; padding-top: 0.5rem; }
+        .blog-hero { width: 100%; max-width: none; margin-left: auto; margin-right: auto; }
+        .blog-hero figcaption { color: #64748b; font-size: 0.75rem; line-height: 1.7; margin: 0.75rem 0 0; text-align: left; }
+        .blog-hero img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; border-radius: 1.5rem; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+        @media (max-width: 767px) {
+            .blog-hero { width: calc(100% + 4rem); max-width: none; margin-left: -2rem; margin-right: -2rem; }
+            .blog-hero img { border-radius: 0; }
+            .blog-hero figcaption { margin-left: 2rem; margin-right: 2rem; }
+        }
+        .blog-content figure { margin: 0 0 1.75rem; }
+        .blog-content figure img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; border-radius: 0.75rem; }
+        .blog-content figcaption { color: #64748b; font-size: 0.75rem; line-height: 1.7; margin: 0.65rem 0 0; text-align: left; }
+        .verify-badge { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0 0 1.25rem; padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; }
+        .tag-row a { display: inline-flex; align-items: center; min-height: 24px; padding: 0.2rem 0.7rem; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: #334155; text-decoration: none; font-size: 0.75rem; font-weight: 700; }
+        .blog-content .tag-row a { color: #334155; text-decoration: none; }
+        .summary-box { border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 1rem; padding: 1.15rem 1.25rem; margin: 0 0 1.5rem; }
+        .summary-box-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: #001A33; margin-bottom: 0.5rem; }
+        .blog-content .summary-box ul { margin-bottom: 0; }
+
+        .toc-link { transition: color 0.2s; }
+        .toc-link:hover { color: var(--coral); }
+        .toc-link.active { color: var(--coral); font-weight: 700; }
+        #auto-toc a.toc-link { display: flex; align-items: center; box-sizing: border-box; min-height: 24px; }
+        #auto-toc a.toc-sublink { display: flex; align-items: center; box-sizing: border-box; min-height: 24px; padding-top: 0.25rem; padding-bottom: 0.25rem; line-height: 1.4; }
+        .sidebar-sticky { display: flex; flex-direction: column; gap: 1.5rem; }
+        @media (min-width: 1024px) {
+            .sidebar-sticky {
+                position: sticky;
+                top: 7rem;
+                max-height: calc(100vh - 8.5rem);
+                overflow-y: auto;
+                z-index: 20;
+            }
+            .sidebar-sticky .author-card,
+            .sidebar-sticky .cta-card { flex-shrink: 0; }
+            .sidebar-sticky .toc-card {
+                flex: 1 1 12rem;
+                min-height: 12rem;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+            .sidebar-sticky .toc-card > h3 { flex-shrink: 0; }
+            .sidebar-sticky .toc-scroll {
+                flex: 1 1 auto;
+                min-height: 0;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                scrollbar-width: thin;
+                scrollbar-color: #cbd5e1 transparent;
+                padding-right: 0.35rem;
+            }
+            .sidebar-sticky .toc-scroll::-webkit-scrollbar { width: 6px; }
+            .sidebar-sticky .toc-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        }
+
+        .blog-content figure.flow-guide { max-width: 520px; margin-left: auto; margin-right: auto; }
+        .blog-content figure.flow-guide img { width: 100%; max-width: 520px; height: auto; margin-left: auto; margin-right: auto; border-radius: 1rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+        .blog-content figure.flow-guide figcaption { text-align: center; }
+            .point-card { border-left: 4px solid var(--coral, #B4495A); background: #f8f9fa; padding: 1.25rem 1.5rem; border-radius: 0 0.75rem 0.75rem 0; margin: 1.5rem 0; }
+    </style>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"WeChatミニプログラム開発の進め方｜外部API連携・審査・公開の実務ガイド","description":"日本企業・店舗向けに、WeChatミニプログラム（小程序）開発の進め方と外部API連携を解説。用途、アカウント前提、要件定義から公開・運用改善までの流れ、予約・会員・在庫・決済とのつなぎ方、RFP、パートナー選定、チェックリストを整理します。","image":["https://pro-tech.jp/assets/images/wechat-miniprogram-development-guide-cover-og.webp","https://pro-tech.jp/assets/images/wechat-miniprogram-development-guide-cover.webp","https://pro-tech.jp/assets/images/wechat-miniprogram-development-guide-flow-guide.webp"],"datePublished":"2027-01-01T12:00:00+09:00","dateModified":"2027-01-01T12:00:00+09:00","author":{"@type":"Organization","name":"PROTECH株式会社","url":"https://pro-tech.jp"},"publisher":{"@type":"Organization","name":"PROTECH株式会社","url":"https://pro-tech.jp","logo":{"@type":"ImageObject","url":"https://pro-tech.jp/assets/images/favicon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://pro-tech.jp/blog/wechat-miniprogram-development-guide"},"inLanguage":"ja"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://pro-tech.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://pro-tech.jp/blog"},{"@type":"ListItem","position":3,"name":"プラットフォーム運用","item":"https://pro-tech.jp/blog/category/platform"},{"@type":"ListItem","position":4,"name":"WeChatミニプログラム開発の進め方","item":"https://pro-tech.jp/blog/wechat-miniprogram-development-guide"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ミニプログラムと公式アカウントは同じものですか？","acceptedAnswer":{"@type":"Answer","text":"同じではありません。公式アカウントは情報発信や関連付けの窓口、ミニプログラムは予約や注文などの機能です。公众号はミニプログラムを関連付けできますが、関連付けだけで予約システムや決済契約が整うわけではありません。"}},{"@type":"Question","name":"日本法人でもミニプログラムを登録できますか？","acceptedAnswer":{"@type":"Answer","text":"海外向けの公式案内では、登録時に登録国家/地区を選び、海外主体の登録は当面企業タイプのみとされています。情報提出後は微信認証が必要です。日本法人の書類、翻訳、決済契約の条件は、申請時点の画面と公式窓口で確認してください。"}},{"@type":"Question","name":"開発費用はいくらですか？","acceptedAnswer":{"@type":"Answer","text":"PROTECHのミニプログラム開発は個別見積もりです。機能の範囲、既存システムとの連携、決済、中国語対応、公開後の保守で変わります。この記事では市場の金額は掲載していません。"}},{"@type":"Question","name":"既存の予約システムとつなげられますか？","acceptedAnswer":{"@type":"Answer","text":"既存システムが外部から呼べる接続口を持っていれば、自社サーバーを介してつなぐ設計を検討できます。接続口がない場合は、連携範囲が変わります。相談時に、システム名と同期したいデータを伝えてください。"}},{"@type":"Question","name":"審査には何日かかりますか？","acceptedAnswer":{"@type":"Answer","text":"今回確認した公式の公開手順には、審査日数の固定値は見当たりませんでした。審査に通っても、手動で公開するまで公開環境には出ません。差し戻しが続くと、その後の時間に影響し得ると案内されています。"}},{"@type":"Question","name":"公開後に画面や機能を変えられますか？","acceptedAnswer":{"@type":"Answer","text":"変えられます。更新したコードをアップロードし、審査を経て公開します。文言だけの修正でも、公開中の版本を差し替える手順が必要です。"}}]}</script>
+</head>
+
+<body class="bg-white text-slate-800 antialiased overflow-x-hidden">
+
+
+<!-- NAV -->
+    <nav class="fixed w-full z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+            <a href="/" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
+            <div class="ja-nav-row hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest items-center uppercase">
+                <a href="/" class="nav-link text-slate-600 hover:text-coral transition-colors">トップ</a>
+
+                <div class="relative group">
+                    <a href="/services" class="nav-link text-slate-600 hover:text-coral transition-colors flex items-center gap-1">サービス
+                        <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    <div class="absolute top-full left-0 pt-4 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                        <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-2 flex flex-col space-y-1">
+                            <a href="/services" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-coral transition-colors text-xs font-bold">すべてのサービス</a>
+                            <div class="h-px bg-gray-100 mx-2 my-1"></div>
+                            <a href="/dianping" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#C2410C] transition-colors text-xs font-bold">大衆点評</a>
+                            <a href="/red" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#C8102E] transition-colors text-xs font-bold">小紅書</a>
+                            <a href="/douyin" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#00f2fe] transition-colors text-xs font-bold">抖音 (Douyin)</a>
+                            <a href="/wechat" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#07C160] transition-colors text-xs font-bold">WeChat運用代行</a>
+                            <a href="/miniprogram" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-[#07C160] transition-colors text-xs font-bold">微信小程序</a>
+                            <a href="/creative" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-violet-600 transition-colors text-xs font-bold">クリエイティブ制作</a>
+                            <a href="/kol" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-amber-600 transition-colors text-xs font-bold">KOL/KOC施策</a>
+                            <div class="h-px bg-gray-100 mx-2 my-1"></div>
+                            <a href="/pricing" class="px-4 py-2 hover:bg-gray-50 rounded-lg text-slate-600 hover:text-coral transition-colors text-xs font-bold">料金プラン</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="/company" class="nav-link text-slate-600 hover:text-coral transition-colors">会社概要</a>
+                <a href="/cases" class="nav-link text-slate-600 hover:text-coral transition-colors">導入事例</a>
+                <a href="/blog" class="nav-link text-coral font-bold">ブログ</a>
+                <a href="/download" class="nav-download-link nav-link whitespace-nowrap shrink-0">資料ダウンロード</a>
+                <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">お問合せ</a>
+            </div>
+            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="メニューを開く">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <line id="line1" x1="4" y1="6" x2="20" y2="6"></line>
+                    <line id="line2" x1="4" y1="12" x2="20" y2="12"></line>
+                    <line id="line3" x1="4" y1="18" x2="20" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-64 bg-white shadow-lg z-40 transform translate-x-full md:hidden overflow-y-auto">
+        <div class="flex flex-col items-center justify-center min-h-full space-y-8 py-20">
+            <a href="/" class="text-lg font-bold text-slate-700 hover:text-coral transition-colors">トップ</a>
+            <div class="flex flex-col items-center space-y-4">
+                <a href="/services" class="text-lg font-bold text-slate-700 hover:text-coral transition-colors">サービス</a>
+                <a href="/dianping" class="text-sm font-bold text-slate-500 hover:text-[#C2410C]">大衆点評</a>
+                <a href="/red" class="text-sm font-bold text-slate-500 hover:text-[#C8102E]">小紅書</a>
+                <a href="/douyin" class="text-sm font-bold text-slate-500 hover:text-[#00f2fe]">抖音 (Douyin)</a>
+                <a href="/wechat" class="text-sm font-bold text-slate-500 hover:text-[#07C160]">WeChat運用代行</a>
+                <a href="/miniprogram" class="text-sm font-bold text-slate-500 hover:text-[#07C160]">微信小程序</a>
+                <a href="/creative" class="text-sm font-bold text-slate-500 hover:text-violet-600">クリエイティブ制作</a>
+                <a href="/kol" class="text-sm font-bold text-slate-500 hover:text-amber-600">KOL/KOC施策</a>
+                <a href="/pricing" class="text-sm font-bold text-slate-500 hover:text-coral">料金プラン</a>
+            </div>
+            <a href="/company" class="text-lg font-bold text-slate-700 hover:text-coral transition-colors">会社概要</a>
+            <a href="/cases" class="text-lg font-bold text-slate-700 hover:text-coral transition-colors">導入事例</a>
+            <a href="/blog" class="text-lg font-bold text-coral font-bold">ブログ</a>
+            <a href="/download" class="text-lg font-bold text-slate-700">資料ダウンロード</a>
+            <a href="/contact" class="text-lg font-bold text-slate-700">お問合せ</a>
+        </div>
+    </div>
+
+
+
+    
+<main class="pt-28 pb-20">
+        <div class="max-w-7xl mx-auto px-6 md:px-8 mb-8">
+            <nav aria-label="パンくずリスト" class="text-xs text-slate-500 flex flex-wrap items-center gap-2">
+                <a href="/" class="hover:text-tech-blue transition">ホーム</a>
+                <span>/</span>
+                <a href="/blog" class="hover:text-tech-blue transition">ブログ</a>
+                <span>/</span>
+                <a href="/blog/category/platform" class="hover:text-tech-blue transition">プラットフォーム運用</a>
+                <span>/</span>
+                <span class="text-slate-700 font-medium">WeChatミニプログラム開発の進め方</span>
+            </nav>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-8 mt-12 flex flex-col lg:flex-row gap-12">
+            <article class="blog-column w-full lg:w-2/3 min-w-0">
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <span class="text-xs text-slate-500 font-mono">公開 2027.01.01</span>
+                    <a href="/blog/category/platform" class="text-xs font-bold bg-slate-100 text-tech-blue px-3 py-1 rounded-full tracking-wider hover:bg-slate-200 transition">プラットフォーム運用</a>
+                </div>
+
+                <h1 class="text-2xl md:text-4xl font-bold serif text-tech-blue leading-tight mb-6">
+                    WeChatミニプログラム開発の進め方｜外部API連携・審査・公開の実務ガイド
+                </h1>
+
+                <div class="flex flex-wrap gap-2 mb-8">
+                    <a href="/blog?tag=wechat" class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-3 py-1 rounded-full hover:border-tech-blue hover:text-tech-blue transition">#微信</a>
+                    <a href="/blog/tag/checklist" class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-3 py-1 rounded-full hover:border-tech-blue hover:text-tech-blue transition">#チェックリスト</a>
+                    <a href="/blog/tag/account-ops" class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-3 py-1 rounded-full hover:border-tech-blue hover:text-tech-blue transition">#アカウント運用</a>
+                    <a href="/blog?tag=funnel" class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-3 py-1 rounded-full hover:border-tech-blue hover:text-tech-blue transition">#導線設計</a>
+                    <a href="/blog?tag=payment" class="text-xs bg-slate-50 border border-slate-200 text-slate-600 px-3 py-1 rounded-full hover:border-tech-blue hover:text-tech-blue transition">#決済</a>
+                </div>
+
+                <figure class="mb-8">
+                    <img src="/assets/images/wechat-miniprogram-development-guide-cover.webp" alt="日本企業の担当者とバイリンガルの開発パートナーが、ミニプログラム開発のキックオフで役割を確認する様子（イメージ）" class="w-full rounded-2xl shadow-sm" width="1280" height="720" fetchpriority="high" decoding="async">
+                    <figcaption class="text-xs text-slate-500 mt-2">開発を始める前に、目的、既存システム、公開後の担当をそろえる打ち合わせ（イメージ）</figcaption>
+                </figure>
+
+                <div class="blog-content text-slate-700 leading-relaxed">
+
+                    <p class="text-xs text-slate-500 mb-6">最終確認日：2027年1月1日（本文中の媒体ルールは同日に公式ページで確認。PROTECHの料金は料金プランページの記載に基づく）</p>
+
+                    <p>「WeChatのミニプログラムを作りたいが、公式アカウントとの違いが分からない」「予約システムや会員データとつなぐとき、どこまで自社で準備すればよいか知りたい」——中国からのお客さまを受け入れる日本企業や店舗のマーケティング担当・システム担当の方から、こうしたご相談をいただきます。</p>
+
+                    <p>本記事では、<strong>WeChatミニプログラム（微信小程序）開発の進め方と、既存システムとの外部API連携</strong>を整理します。費用と期間の見方は<a href="/blog/miniprogram-cost-period">ミニプログラム開発の費用と期間</a>、公式アカウント導入前の整理は<a href="/blog/wechat-marketing-guide-2026">WeChat法人アカウント導入ガイド</a>、運用代行の比較は<a href="/blog/wechat-agency-selection-guide">WeChat運営代行の業者比較</a>で扱っています。本記事は、開発プロジェクトの順番、審査と公開、予約・会員・在庫・決済とのつなぎ方に重点を置きます。開発の依頼窓口は<a href="/miniprogram">WeChatミニプログラム開発</a>です。</p>
+
+                    <div class="point-card">
+                        <p class="font-bold text-tech-blue mb-2">この記事の結論（30秒サマリー）</p>
+                        <ul class="list-disc pl-5 space-y-1 text-sm">
+                            <li>ミニプログラム開発は、<strong>①要件定義 → ②画面設計 → ③開発 → ④API連携 → ⑤テスト → ⑥審査申請 → ⑦公開 → ⑧運用改善</strong>の順で進めると、審査で戻りやすい点を先に見つけやすくなります。</li>
+                            <li>公式アカウントは情報発信や関連付けの窓口、ミニプログラムは予約・注文・案内などの機能です。同じ申請で両方そろうとは限りません。</li>
+                            <li>既存システムとの連携は、ミニプログラムから自社サーバーへつなぎ、サーバー側で予約・会員・在庫・決済を扱う形が基本です。費用は<a href="/pricing">料金プラン</a>のとおり個別見積もりです。</li>
+                        </ul>
+                    </div>
+
+                    <h2 id="role-split">1. この記事と既存ページの役割分担</h2>
+                    <p>ミニプログラムを調べるとき、知りたいことが混ざると準備が遅れます。先に、どのページで何を確認するかを分けてください。</p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <caption>表1：関連ページの使い分け</caption>
+                            <thead>
+                                <tr>
+                                    <th>知りたいこと</th>
+                                    <th>見るページ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>開発の依頼範囲とAPI連携の相談</td>
+                                    <td><a href="/miniprogram">WeChatミニプログラム開発</a></td>
+                                </tr>
+                                <tr>
+                                    <td>費用が変わる要因と期間の見方</td>
+                                    <td><a href="/blog/miniprogram-cost-period">ミニプログラム開発の費用と期間</a></td>
+                                </tr>
+                                <tr>
+                                    <td>公式アカウント導入前の整理</td>
+                                    <td><a href="/blog/wechat-marketing-guide-2026">WeChat法人アカウント導入ガイド</a></td>
+                                </tr>
+                                <tr>
+                                    <td>公式アカウント運用の依頼と比較</td>
+                                    <td><a href="/wechat">WeChat運用代行</a> ／ <a href="/blog/wechat-agency-selection-guide">WeChat運営代行の業者比較</a></td>
+                                </tr>
+                                <tr>
+                                    <td>店頭のキャッシュレス決済</td>
+                                    <td><a href="/blog/cashless-payment-inbound-2026">Alipay・WeChat Pay導入ガイド</a></td>
+                                </tr>
+                                <tr>
+                                    <td>帰国後の購入や越境販売の整理</td>
+                                    <td><a href="/blog/cross-border-ec-guide">越境ECの課題と対策</a></td>
+                                </tr>
+                                <tr>
+                                    <td>開発費用の区分</td>
+                                    <td><a href="/pricing">料金プラン</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 id="eight-steps">2. 開発の全体像（8ステップ攻略図）</h2>
+                    <p>画面を作り始める前に、社内で全体像を共有します。公式の公開手順は、開発者ツールでのプレビュー、コードのアップロード、審査提出、公開です。日本企業の案件では、その前後に要件定義、既存システム連携、公開後の改善を足して一つの工程として見ます。</p>
+
+                    <figure class="flow-guide my-8">
+                        <img src="/assets/images/wechat-miniprogram-development-guide-flow-guide.webp" alt="WeChatミニプログラム開発の8ステップ攻略図：要件定義、画面設計、開発、API連携、テスト、審査申請、公開、運用改善（イメージ）" width="1080" height="1440" loading="lazy" decoding="async">
+                        <figcaption>ミニプログラム開発の進め方8ステップ攻略図（イメージ）</figcaption>
+                    </figure>
+
+                    <div class="table-wrap">
+                        <table>
+                            <caption>表2：8ステップごとの目的と確認すること</caption>
+                            <thead>
+                                <tr>
+                                    <th>ステップ</th>
+                                    <th>目的</th>
+                                    <th>確認すること</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>① 要件定義</td>
+                                    <td>作る機能と作らない機能を分ける</td>
+                                    <td>予約、会員、クーポン、販売、店舗案内のどれを先に出すか。サービス類目と一致するか</td>
+                                </tr>
+                                <tr>
+                                    <td>② 画面設計</td>
+                                    <td>中国語の画面と操作の順番を固める</td>
+                                    <td>トップで何ができるか、予約や会員の入口、エラー時の案内</td>
+                                </tr>
+                                <tr>
+                                    <td>③ 開発</td>
+                                    <td>画面と管理側の機能を実装する</td>
+                                    <td>開発版の確認、体験版の用意、管理者と開発者の権限</td>
+                                </tr>
+                                <tr>
+                                    <td>④ API連携</td>
+                                    <td>既存の予約・会員・在庫・決済とつなぐ</td>
+                                    <td>自社サーバー、通信ドメイン、ログイン、秘密情報の置き場所</td>
+                                </tr>
+                                <tr>
+                                    <td>⑤ テスト</td>
+                                    <td>公開前に実機で確かめる</td>
+                                    <td>体験版、複数端末、審査用のテストアカウントが必要か</td>
+                                </tr>
+                                <tr>
+                                    <td>⑥ 審査申請</td>
+                                    <td>公開してよい内容かを確認してもらう</td>
+                                    <td>重要ページの類目、プライバシー保護指引、差し戻し時の修正</td>
+                                </tr>
+                                <tr>
+                                    <td>⑦ 公開</td>
+                                    <td>審査通過後に利用できる状態にする</td>
+                                    <td>手動での公開操作、全量公開か段階公開か</td>
+                                </tr>
+                                <tr>
+                                    <td>⑧ 運用改善</td>
+                                    <td>公開後の更新を同じ手順で回す</td>
+                                    <td>文言修正、不具合、機能追加のたびに再審査が必要か</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 id="use-cases">3. 日本企業で検討しやすい使い道</h2>
+                    <p>ミニプログラムは、微信の中でサービスを届けるための仕組みです。公式の紹介では、ユーザーとサービスをつなぎ、微信内で取得・利用できるものと説明されています（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/introduction/" target="_blank" rel="noopener">小程序の製品位置づけと機能紹介</a>）。日本企業では、次のような用途が検討対象になります。ただし、実際に出せる機能は、主体の種類ごとに開放されているサービス類目と一致している必要があります。</p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <caption>表3：用途と、海外主体の開放類目で確認できる範囲</caption>
+                            <thead>
+                                <tr>
+                                    <th>検討しやすい用途</th>
+                                    <th>公式類目で確認できる例</th>
+                                    <th>日本側で先に決めること</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>予約</td>
+                                    <td>海外主体の類目に「预约/报名」（予約・申込）がある。ホテル予約は「酒店服务」、飲食の順番待ちは「餐厅排队」</td>
+                                    <td>予約を受け付ける対象、既存の予約台帳、確定と変更の担当</td>
+                                </tr>
+                                <tr>
+                                    <td>会員証</td>
+                                    <td>ログイン後に自社会員と結びつける設計は可能。海外主体の開放類目一覧に、会員証専用の項目は見当たらない</td>
+                                    <td>会員番号の出し方、店頭での見せ方、個人情報の扱い。可否は要確認・ご相談</td>
+                                </tr>
+                                <tr>
+                                    <td>クーポン</td>
+                                    <td>海外主体の飲食類目は点餐・外卖の説明が中心。クーポン専用の類目は、今回確認した海外主体一覧には見当たらない</td>
+                                    <td>配布条件、店頭での消し込み、景品表示。実装可否は要確認・ご相談</td>
+                                </tr>
+                                <tr>
+                                    <td>EC・通販</td>
+                                    <td>海外主体には現地販売の「本地服务」と、越境販売の「跨境电商」がある。越境は対象商品の範囲などの条件がある</td>
+                                    <td>日本国内向けか越境か、在庫と配送、返品窓口。越境の事業整理は越境ECの記事へ</td>
+                                </tr>
+                                <tr>
+                                    <td>店舗案内</td>
+                                    <td>「信息查询」、旅行案内の「旅游攻略」、博物館の情報展示・予約など</td>
+                                    <td>営業時間、場所、予約へのつなぎ方、中国語の案内文</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>海外主体のサービス類目と必要資料は、<a href="https://developers.weixin.qq.com/miniprogram/product/material/" target="_blank" rel="noopener">小程序开放的服务类目</a>の「境外主体」欄で確認できます（確認日：2027年1月1日）。たとえば海外主体のホテル予約では、営業許可に相当する証明と現地のホテル許可の原文および翻訳が求められ、プライバシーポリシーで利用者情報を予約サービスに限って使うことの約束も記されています。旅行会社の類目では、日本の例として観光庁長官登録旅行業の登録証と会社登記が挙げられています。自社の業種がどの類目に当たるかは、申請前に一覧と照らしてください。</p>
+                    <p>運営規範では、実際に提供するサービスと内容が紹介文と一致し、選んだ類目の範囲を超えないことが求められます。核心となる機能はトップページで分かる必要があります（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/product/" target="_blank" rel="noopener">微信小程序平台運営規範</a>）。来店前の情報収集は<a href="/red">小紅書</a>や<a href="/dianping">大衆点評</a>、来店前後の予約や会員案内はミニプログラム、という分け方もあります。</p>
+
+                    <h2 id="prerequisites">4. 始める前の前提——アカウント、公式アカウント、審査と公開</h2>
+                    <p>開発の話に入る前に、誰の名義でアカウントを持つかを決めます。管理者を個人のままにすると、担当者が変わったときに公開や差し戻し対応が止まります。</p>
+
+                    <h3>4-1. 必要なアカウントと主体</h3>
+                    <p>公式の接入案内では、微信公众平台（mp.weixin.qq.com）から「小程序」を選び、未登録のメールアドレスで登録し、主体情報と管理者情報を入力する流れが示されています。主体タイプとして、個人、企業、個体工商戸、政府、媒体、その他組織が挙げられています。企業タイプでは、対公口座からの振込による主体確認か、微信認証による確認が選べ、認証の説明では費用として300元が記されています。振込を選んだ場合は、案内から10日以内に指定額を振り込む必要があり、期限内に完了しないと登録失敗になるとされています（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/introduction/" target="_blank" rel="noopener">小程序の製品位置づけと機能紹介</a>）。</p>
+                    <p>同じ接入案内は、海外主体の小程序について、海外主体向けのサービス類目を参照するよう案内しています。日本法人がどの登録画面で、どの書類を出すかは、この接入案内の主体表だけでは断定できません。</p>
+                    <p>テンセントカスタマーサービスの海外向け案内では、登録情報の画面で該当する「登録国家/地区」を選ぶこと、海外主体の小程序登録は当面企業タイプのみとされています（確認日：2027年1月1日、<a href="https://kf.qq.com/faq/180522im6Brm1805222qUFZV.html" target="_blank" rel="noopener">境外版小程序注册方法</a>）。海外主体の登録手順では、企業名と企業登録番号を主体証明どおりに書き、登録番号がない場合は「無」と記入できること、情報提出後に微信認証を完了しないと小程序を正常に使えないことが案内されています（確認日：2027年1月1日、<a href="https://kf.qq.com/faq/200528fUzIry200528beUBBj.html" target="_blank" rel="noopener">境外主体小程序注册流程</a>）。海外小程序の認証は、管理画面のアカウント設定から微信認証を開く流れです（確認日：2027年1月1日、<a href="https://kf.qq.com/faq/190410bM3Ubi190410bMZ7na.html" target="_blank" rel="noopener">境外小程序微信认证申请流程指引</a>）。日本法人の登記情報をどの表記で出すか、翻訳が必要かは、申請時点の画面と公式窓口で確認してください。ここは要確認・ご相談の項目です。</p>
+                    <p>登録後は、名称、アイコン、紹介、サービス範囲を整えます。開発前の準備として、管理画面のメンバー管理で開発者を追加し、「設定 - 開発設定」でAppIDを取得します。認証や公開の状態によって、追加できるプロジェクトメンバーと体験メンバーの上限が変わります（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/introduction/" target="_blank" rel="noopener">小程序の製品位置づけと機能紹介</a>）。</p>
+
+                    <h3>4-2. 公式アカウントとの関係</h3>
+                    <p>公式アカウント（公众号）とミニプログラムは別のアカウントです。公式アカウントは情報発信やメニューからの案内に使い、ミニプログラムは予約や注文などの機能に使います。公式アカウントの導入判断は<a href="/blog/wechat-marketing-guide-2026">WeChat法人アカウント導入ガイド</a>、日常の運用は<a href="/wechat">WeChat運用代行</a>で確認できます。</p>
+                    <p>接入案内では、公众号がミニプログラムを関連付けると、カスタムメニュー、テンプレートメッセージ、カスタマーサービスメッセージなどでミニプログラムを使える、と説明されています。すべての公众号がミニプログラムを関連付けでき、一つの公众号は同一主体のミニプログラムを10、異なる主体を3まで関連付けでき、1か月に新規関連付けできるのは13回までです（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/introduction/" target="_blank" rel="noopener">小程序の製品位置づけと機能紹介</a>）。</p>
+                    <p>すでに認証済みの公式アカウントがある場合、資格を再利用してミニプログラムを登録する方法もあります。テンセントカスタマーサービスの案内では、海外主体は認証済みのサービス号が対象で、主体資料の再提出は不要、99米ドルの認証費用も不要とされています。海外主体のサービス号は、1か月に資格を再利用して登録できるミニプログラムが5つまでです。再利用して作ったミニプログラムは、そのサービス号と関連付いた状態になります（確認日：2027年1月1日、<a href="https://kf.qq.com/faq/170705YVZFZZ170705eyI7Rr.html" target="_blank" rel="noopener">公众号/服务号快速注册并认证小程序</a>）。自社がサービス号を持っているか、購読用のアカウントかで使える手順が変わるため、登録前に種類を確認してください。</p>
+                    <p>ミニプログラムを微信开放平台のアカウントに結び付けると、同じ开放平台配下のアプリや公众号と、UnionIDで利用者を対応づけられます。結び付けには、开放平台アカウントの開発者資格認証が必要です（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/introduction/" target="_blank" rel="noopener">小程序の製品位置づけと機能紹介</a>）。公式アカウントの友だちと、ミニプログラムの会員を同じ人として扱いたいかどうかを、要件定義で決めておきます。</p>
+
+                    <h3>4-3. 審査と公開の流れ</h3>
+                    <p>公式の公開手順は、プレビュー、コードのアップロード、審査提出、公開です。開発者ツールでアップロードしたコードは、管理画面の「版本管理」にある開発版本に表示されます。開発版本は、開発者ごとに最新の1件だけが残ります。体験版本は、開発版本の一つを選んで設定します。審査中の版本は同時に1つだけです。公開中の版本は、利用者が使うコードです（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/quickstart/release.html" target="_blank" rel="noopener">小程序の共同作業と公開</a>）。</p>
+                    <p>審査提出時は、重要な業務ページの類目とタグを記入し、重要な業務ページの組は5組を超えません。審査のためにテスト用アカウントが必要な場合、初回提出は差し戻され、再提出時にテストアカウントを渡す入口が開きます。審査に通っても、開発者が手動で公開を押すまで公開環境には出ません（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/introduction/" target="_blank" rel="noopener">小程序の製品位置づけと機能紹介</a>）。公開には、全量公開と、一部の利用者から切り替える段階公開があります。審査に何度も落ちると、その後の時間に影響し得ると公式手順に書かれています。審査日数の固定値は、今回確認した公式ページには見当たりませんでした。</p>
+                    <p>権限も分けておきます。審査提出、公開、差し戻しができる「開発管理」は運営者側の権限です。サーバーの通信ドメインなどを設定する「開発設定」は開発者側の権限です。公開や停止のような操作は、関係のない人に渡さないよう案内されています（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/quickstart/release.html" target="_blank" rel="noopener">小程序の共同作業と公開</a>）。</p>
+
+                    <h2 id="flow-detail">5. 開発フローの中身</h2>
+                    <p>8ステップを、日本側の担当が何を出すかという視点で見ます。開発会社に任せる範囲と、自社で承認する範囲を先に分けておくと、見積もりの比較もしやすくなります。費用の内訳は<a href="/blog/miniprogram-cost-period">費用と期間の記事</a>に分けています。</p>
+
+                    <h3>5-1. 要件定義</h3>
+                    <p>最初に決めるのは、公開時点で必要な機能です。店舗案内だけなのか、予約、会員、注文、決済まで含むのかで、類目、画面、連携、審査資料が変わります。あわせて、既存の予約システム、会員台帳、在庫、決済の名前と、つなぎたいデータを書き出します。</p>
+                    <ul>
+                        <li>誰が使うか（来日前のお客さま、来店中のお客さま、帰国後のお客さま）</li>
+                        <li>公開時点で必須の機能と、後から足す機能</li>
+                        <li>選ぶサービス類目と、実際の画面が一致しているか</li>
+                        <li>公式アカウント、店頭QR、自社サイトのどこから入るか</li>
+                    </ul>
+
+                    <h3>5-2. 画面設計</h3>
+                    <p>画面は中国語で読まれる前提で設計します。日本語の案内を直訳するのか、中国語として自然な言い回しにするのかで、予約完了やエラーの伝わり方が変わります。運営規範では、核心機能がトップで分かること、基本的な使い方案内があることが求められます。</p>
+
+                    <figure class="my-6">
+                        <img src="/assets/images/wechat-miniprogram-development-guide-design.webp" alt="デザイナーがタブレット上で、文字のないミニプログラム画面のラフを描く様子（イメージ）" width="1280" height="720" loading="lazy" decoding="async">
+                        <figcaption>画面設計では、予約や会員の入口と、迷ったときの戻り先を先に決める（イメージ）</figcaption>
+                    </figure>
+
+                    <h3>5-3. 開発</h3>
+                    <p>開発中は、開発者ツールでプレビューし、開発版本へアップロードします。複数人で触る場合は、体験用に安定した版本を一つ決めておくと、確認担当が途中のコードを見ずに済みます。公式手順でも、体験版を用意してからテストする流れが示されています。</p>
+
+                    <h3>5-4. API連携</h3>
+                    <p>予約枠、会員情報、在庫、決済結果は、ミニプログラムの画面だけでは完結しません。次の章で、つなぎ方の型を整理します。</p>
+
+                    <figure class="my-6">
+                        <img src="/assets/images/wechat-miniprogram-development-guide-api.webp" alt="エンジニア二人が、予約管理の画面とスマートフォンのアプリを抽象的な線でつなぐ様子（イメージ）" width="1280" height="720" loading="lazy" decoding="async">
+                        <figcaption>既存システムとの連携は、画面の見た目より先に、どのデータをどちらが持つかを決める（イメージ）</figcaption>
+                    </figure>
+
+                    <h3>5-5. テスト</h3>
+                    <p>体験版を関係者に渡し、実機で予約、会員表示、決済の手前までを確認します。開発者ツールでは、通信ドメインの検証を一時的に外せる設定があります。公式のネットワーク説明では、ドメイン設定後はこの設定を外し、各環境で確認するよう案内されています。デバッグ中だけ通信でき、通常利用では失敗する場合は、ドメインと証明書の設定を疑う、とも書かれています（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html" target="_blank" rel="noopener">小程序のネットワーク</a>）。</p>
+
+                    <figure class="my-6">
+                        <img src="/assets/images/wechat-miniprogram-development-guide-qa.webp" alt="テスト担当者が複数のスマートフォンを並べ、文字のない画面を見比べる様子（イメージ）" width="1280" height="720" loading="lazy" decoding="async">
+                        <figcaption>公開前は、体験版を複数の端末で確認する（イメージ）</figcaption>
+                    </figure>
+
+                    <h3>5-6. 審査申請</h3>
+                    <p>審査では、画面の機能、類目、プライバシーの説明がそろっているかを見られます。個人情報を扱う場合は、ユーザープライバシー保護指引の記入が必要です。現网版本と、審査提出時の版本で入口が分かれており、提出するコードが使うプライバシー関連の呼び出しと説明が食い違うと、提出時に更新を求められます（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/user-privacy/" target="_blank" rel="noopener">ユーザープライバシー保護指引の記入説明</a>）。</p>
+
+                    <h3>5-7. 公開</h3>
+                    <p>審査通過の通知を受けたら、管理画面の審査版本から公開します。公開後は、小程序码を管理画面から確認・ダウンロードでき、店頭や案内物に使えます（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/quickstart/release.html" target="_blank" rel="noopener">小程序の共同作業と公開</a>）。公開した直後に、検索や公式アカウントのメニューから入れるかも確認します。</p>
+
+                    <figure class="my-6">
+                        <img src="/assets/images/wechat-miniprogram-development-guide-launch.webp" alt="開発チームが、抽象的な画面のスマートフォンを前に公開を祝う様子（イメージ）" width="1280" height="720" loading="lazy" decoding="async">
+                        <figcaption>審査通過と公開操作は別です。公開後の案内開始日も決めておく（イメージ）</figcaption>
+                    </figure>
+
+                    <h3>5-8. 運用改善</h3>
+                    <p>公開後の文言修正や機能追加も、コードをアップロードし、必要に応じて再審査します。公式アカウントの配信内容と、ミニプログラム内の案内がずれていないかも見ます。月次では、予約完了、会員登録、問い合わせなど、自社で数えられる行動を分けて記録します。</p>
+
+                    <figure class="my-6">
+                        <img src="/assets/images/wechat-miniprogram-development-guide-review.webp" alt="担当者二人が、数字のないグラフ資料を見ながら月次の改善点を確認する様子（イメージ）" width="1280" height="720" loading="lazy" decoding="async">
+                        <figcaption>公開後は、画面の反応と店舗側の記録を分けて振り返る（イメージ）</figcaption>
+                    </figure>
+
+                    <h2 id="api">6. 既存システムとの外部API連携</h2>
+                    <p>ミニプログラムは、事前に登録した通信ドメインとだけ通信します。通常のHTTPS通信、ファイルのアップロードとダウンロード、WebSocketが対象です。ドメインはHTTPSまたはWSSで、IPアドレスやlocalhostは使えません。親ドメインではなく、実際に使うサブドメインを登録します。公式のネットワーク説明では、ドメインはICP備案が必要とされています（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html" target="_blank" rel="noopener">小程序のネットワーク</a>）。日本企業が使うドメインに、この条件がどう適用されるかは、サーバー構成とあわせて要確認です。</p>
+                    <p>微信側のサーバーAPIは、ミニプログラムの画面から直接呼びません。<code>api.weixin.qq.com</code> は通信ドメインに登録できず、AppSecretはバックエンドサーバーに置き、サーバー側で <code>getAccessToken</code> を呼んで access_token を取得する、と説明されています（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/server-ability/backend-api.html" target="_blank" rel="noopener">バックエンドAPI</a>）。</p>
+
+                    <h3>6-1. ログイン連携の型</h3>
+                    <p>会員証や予約履歴を本人に結びつけるときは、公式のログイン手順を使います。ミニプログラム側で <code>wx.login</code> を呼び、一時的なログイン凭证 code を自社サーバーへ送ります。サーバー側で code2Session を呼び、そのミニプログラム内での利用者識別子 OpenID、开放平台に結び付いている場合の UnionID、会话鍵 session_key を受け取ります。その後、自社サーバーが独自のログイン状態を発行し、以降の通信で本人を識別します（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/login.html" target="_blank" rel="noopener">小程序ログイン</a>）。</p>
+                    <p><code>wx.login</code> で得る code の有効期間は5分です（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/dev/api/open-api/login/wx.login.html" target="_blank" rel="noopener">wx.login</a>）。ログイン手順の説明では、code は一度しか使えないこと、session_key はミニプログラムへ返してはいけないことが注意点として書かれています。code2Session はサーバー側で呼び、フロントエンドから直接呼んではいけない、とサービス端APIの説明にあります（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/dev/server/API/user-login/api_code2session.html" target="_blank" rel="noopener">小程序ログイン凭证校验</a>）。</p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <caption>表4：既存システムとの連携で分けて考えること</caption>
+                            <thead>
+                                <tr>
+                                    <th>つなぐ先</th>
+                                    <th>ミニプログラム側</th>
+                                    <th>自社サーバー側</th>
+                                    <th>先に確認すること</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>予約システム</td>
+                                    <td>希望日時の入力、空き状況の表示、申込結果の表示</td>
+                                    <td>空き照会、仮押さえ、確定、変更、取消</td>
+                                    <td>既存システムが外部から呼べる接続口を持つか。確定を自動にするか、店舗確認後にするか</td>
+                                </tr>
+                                <tr>
+                                    <td>会員・CRM</td>
+                                    <td>ログイン後の会員証表示、登録フォーム</td>
+                                    <td>OpenIDと会員番号の対応、ポイントや来店履歴の参照</td>
+                                    <td>既存会員との名寄せ方法、取得する項目、退会時の扱い</td>
+                                </tr>
+                                <tr>
+                                    <td>在庫</td>
+                                    <td>商品や枠の表示、売り切れ表示</td>
+                                    <td>在庫数の参照、注文時の引き当て</td>
+                                    <td>店頭販売とオンライン販売で在庫を分けるか、同期のタイミング</td>
+                                </tr>
+                                <tr>
+                                    <td>決済</td>
+                                    <td>支払い操作の呼び出し</td>
+                                    <td>注文作成、支払い結果の受け取り、取消・返金の記録</td>
+                                    <td>微信支付の契約状況、店頭決済との役割分担</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>既存の予約、POS、CRMがAPIやWebhookを出しているかは、連携できる範囲を決めます。PROTECHの<a href="/miniprogram">ミニプログラム開発</a>ページでも、連携できる範囲は既存システムが提供する接続方法によって決まると案内しています。システム名が分かっている場合は、相談時に伝えてください。</p>
+
+                    <figure class="my-6">
+                        <img src="/assets/images/wechat-miniprogram-development-guide-membership.webp" alt="店舗スタッフが、お客さまのスマートフォンに表示された会員証を読み取る様子（イメージ）" width="1280" height="720" loading="lazy" decoding="async">
+                        <figcaption>会員証を店頭で使う場合は、表示内容と読み取り後の処理を店舗側と決める（イメージ）</figcaption>
+                    </figure>
+
+                    <h3>6-2. 決済連携</h3>
+                    <p>ミニプログラム内で微信支付を始めるAPIは <code>wx.requestPayment</code> です。呼び出す前に、小程序の微信公众平台にある微信支付の入口から、微信支付への接続を申請する必要があります（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestPayment.html" target="_blank" rel="noopener">wx.requestPayment</a>）。接入案内では、認証済みの小程序が微信支付を申請できる、とされています。認証済みアカウントが微信支付の権限を使える、とも書かれています（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/introduction/" target="_blank" rel="noopener">小程序の製品位置づけと機能紹介</a>）。</p>
+                    <p>日本法人がどの加盟店契約で、どの通貨・精算条件になるかは、この開発ドキュメントだけでは分かりません。店頭のQR決済とは契約も機器も別です。店頭決済の導入は<a href="/blog/cashless-payment-inbound-2026">キャッシュレス決済の導入ガイド</a>で確認し、ミニプログラム内決済は要確認・ご相談として切り分けてください。越境販売を考える場合は、<a href="/blog/cross-border-ec-guide">越境ECの課題と対策</a>で販路と物流を先に整理します。</p>
+
+                    <h3>6-3. 通知</h3>
+                    <p>予約確定や順番の案内を送りたい場合、公式には購読メッセージの仕組みがあります。管理画面でテンプレートIDを取得し、利用者の同意を得たうえで、サーバー側から送ります（確認日：2027年1月1日、<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/subscribe-message.html" target="_blank" rel="noopener">小程序の購読メッセージ</a>）。送れる内容はテンプレートに沿う必要があり、好きな文章を自由に送れる前提では設計しません。</p>
+
+                    <h2 id="prepare">7. 日本側で準備すること</h2>
+                    <p>開発会社に渡す前に、自社で決めておく項目があります。ここが空欄のまま見積もりを取ると、あとから画面や連携の範囲がずれます。</p>
+
+                    <h3>7-1. RFPに書く項目</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <caption>表5：見積依頼でそろえる項目</caption>
+                            <thead>
+                                <tr>
+                                    <th>項目</th>
+                                    <th>書く内容</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>目的</td>
+                                    <td>予約を増やしたい、会員を店頭で確認したい、中国語で注文を受けたい、など</td>
+                                </tr>
+                                <tr>
+                                    <td>機能範囲</td>
+                                    <td>公開時点で必須の機能と、対象外の機能</td>
+                                </tr>
+                                <tr>
+                                    <td>既存システム</td>
+                                    <td>予約、会員、在庫、決済、POSの名称と、つなぎたいデータ</td>
+                                </tr>
+                                <tr>
+                                    <td>アカウント</td>
+                                    <td>申請主体、管理者、公式アカウントの有無</td>
+                                </tr>
+                                <tr>
+                                    <td>言語</td>
+                                    <td>中国語のみか、日本語併記か。文言の最終承認者</td>
+                                </tr>
+                                <tr>
+                                    <td>公開後</td>
+                                    <td>保守、審査対応、問い合わせの担当</td>
+                                </tr>
+                                <tr>
+                                    <td>費用の見方</td>
+                                    <td>初期開発、連携、公開後保守を分けて見積もること。金額は個別見積もり</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>7-2. 体制</h3>
+                    <p>日本側には、要件を決める担当、中国語文言を承認する担当、既存システムの窓口、公開操作を持つ管理者を置きます。開発パートナー側には、画面、実装、連携、審査資料の担当がいるかを確認します。相談窓口が日本語で、実装のやり取りが中国語になる場合は、決定事項を日本語で残す方法も決めてください。</p>
+
+                    <h3>7-3. 中国語UIと文言</h3>
+                    <p>ボタン、エラー、予約確認、キャンセル条件は、利用者が読む言葉で書きます。店名、商品名、アレルギー表示など、事実に関わる文言は日本側が確認します。公式アカウントの投稿文と、ミニプログラム内の案内が食い違わないようにします。</p>
+
+                    <h3>7-4. データの取扱いとプライバシー</h3>
+                    <p>予約者名、連絡先、会員情報を扱う場合は、何を集め、何に使い、誰が見られるかを決めます。微信側では、個人情報を扱う開発者にプライバシー保護指引の記入が求められます。自社のプライバシーポリシー、保存場所、委託先、問い合わせ窓口も、公開前にそろえます。取得する項目は、予約や会員確認に必要な範囲に絞ります。</p>
+
+                    <h2 id="partner">8. 開発パートナーの選び方</h2>
+                    <p>「ミニプログラム開発」と案内する会社でも、得意な範囲は同じではありません。下の分類は比較用の整理で、1社が複数を兼ねることもあります。公式アカウント運用の比較は<a href="/blog/wechat-agency-selection-guide">WeChat運営代行の業者比較</a>に分けています。</p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <caption>表6：開発パートナーの比較</caption>
+                            <thead>
+                                <tr>
+                                    <th>タイプ</th>
+                                    <th>任せやすいこと</th>
+                                    <th>確認したい注意点</th>
+                                    <th>向いている企業</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ミニプログラム開発が中心</td>
+                                    <td>画面、実装、審査提出の支援</td>
+                                    <td>既存システム連携や中国語の運用案内が別範囲になることがある</td>
+                                    <td>機能開発を先に進めたい企業</td>
+                                </tr>
+                                <tr>
+                                    <td>中国向け運用と開発を一体で見る</td>
+                                    <td>公式アカウント、導線、ミニプログラムの役割分担</td>
+                                    <td>開発だけ、運用だけの依頼範囲を見積もりで分ける必要がある</td>
+                                    <td>公開後の案内まで一緒に整えたい企業</td>
+                                </tr>
+                                <tr>
+                                    <td>既存システムの改修が中心</td>
+                                    <td>予約・会員・在庫側の接続口づくり</td>
+                                    <td>微信側の審査、類目、中国語画面の経験を別に確認する</td>
+                                    <td>基幹システム側の改修が大きい企業</td>
+                                </tr>
+                                <tr>
+                                    <td>既製の型を当てはめる</td>
+                                    <td>店舗案内や簡易予約など、範囲を絞った立ち上げ</td>
+                                    <td>独自の会員ルールや在庫連携が型の外に出ることがある</td>
+                                    <td>まず小さく公開したい企業</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>比較するときは、同じ質問を各社に出します。アカウントは自社名義か、AppSecretと管理者権限は誰が持つか、ソースコードと設定情報は契約終了時に渡るか、審査差し戻しの修正は見積もりに含むか、公開後の保守範囲はどこまでか、を文書で確認してください。PROTECHのミニプログラム開発は個別見積もりです。共通の月額SNSプランとは別です。</p>
+
+                    <h2 id="pitfalls">9. よくあるつまずき</h2>
+                    <ul>
+                        <li><strong>公式アカウントを開けば予約もできると思う。</strong>公式アカウントとミニプログラムは役割が違います。関連付けても、予約台帳や決済契約が自動で整うわけではありません。</li>
+                        <li><strong>作りたい機能と類目がずれている。</strong>運営規範では、実際のサービスと選んだ類目の一致が求められます。海外主体で開放されていない機能は、画面を作っても審査で止まることがあります。</li>
+                        <li><strong>秘密情報を画面側に置く。</strong>AppSecretや session_key はサーバー側で扱います。ミニプログラムへ返さない、と公式のログイン説明にあります。</li>
+                        <li><strong>通信ドメインを後回しにする。</strong>本番では、登録したHTTPSドメイン以外へは通信できません。開発中だけ動いて、公開後に予約照会が失敗する、という切り分けが必要です。</li>
+                        <li><strong>審査通過を公開完了だと思う。</strong>審査通過後も、手動で公開するまで公開環境には出ません。</li>
+                        <li><strong>日本語のまま画面を確定する。</strong>中国語の確認と、事実確認を分けないと、公開直前に文言が戻ります。</li>
+                        <li><strong>店頭決済とミニプログラム内決済を同じ準備だと思う。</strong>店頭のQR決済と、ミニプログラム内の微信支付は、申請も確認項目も分けます。</li>
+                    </ul>
+
+                    <h2 id="checklist">10. 公開前チェックリスト</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <caption>表7：公開前に確認する項目</caption>
+                            <thead>
+                                <tr>
+                                    <th>確認項目</th>
+                                    <th>見るポイント</th>
+                                    <th>担当</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>主体と管理者</td>
+                                    <td>申請主体、管理者、公開操作を持つ人が決まっている</td>
+                                    <td>日本側</td>
+                                </tr>
+                                <tr>
+                                    <td>類目と機能</td>
+                                    <td>トップの機能、紹介文、選んだ類目が一致している</td>
+                                    <td>日本側と開発側</td>
+                                </tr>
+                                <tr>
+                                    <td>中国語文言</td>
+                                    <td>予約条件、価格、キャンセル、問い合わせ先を確認した</td>
+                                    <td>日本側</td>
+                                </tr>
+                                <tr>
+                                    <td>ログインと連携</td>
+                                    <td>code の受け渡し、会員対応、予約・在庫の更新を体験版で確認した</td>
+                                    <td>開発側</td>
+                                </tr>
+                                <tr>
+                                    <td>通信ドメイン</td>
+                                    <td>本番ドメイン、HTTPS証明書、デバッグ設定を外した実機確認</td>
+                                    <td>開発側</td>
+                                </tr>
+                                <tr>
+                                    <td>決済</td>
+                                    <td>ミニプログラム内決済を使う場合、申請状況とテスト範囲を確認した</td>
+                                    <td>日本側と開発側</td>
+                                </tr>
+                                <tr>
+                                    <td>プライバシー</td>
+                                    <td>取得項目、利用目的、保護指引、自社ポリシーがそろっている</td>
+                                    <td>日本側</td>
+                                </tr>
+                                <tr>
+                                    <td>審査資料</td>
+                                    <td>重要ページ、必要ならテストアカウント、差し戻し時の連絡先</td>
+                                    <td>開発側</td>
+                                </tr>
+                                <tr>
+                                    <td>公開後</td>
+                                    <td>公開操作、案内開始日、問い合わせ窓口、次回更新の担当</td>
+                                    <td>日本側</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 id="faq">11. よくある質問（FAQ）</h2>
+                    <h3>ミニプログラムと公式アカウントは同じものですか？</h3>
+                    <p>同じではありません。公式アカウントは情報発信や関連付けの窓口、ミニプログラムは予約や注文などの機能です。公众号はミニプログラムを関連付けできますが、関連付けだけで予約システムや決済契約が整うわけではありません。公式アカウントの運用は<a href="/wechat">WeChat運用代行</a>、機能開発は<a href="/miniprogram">WeChatミニプログラム開発</a>で相談します。</p>
+                    <h3>日本法人でもミニプログラムを登録できますか？</h3>
+                    <p>海外向けの公式案内では、登録時に登録国家/地区を選び、海外主体の登録は当面企業タイプのみとされています。情報提出後は微信認証が必要です。日本法人の書類、翻訳、決済契約の条件は、申請時点の画面と公式窓口で確認してください。この記事では、確認できていない登録可否を断定しません。</p>
+                    <h3>開発費用はいくらですか？</h3>
+                    <p>PROTECHのミニプログラム開発は個別見積もりです。機能の範囲、既存システムとの連携、決済、中国語対応、公開後の保守で変わります。費用と期間の見方は<a href="/blog/miniprogram-cost-period">費用と期間の記事</a>、料金の区分は<a href="/pricing">料金プラン</a>をご覧ください。この記事では市場の金額は掲載していません。</p>
+                    <h3>既存の予約システムとつなげられますか？</h3>
+                    <p>既存システムが外部から呼べる接続口を持っていれば、自社サーバーを介してつなぐ設計を検討できます。接続口がない場合は、連携範囲が変わります。相談時に、システム名と同期したいデータを伝えてください。</p>
+                    <h3>審査には何日かかりますか？</h3>
+                    <p>今回確認した公式の公開手順には、審査日数の固定値は見当たりませんでした。審査に通っても、手動で公開するまで公開環境には出ません。差し戻しが続くと、その後の時間に影響し得ると案内されています。予定には、確認と修正の時間を見てください。</p>
+                    <h3>公開後に画面や機能を変えられますか？</h3>
+                    <p>変えられます。更新したコードをアップロードし、審査を経て公開します。文言だけの修正でも、公開中の版本を差し替える手順が必要です。公開後の保守を誰が持つかを、開発前に決めてください。</p>
+
+                    <h2 id="sources">12. 参考にした情報（確認日：2027年1月1日）</h2>
+                    <p>公式ページで確認した内容と、PROTECH編集部による進め方の提案は区別して記載しています。登録画面、類目、審査の運用は変更されることがあります。</p>
+                    <ul>
+                        <li>微信开放文档「小程序产品定位及功能介绍」：<a href="https://developers.weixin.qq.com/miniprogram/introduction/" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>微信开放文档「小程序协同工作和发布」：<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/quickstart/release.html" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>微信开放文档「小程序登录」：<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/login.html" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>微信开放文档「wx.login」：<a href="https://developers.weixin.qq.com/miniprogram/dev/api/open-api/login/wx.login.html" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>微信开放文档「小程序登录凭证校验 code2Session」：<a href="https://developers.weixin.qq.com/miniprogram/dev/server/API/user-login/api_code2session.html" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>微信开放文档「网络」：<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>微信开放文档「后端 API」：<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/server-ability/backend-api.html" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>微信开放文档「wx.requestPayment」：<a href="https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestPayment.html" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>微信开放文档「用户隐私保护指引填写说明」：<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/user-privacy/" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>微信开放文档「小程序订阅消息」：<a href="https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/subscribe-message.html" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>微信开放文档「微信小程序平台运营规范」：<a href="https://developers.weixin.qq.com/miniprogram/product/" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>微信开放文档「小程序开放的服务类目」：<a href="https://developers.weixin.qq.com/miniprogram/product/material/" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>テンセントカスタマーサービス「境外版小程序注册方法」：<a href="https://kf.qq.com/faq/180522im6Brm1805222qUFZV.html" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>テンセントカスタマーサービス「境外主体小程序注册流程」：<a href="https://kf.qq.com/faq/200528fUzIry200528beUBBj.html" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>テンセントカスタマーサービス「境外小程序微信认证申请流程指引」：<a href="https://kf.qq.com/faq/190410bM3Ubi190410bMZ7na.html" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>テンセントカスタマーサービス「公众号/服务号快速注册并认证小程序」：<a href="https://kf.qq.com/faq/170705YVZFZZ170705eyI7Rr.html" target="_blank" rel="noopener">公式ページ</a></li>
+                        <li>PROTECH「WeChatミニプログラム開発」：<a href="https://pro-tech.jp/miniprogram">https://pro-tech.jp/miniprogram</a></li>
+                        <li>PROTECH「料金プラン」：<a href="https://pro-tech.jp/pricing">https://pro-tech.jp/pricing</a></li>
+                    </ul>
+
+                    <h2 id="summary">13. まとめ：目的、類目、連携、公開手順を先にそろえる</h2>
+                    <p>WeChatミニプログラムを日本企業で進めるときは、<strong>使い道を類目と照らし、公式アカウントとの役割を分け、要件定義から公開・改善までの順番を決め、既存システムとは自社サーバー経由でつなぐ</strong>ことが大切です。</p>
+                    <p>まずは、公開時点で必要な機能と、既存の予約・会員・在庫・決済の名前から書き出してみてください。開発の相談は<a href="/miniprogram">WeChatミニプログラム開発</a>、公式アカウントの運用は<a href="/wechat">WeChat運用代行</a>、資料は<a href="/download">無料資料ダウンロード</a>、個別の相談は<a href="/contact">お問い合わせフォーム</a>よりお気軽にご連絡ください。</p>
+                </div>
+
+                <div class="mt-12 pt-8 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <span class="text-xs font-bold text-slate-500 tracking-wider">この記事をシェア</span>
+                    <div class="flex items-center gap-3">
+                        <a id="x-share" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">Xでシェア</a>
+                        <a id="line-share" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">LINEで送る</a>
+                        <a id="fb-share" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">Facebook</a>
+                    </div>
+                </div>
+            </article>
+
+
+            <aside class="w-full lg:w-1/3">
+                <div class="sidebar-sticky space-y-6">
+                    <div class="author-card bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <img src="/assets/images/favicon.png" alt="PROTECH" class="w-10 h-10 rounded-full object-contain border border-slate-100 bg-white p-1" width="40" height="40">
+                            <div>
+                                <p class="text-xs text-slate-500">執筆・監修</p>
+                                <p class="font-bold text-sm text-tech-blue">PROTECH 編集部</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">日本企業・店舗向けに、小紅書・大衆点評・WeChat・抖音などの中国SNS運用とインバウンド集客導線の設計を支援しています。</p>
+                    </div>
+
+                    <div class="toc-card bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                        <h3 class="text-sm font-bold text-tech-blue mb-4 tracking-wider">目次</h3>
+                        <nav aria-label="目次" class="toc-scroll">
+                            <ul class="space-y-1 text-xs">
+                                <li><a href="#role-split" class="toc-link block py-1.5 min-h-[24px] leading-snug text-slate-600 hover:text-tech-blue transition">1. 既存ページとの役割分担</a></li>
+                                <li><a href="#eight-steps" class="toc-link block py-1.5 min-h-[24px] leading-snug text-slate-600 hover:text-tech-blue transition">2. 全体像（8ステップ攻略図）</a></li>
+                                <li><a href="#use-cases" class="toc-link block py-1.5 min-h-[24px] leading-snug text-slate-600 hover:text-tech-blue transition">3. 日本企業での使い道</a></li>
+                                <li><a href="#prerequisites" class="toc-link block py-1.5 min-h-[24px] leading-snug text-slate-600 hover:text-tech-blue transition">4. アカウントと審査・公開</a></li>
+                                <li><a href="#flow-detail" class="toc-link block py-1.5 min-h-[24px] leading-snug text-slate-600 hover:text-tech-blue transition">5. 開発フローの中身</a></li>
+                                <li><a href="#api" class="toc-link block py-1.5 min-h-[24px] leading-snug text-slate-600 hover:text-tech-blue transition">6. 外部API連携</a></li>
+                                <li><a href="#prepare" class="toc-link block py-1.5 min-h-[24px] leading-snug text-slate-600 hover:text-tech-blue transition">7. 日本側の準備</a></li>
+                                <li><a href="#partner" class="toc-link block py-1.5 min-h-[24px] leading-snug text-slate-600 hover:text-tech-blue transition">8. 開発パートナーの選び方</a></li>
+                                <li><a href="#pitfalls" class="toc-link block py-1.5 min-h-[24px] leading-snug text-slate-600 hover:text-tech-blue transition">9. よくあるつまずき</a></li>
+                                <li><a href="#checklist" class="toc-link block py-1.5 min-h-[24px] leading-snug text-slate-600 hover:text-tech-blue transition">10. 公開前チェックリスト</a></li>
+                                <li><a href="#faq" class="toc-link block py-1.5 min-h-[24px] leading-snug text-slate-600 hover:text-tech-blue transition">11. よくある質問（FAQ）</a></li>
+                                <li><a href="#sources" class="toc-link block py-1.5 min-h-[24px] leading-snug text-slate-600 hover:text-tech-blue transition">12. 参考にした情報</a></li>
+                                <li><a href="#summary" class="toc-link block py-1.5 min-h-[24px] leading-snug text-slate-600 hover:text-tech-blue transition">13. まとめ</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+
+                    <div class="cta-card bg-tech-blue text-white rounded-2xl p-5 text-center shadow-md">
+                        <p class="text-xs font-bold tracking-widest text-blue-200 mb-2">無料相談受付中</p>
+                        <p class="font-bold text-sm serif mb-2 leading-snug">ミニプログラム開発の要件を整理します</p>
+                        <p class="text-xs text-slate-200 mb-4 leading-relaxed">機能範囲、既存システム連携、公開までの確認項目を無料でご提案します。</p>
+                        <a href="/contact" class="block w-full py-2.5 rounded-full bg-white text-tech-blue font-bold text-xs hover:bg-slate-100 transition mb-2">お問い合わせへ進む</a>
+                        <a href="/download" class="block w-full py-2 rounded-full border border-white/40 text-white font-bold text-xs hover:bg-white/10 transition">無料資料をダウンロード</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <section class="max-w-7xl mx-auto px-6 md:px-8 mt-24 pt-16 border-t border-gray-100" data-aos="fade-up">
+            <h2 class="text-xl md:text-2xl font-bold serif text-tech-blue mb-3 tracking-wide">あわせて読みたい</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+            <a href="/blog/miniprogram-cost-period" class="group block bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <div class="aspect-video overflow-hidden">
+                    <img src="/assets/images/blog-miniprogram-cost.webp" alt="WeChat小程序（ミニプログラム）開発の費用と期間の目安（イメージ）" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" width="1200" height="669">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs text-slate-500 font-mono tracking-tighter">公開 2026.04.18</span>
+                        <span class="text-xs font-bold bg-slate-100 text-tech-blue px-2 py-0.5 rounded tracking-widest">プラットフォーム運用</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-tech-blue group-hover:text-blue-600 transition line-clamp-2 leading-snug">WeChat小程序（ミニプログラム）開発の費用と期間の目安</h3>
+                </div>
+            </a>
+            <a href="/blog/wechat-marketing-guide-2026" class="group block bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <div class="aspect-video overflow-hidden">
+                    <img src="/assets/images/blog-wechat-marketing-hero.jpeg" alt="WeChat法人アカウント導入ガイド（イメージ）" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" width="1600" height="893">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs text-slate-500 font-mono tracking-tighter">更新 2026.11.19</span>
+                        <span class="text-xs font-bold bg-slate-100 text-tech-blue px-2 py-0.5 rounded tracking-widest">プラットフォーム運用</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-tech-blue group-hover:text-blue-600 transition line-clamp-2 leading-snug">WeChat法人アカウント導入ガイド｜公式アカウントの準備</h3>
+                </div>
+            </a>
+            <a href="/blog/wechat-agency-selection-guide" class="group block bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <div class="aspect-video overflow-hidden">
+                    <img src="/assets/images/wechat-agency-selection-guide-cover.webp" alt="WeChat運営代行の業者比較（イメージ）" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" width="1280" height="720">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs text-slate-500 font-mono tracking-tighter">公開 2026.12.22</span>
+                        <span class="text-xs font-bold bg-slate-100 text-tech-blue px-2 py-0.5 rounded tracking-widest">集客ノウハウ・費用</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-tech-blue group-hover:text-blue-600 transition line-clamp-2 leading-snug">WeChat運営代行の業者比較｜代行の選び方と費用</h3>
+                </div>
+            </a>
+            </div>
+        </section>
+    </main>
+
+
+<footer class="bg-[#0a1628] text-white pt-16 md:pt-20 pb-8 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 md:gap-8 mb-16">
+                <div class="md:col-span-1">
+                    <div class="text-2xl font-bold tracking-tighter mb-4">PROTECH</div>
+                    <p class="text-white/60 text-xs leading-relaxed">テクノロジーとマーケティングで、<br>ビジネスの境界を越える。</p>
+                </div>
+                <div>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">サービス</h4>
+                    <ul class="space-y-3 text-sm text-white/60">
+                        <li><a href="/dianping" class="hover:text-coral transition">大衆点評(Dianping)集客</a></li>
+                        <li><a href="/red" class="hover:text-coral transition">小紅書(RED)マーケティング</a></li>
+                        <li><a href="/douyin" class="hover:text-coral transition">抖音(Douyin)マーケティング</a></li>
+                        <li><a href="/miniprogram" class="hover:text-coral transition">WeChatミニプログラム開発</a></li>
+                        <li><a href="/creative" class="hover:text-coral transition">中国語クリエイティブ制作</a></li>
+                        <li><a href="/kol" class="hover:text-coral transition">KOL/KOCインフルエンサー施策</a></li>
+                        <li><a href="/pricing" class="hover:text-coral transition">料金プラン</a></li>
+                        <li><a href="/services" class="hover:text-coral transition">すべてのサービス</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">会社情報</h4>
+                    <ul class="space-y-3 text-sm text-white/60">
+                        <li><a href="/company" class="hover:text-coral transition">会社概要</a></li>
+                        <li><a href="/cases" class="hover:text-coral transition">導入事例</a></li>
+                        <li><a href="/blog" class="hover:text-coral transition">ブログ</a></li>
+                        <li><a href="/privacy" class="hover:text-coral transition">プライバシーポリシー</a></li>
+                        <li><a href="/tokushoho" class="hover:text-coral transition">特定商取引法に基づく表記</a></li>
+                        <li><a href="/terms" class="hover:text-coral transition">利用規約</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">リソース</h4>
+                    <ul class="space-y-3 text-sm text-white/60">
+                        <li><a href="/download" class="hover:text-coral transition">お役立ち資料ダウンロード</a></li>
+                        <li><a href="/faq" class="hover:text-coral transition">よくある質問(FAQ)</a></li>
+                        <li><a href="/inbound-ai" class="hover:text-coral transition">インバウンドAI</a></li>
+                        <li><a href="/contact" class="hover:text-coral transition">お問合せ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10 pt-8 text-center">
+            <p class="text-xs text-white/60">© 2026 PROTECH Inc. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/assets/js/aos.js?v=f268612b" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            (window.protechInitAos||(window.protechInitAos=function(o){var run=function(){if(window.AOS)AOS.init(o)};if(window.AOS)run();else document.addEventListener("DOMContentLoaded",run)}))({ duration: 1000, once: true });
+
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    menuBtn.classList.toggle('active');
+                    mobileMenu.classList.toggle('translate-x-full');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+                        menuBtn.classList.remove('active');
+                        mobileMenu.classList.add('translate-x-full');
+                    }
+                });
+                window.addEventListener('resize', () => {
+                    if (window.innerWidth >= 768) {
+                        menuBtn.classList.remove('active');
+                        mobileMenu.classList.add('translate-x-full');
+                    }
+                });
+            }
+
+            const tocList = document.getElementById('auto-toc');
+            const article = document.querySelector('.blog-content');
+            if (tocList && article) {
+                let h3Counter = 0;
+                article.querySelectorAll('h2, h3').forEach(h => {
+                    if (!h.id) h.id = (h.tagName === 'H2' ? 'section-' : 'h3-') + (++h3Counter);
+                    if (h.tagName === 'H2') {
+                        const li = document.createElement('li');
+                        const a = document.createElement('a');
+                        a.href = '#' + h.id;
+                        a.className = 'toc-link hover:text-coral font-medium block py-0.5';
+                        a.textContent = h.textContent;
+                        li.appendChild(a);
+                        tocList.appendChild(li);
+                    } else if (h.tagName === 'H3') {
+                        const lastH2Li = tocList.lastElementChild;
+                        if (!lastH2Li) return;
+                        let sub = lastH2Li.querySelector('ol');
+                        if (!sub) {
+                            sub = document.createElement('ol');
+                            sub.className = 'mt-1 ml-3 space-y-0.5 text-xs text-slate-500';
+                            lastH2Li.appendChild(sub);
+                        }
+                        const subLi = document.createElement('li');
+                        const a = document.createElement('a');
+                        a.href = '#' + h.id;
+                        a.className = 'toc-link toc-sublink hover:text-coral block pl-1 border-l border-gray-200';
+                        a.textContent = h.textContent;
+                        subLi.appendChild(a);
+                        sub.appendChild(subLi);
+                    }
+                });
+            }
+
+            const sections = document.querySelectorAll('.blog-content h2[id]');
+            const tocLinks = document.querySelectorAll('#auto-toc .toc-link');
+            const revealInToc = (link) => {
+                const scroller = link.closest('.toc-scroll');
+                if (!scroller || scroller.scrollHeight <= scroller.clientHeight + 1) return;
+                const linkRect = link.getBoundingClientRect();
+                const box = scroller.getBoundingClientRect();
+                if (linkRect.top < box.top + 4) scroller.scrollTop -= (box.top + 4 - linkRect.top);
+                else if (linkRect.bottom > box.bottom - 4) scroller.scrollTop += (linkRect.bottom - (box.bottom - 4));
+            };
+            const syncToc = () => {
+                let current = '';
+                sections.forEach(s => {
+                    const top = s.getBoundingClientRect().top + window.scrollY;
+                    if (window.scrollY >= top - 120) current = s.id;
+                });
+                tocLinks.forEach(link => {
+                    const active = link.getAttribute('href') === '#' + current;
+                    link.classList.toggle('active', active);
+                    if (active) revealInToc(link);
+                });
+            };
+            window.addEventListener('scroll', syncToc, { passive: true });
+            syncToc();
+
+            const currentUrl = encodeURIComponent(window.location.href);
+            const pageTitle = encodeURIComponent(document.title);
+            const lineShare = document.getElementById('line-share');
+            if (lineShare) lineShare.href = `https://social-plugins.line.me/lineit/share?url=${currentUrl}`;
+            const xShare = document.getElementById('x-share');
+            if (xShare) xShare.href = `https://twitter.com/intent/tweet?url=${currentUrl}&text=${pageTitle}`;
+            const fbShare = document.getElementById('fb-share');
+            if (fbShare) fbShare.href = `https://www.facebook.com/sharer/sharer.php?u=${currentUrl}`;
+        });
+    </script>
+
+    <script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
+    <script defer src="/assets/js/ux.js?v=c4bd1ec7"></script>
+
+</body>
+
+</html>
