@@ -60,6 +60,7 @@
 - WeChatマーケティングガイド: https://pro-tech.jp/blog/wechat-marketing-guide-2026
 - WeChat運用代行の業者比較: https://pro-tech.jp/blog/wechat-agency-selection-guide
 - ミニプログラムの費用と期間: https://pro-tech.jp/blog/miniprogram-cost-period
+- ミニプログラム開発の進め方と外部API連携: https://pro-tech.jp/blog/wechat-miniprogram-development-guide
 
 ## 抖音 / Douyin
 - 抖音（Douyin）運用代行: https://pro-tech.jp/douyin
