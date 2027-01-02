@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-rd-page="red">
 
 <head>
 
@@ -100,7 +100,7 @@
         }
 
         .service-card:hover .card-icon {
-            transform: scale(1.1);
+            transform: none;
         }
 
         /* Strength cards */
@@ -155,7 +155,7 @@
         .cta-gradient {
             background: linear-gradient(135deg, #C8102E 0%, #FF6B81 50%, #C8102E 100%);
             background-size: 200% 200%;
-            animation: gradient-shift 6s ease infinite;
+            animation: none;
         }
 
         @keyframes gradient-shift {
@@ -322,6 +322,7 @@
   ]
 }
     </script>
+<link rel="stylesheet" href="/assets/css/redesign.css?v=611eb2d0">
 </head>
 
 <body class="bg-white text-slate-900">
@@ -330,9 +331,9 @@
 <!-- ═══════════════════════ NAV ═══════════════════════ -->
                                     <!-- NAV -->
     <nav class="fixed w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center rd-nav-inner">
             <a href="/" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
-            <div class="ja-nav-row hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
+            <div class="ja-nav-row hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600 rd-nav-row rd-label">
                 <a href="/" class="nav-link ">トップ</a>
 
                 <div class="relative group">
@@ -362,9 +363,9 @@
                 <a href="/cases" class="nav-link ">導入事例</a>
                 <a href="/blog" class="nav-link ">ブログ</a>
                 <a href="/download" class="nav-download-link nav-link whitespace-nowrap shrink-0">資料ダウンロード</a>
-                <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">お問合せ</a>
+                <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold rd-label rd-label-small rd-button">お問合せ</a>
             </div>
-            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="メニューを開く">
+            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative hamburger rd-menu-btn" type="button" aria-label="メニューを開く">
                 <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <line id="line1" x1="4" y1="6" x2="20" y2="6"></line>
                     <line id="line2" x1="4" y1="12" x2="20" y2="12"></line>
@@ -419,7 +420,7 @@
                     <div
                         class="inline-flex items-center gap-3 bg-red-brand/5 border border-red-brand/10 rounded-full px-5 py-2 mb-8">
                         <div class="w-2 h-2 bg-red-brand rounded-full animate-pulse"></div>
-                        <span class="text-xs font-bold tracking-[0.2em] text-red-brand/80 uppercase">小紅書(RED)
+                        <span class="text-xs font-bold tracking-[0.2em] text-red-brand/80 uppercase rd-label rd-label-small">小紅書(RED)
                             Marketing</span>
                     </div>
 
@@ -436,7 +437,7 @@
 
                     <div class="flex flex-col sm:flex-row gap-4">
                         <a href="#contact"
-                            class="btn-red px-10 py-4 text-sm font-bold tracking-widest rounded-full inline-flex items-center justify-center gap-2">
+                            class="btn-red px-10 py-4 text-sm font-bold tracking-widest rounded-full inline-flex items-center justify-center gap-2 rd-label rd-button">
                             無料相談する
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -444,7 +445,7 @@
                             </svg>
                         </a>
                         <a href="#services"
-                            class="px-10 py-4 border-2 border-tech-blue/10 text-tech-blue text-sm font-bold tracking-widest rounded-full hover:bg-tech-blue hover:text-white transition-all inline-flex items-center justify-center gap-2">
+                            class="px-10 py-4 border-2 border-tech-blue/10 text-tech-blue text-sm font-bold tracking-widest rounded-full hover:bg-tech-blue hover:text-white transition-all inline-flex items-center justify-center gap-2 rd-label">
                             サービス詳細
                         </a>
                     </div>
@@ -479,7 +480,7 @@
     <section class="py-16 md:py-20 bg-white" id="summary">
         <div class="max-w-5xl mx-auto px-8">
             <div class="text-center mb-10" data-aos="fade-up">
-                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4">Service Summary</p>
+                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Service Summary</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">小紅書運用代行の要点</h2>
                 <p class="text-slate-500 text-sm max-w-2xl mx-auto leading-relaxed">PROTECH株式会社が、日本企業向けに提供する小紅書（RED）運用代行の対象、依頼範囲、進め方です。</p>
             </div>
@@ -498,8 +499,8 @@
                 </div>
             </div>
             <div class="flex flex-col sm:flex-row gap-3 justify-center mt-8">
-                <a href="/contact" class="btn-red px-8 py-3 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center">運用について相談する</a>
-                <a href="/download" class="px-8 py-3 border-2 border-tech-blue/10 text-tech-blue text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center hover:bg-tech-blue hover:text-white">無料資料をダウンロード</a>
+                <a href="/contact" class="btn-red px-8 py-3 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center rd-label rd-label-small rd-button">運用について相談する</a>
+                <a href="/download" class="px-8 py-3 border-2 border-tech-blue/10 text-tech-blue text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center hover:bg-tech-blue hover:text-white rd-label rd-label-small">無料資料をダウンロード</a>
             </div>
             <p class="text-center text-xs text-slate-500 mt-6">関連ページ: <a href="/cases" class="text-red-brand underline">導入事例</a> ／ <a href="/blog/xiaohongshu-guide-2026" class="text-red-brand underline">小紅書とは</a> ／ <a href="/blog/china-sns-agency-selection-guide" class="text-red-brand underline">中国SNS運用代行の選び方</a></p>
         </div>
@@ -509,7 +510,7 @@
     <section class="py-16 md:py-20 bg-warm-gray seigaiha-pattern" id="why-red">
         <div class="max-w-6xl mx-auto px-8">
             <div class="text-center mb-12" data-aos="fade-up">
-                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4">Why RED?</p>
+                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Why RED?</p>
                 <h2 class="text-3xl md:text-5xl font-bold serif text-tech-blue mb-6">
                     なぜ今、小紅書なのか
                 </h2>
@@ -578,7 +579,7 @@
 
         <div class="max-w-5xl mx-auto px-8 relative z-10">
             <div class="text-center mb-10" data-aos="fade-up">
-                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4">Common Challenges</p>
+                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Common Challenges</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">
                     こんなお悩みありませんか？
                 </h2>
@@ -638,7 +639,7 @@
     <section class="py-16 md:py-20 bg-warm-gray" id="services">
         <div class="max-w-6xl mx-auto px-8">
             <div class="text-center mb-12" data-aos="fade-up">
-                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4">Our Services</p>
+                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Our Services</p>
                 <h2 class="text-3xl md:text-5xl font-bold serif text-tech-blue mb-6">
                     PROTECHの小紅書運用サービス
                 </h2>
@@ -692,7 +693,7 @@
     <section class="py-16 md:py-20 bg-white">
         <div class="max-w-6xl mx-auto px-8">
             <div class="text-center mb-12" data-aos="fade-up">
-                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4">Our Strengths</p>
+                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Our Strengths</p>
                 <h2 class="text-3xl md:text-5xl font-bold serif text-tech-blue mb-6">
                     PROTECHが選ばれる理由
                 </h2>
@@ -740,7 +741,7 @@
 
         <div class="max-w-5xl mx-auto px-8 relative z-10">
             <div class="text-center mb-12" data-aos="fade-up">
-                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4">Flow</p>
+                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Flow</p>
                 <h2 class="text-3xl md:text-5xl font-bold serif text-tech-blue mb-6">ご利用の流れ</h2>
             </div>
 
@@ -755,7 +756,7 @@
                     </div>
                     <div class="pb-12">
                         <span
-                            class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3">STEP
+                            class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3 rd-label rd-label-small">STEP
                             01</span>
                         <h3 class="font-bold text-xl text-tech-blue mb-2">無料ヒアリング</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">貴社の課題・目標・ターゲットをヒアリング。最適なプランをご提案します。</p>
@@ -772,7 +773,7 @@
                     </div>
                     <div class="pb-12">
                         <span
-                            class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3">STEP
+                            class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3 rd-label rd-label-small">STEP
                             02</span>
                         <h3 class="font-bold text-xl text-tech-blue mb-2">戦略設計・アカウント開設</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">市場分析に基づく戦略を策定。企業アカウントの開設を代行します。</p>
@@ -789,7 +790,7 @@
                     </div>
                     <div class="pb-12">
                         <span
-                            class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3">STEP
+                            class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3 rd-label rd-label-small">STEP
                             03</span>
                         <h3 class="font-bold text-xl text-tech-blue mb-2">コンテンツ制作・投稿開始</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">ネイティブスタッフがコンテンツを制作。定期的な投稿運用を開始します。</p>
@@ -805,7 +806,7 @@
                     </div>
                     <div>
                         <span
-                            class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3">STEP
+                            class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3 rd-label rd-label-small">STEP
                             04</span>
                         <h3 class="font-bold text-xl text-tech-blue mb-2">分析・改善・拡大</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">データ分析に基づくPDCA運用で成果を最大化。KOL施策や広告運用も展開。</p>
@@ -818,7 +819,7 @@
     <section class="py-16 md:py-20 bg-white" id="request-flow">
         <div class="max-w-5xl mx-auto px-8">
             <div class="text-center mb-12" data-aos="fade-up">
-                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4">Request Flow</p>
+                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Request Flow</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">小紅書運用代行の依頼の流れ</h2>
                 <p class="text-slate-500 text-sm max-w-2xl mx-auto leading-relaxed">相談から投稿、コメント対応、月次の確認まで、このページと料金ページに記載している作業の順番です。相談と報告は日本語です。</p>
             </div>
@@ -829,7 +830,7 @@
                         <div class="w-0.5 h-full bg-gradient-to-b from-red-brand/30 to-transparent mt-3"></div>
                     </div>
                     <div class="pb-12">
-                        <span class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3">STEP 01</span>
+                        <span class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3 rd-label rd-label-small">STEP 01</span>
                         <h3 class="font-bold text-xl text-tech-blue mb-2">相談・ヒアリング</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">課題、目標、ターゲットを伺い、依頼範囲と共通プランのどれに当たるかを整理します。初回相談は無料です。</p>
                     </div>
@@ -840,7 +841,7 @@
                         <div class="w-0.5 h-full bg-gradient-to-b from-red-brand/30 to-transparent mt-3"></div>
                     </div>
                     <div class="pb-12">
-                        <span class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3">STEP 02</span>
+                        <span class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3 rd-label rd-label-small">STEP 02</span>
                         <h3 class="font-bold text-xl text-tech-blue mb-2">アカウント開設・認証</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">小紅書公式の正規ルートで企業アカウントの開設を進め、申請と審査の手続きを支援します。審査の期間は一律にはご案内していません。</p>
                     </div>
@@ -851,7 +852,7 @@
                         <div class="w-0.5 h-full bg-gradient-to-b from-red-brand/30 to-transparent mt-3"></div>
                     </div>
                     <div class="pb-12">
-                        <span class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3">STEP 03</span>
+                        <span class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3 rd-label rd-label-small">STEP 03</span>
                         <h3 class="font-bold text-xl text-tech-blue mb-2">投稿制作</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">中国語ネイティブスタッフが投稿とクリエイティブを制作し、定期的な投稿運用を始めます。投稿本数は契約前の見積もりで確認します。</p>
                     </div>
@@ -862,7 +863,7 @@
                         <div class="w-0.5 h-full bg-gradient-to-b from-red-brand/30 to-transparent mt-3"></div>
                     </div>
                     <div class="pb-12">
-                        <span class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3">STEP 04</span>
+                        <span class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3 rd-label rd-label-small">STEP 04</span>
                         <h3 class="font-bold text-xl text-tech-blue mb-2">コメント対応</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">投稿後のコメントや問い合わせへの中国語での一次対応は、共通の月額SNSプランに含まれる範囲で行います。件数の上限は<a href="/pricing" class="text-red-brand underline">料金ページ</a>で確認できます。</p>
                     </div>
@@ -872,7 +873,7 @@
                         <div class="w-12 h-12 bg-red-brand rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0 shadow-lg shadow-red-brand/20">5</div>
                     </div>
                     <div>
-                        <span class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3">STEP 05</span>
+                        <span class="inline-block bg-red-brand/10 text-red-brand text-xs font-bold px-4 py-1 rounded-full tracking-widest mb-3 rd-label rd-label-small">STEP 05</span>
                         <h3 class="font-bold text-xl text-tech-blue mb-2">月次レポート</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">エンゲージメントの分析をもとに、翌月の投稿内容を見直します。確認できる指標は次の見出しにまとめています。</p>
                     </div>
@@ -884,7 +885,7 @@
     <section class="py-16 md:py-20 bg-warm-gray" id="report-metrics">
         <div class="max-w-5xl mx-auto px-8">
             <div class="text-center mb-10" data-aos="fade-up">
-                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4">Reporting</p>
+                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Reporting</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">運用レポートで確認できる指標</h2>
                 <p class="text-slate-500 text-sm max-w-2xl mx-auto leading-relaxed">数値の目標や保証値は、このページでは定めていません。アカウントの反応と、来店・問い合わせの変化を分けて確認します。</p>
             </div>
@@ -925,7 +926,7 @@
     <section class="py-16 md:py-20 bg-white" id="scope">
         <div class="max-w-6xl mx-auto px-8">
             <div class="text-center mb-10" data-aos="fade-up">
-                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4">Scope</p>
+                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Scope</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">依頼ページと解説記事の使い分け</h2>
                 <p class="text-slate-500 text-sm max-w-2xl mx-auto">調べものは解説記事、代行や開発の依頼はこのページです。プラットフォーム別の新しい価格表は載せていません。</p>
             </div>
@@ -963,7 +964,7 @@
     <section class="py-16 md:py-20 bg-warm-gray" id="faq">
         <div class="max-w-3xl mx-auto px-8">
             <div class="text-center mb-10" data-aos="fade-up">
-                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4">FAQ</p>
+                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">FAQ</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue">よくある質問</h2>
             </div>
             <div class="space-y-0" data-aos="fade-up" data-aos-delay="100">
@@ -1052,55 +1053,55 @@
     <section class="py-16 md:py-20 bg-warm-gray">
         <div class="max-w-6xl mx-auto px-8">
             <div class="text-center mb-12" data-aos="fade-up">
-                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4">Related Articles</p>
+                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Related Articles</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">関連ブログ記事</h2>
             </div>
             <div class="grid md:grid-cols-3 gap-6" data-aos="fade-up" data-aos-delay="100">
-                <a href="/blog/xiaohongshu-guide-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300">
+                <a href="/blog/xiaohongshu-guide-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300 rd-hover-group">
                     <div class="h-40 overflow-hidden bg-slate-100">
-                        <img src="assets/images/blog-xiaohongshu-guide.jpg" alt="小紅書とは" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/images/red-marketing.webp'" loading="lazy" decoding="async" width="1200" height="669">
+                        <img src="assets/images/blog-xiaohongshu-guide.jpg" alt="小紅書とは" class="w-full h-full object-cover transition-transform duration-500" onerror="this.src='/assets/images/red-marketing.webp'" loading="lazy" decoding="async" width="1200" height="669">
                     </div>
                     <div class="p-5">
-                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider">小紅書運用</span>
+                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">小紅書運用</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-red-brand transition">小紅書（RED）とは？日本企業がマーケティングに活用すべき理由</h3>
                         <p class="text-xs text-slate-500">2026.04.12</p>
                     </div>
                 </a>
-                <a href="/blog/red-marketing-trends-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300">
+                <a href="/blog/red-marketing-trends-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300 rd-hover-group">
                     <div class="h-40 overflow-hidden bg-slate-100">
-                        <img src="assets/images/blog-red-trends-2026.jpg" alt="小紅書マーケティングトレンド" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/images/hero-data.jpg'" loading="lazy" decoding="async" width="1200" height="669">
+                        <img src="assets/images/blog-red-trends-2026.jpg" alt="小紅書マーケティングトレンド" class="w-full h-full object-cover transition-transform duration-500" onerror="this.src='/assets/images/hero-data.jpg'" loading="lazy" decoding="async" width="1200" height="669">
                     </div>
                     <div class="p-5">
-                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider">小紅書運用</span>
+                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">小紅書運用</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-red-brand transition">小紅書マーケティング2026年最新トレンド：日本企業が知るべき5つのポイント</h3>
                         <p class="text-xs text-slate-500">2026.03.05</p>
                     </div>
                 </a>
-                <a href="/blog/kol-koc-guide" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300">
+                <a href="/blog/kol-koc-guide" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300 rd-hover-group">
                     <div class="h-40 overflow-hidden bg-slate-100">
-                        <img src="assets/images/blog-kol-koc-1.jpg" alt="KOL KOC とは" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/images/case-restaurant.jpg'" loading="lazy" decoding="async" width="1200" height="669">
+                        <img src="assets/images/blog-kol-koc-1.jpg" alt="KOL KOC とは" class="w-full h-full object-cover transition-transform duration-500" onerror="this.src='/assets/images/case-restaurant.jpg'" loading="lazy" decoding="async" width="1200" height="669">
                     </div>
                     <div class="p-5">
-                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider">マーケティング</span>
+                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">マーケティング</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-red-brand transition">KOLとは？KOCとの違い・起用メリットから費用相場まで徹底解説</h3>
                         <p class="text-xs text-slate-500">2026.04.03</p>
                     </div>
                 </a>
                 <a href="/blog/red-account-basics" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300">
                     <div class="p-5">
-                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider">小紅書運用</span>
+                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">小紅書運用</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-red-brand transition">小紅書アカウント運用の基本</h3>
                     </div>
                 </a>
                 <a href="/blog/xiaohongshu-hotel-marketing-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300">
                     <div class="p-5">
-                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider">ホテル</span>
+                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">ホテル</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-red-brand transition">小紅書でホテル集客【2026年版】</h3>
                     </div>
                 </a>
                 <a href="/blog/china-sns-agency-selection-guide" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300">
                     <div class="p-5">
-                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider">運用代行</span>
+                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">運用代行</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-red-brand transition">中国SNS運用代行の選び方</h3>
                     </div>
                 </a>
@@ -1118,7 +1119,7 @@
     <section class="py-16 md:py-20 bg-white">
         <div class="max-w-6xl mx-auto px-8">
             <div class="text-center mb-12" data-aos="fade-up">
-                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4">Other Services</p>
+                <p class="text-red-brand text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Other Services</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">あわせて活用できるサービス</h2>
                 <p class="text-slate-500 text-sm max-w-xl mx-auto">小紅書と組み合わせることで、インバウンド集客の効果をさらに高めます。</p>
             </div>
@@ -1175,18 +1176,18 @@
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="200">
                 <a href="/contact"
-                    class="px-10 py-4 bg-white text-red-brand text-sm font-bold tracking-widest rounded-full hover:bg-white/90 transition-all shadow-lg inline-flex items-center justify-center gap-2">
+                    class="px-10 py-4 bg-white text-red-brand text-sm font-bold tracking-widest rounded-full hover:bg-white/90 transition-all shadow-lg inline-flex items-center justify-center gap-2 rd-label">
                     無料相談を予約
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                     </svg>
                 </a>
                 <a href="/pricing"
-                    class="px-10 py-4 border-2 border-white/40 text-white text-sm font-bold tracking-widest rounded-full hover:bg-white/10 transition-all inline-flex items-center justify-center gap-2">
+                    class="px-10 py-4 border-2 border-white/40 text-white text-sm font-bold tracking-widest rounded-full hover:bg-white/10 transition-all inline-flex items-center justify-center gap-2 rd-label">
                     料金プランを見る
                 </a>
                 <a href="/download"
-                    class="px-10 py-4 border-2 border-white/40 text-white text-sm font-bold tracking-widest rounded-full hover:bg-white/10 transition-all inline-flex items-center justify-center gap-2">
+                    class="px-10 py-4 border-2 border-white/40 text-white text-sm font-bold tracking-widest rounded-full hover:bg-white/10 transition-all inline-flex items-center justify-center gap-2 rd-label">
                     無料資料をダウンロード（PDF）
                 </a>
             </div>
@@ -1206,7 +1207,7 @@
                     <p class="text-white/60 text-xs leading-relaxed">テクノロジーとマーケティングで、<br>ビジネスの境界を越える。</p>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">サービス</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">サービス</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/dianping" class="hover:text-coral transition">大衆点評(Dianping)集客</a></li>
                         <li><a href="/red" class="hover:text-coral transition">小紅書(RED)マーケティング</a></li>
@@ -1219,7 +1220,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">会社情報</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">会社情報</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/company" class="hover:text-coral transition">会社概要</a></li>
                         <li><a href="/cases" class="hover:text-coral transition">導入事例</a></li>
@@ -1230,7 +1231,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">リソース</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">リソース</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/download" class="hover:text-coral transition">お役立ち資料ダウンロード</a></li>
                         <li><a href="/faq" class="hover:text-coral transition">よくある質問(FAQ)</a></li>
@@ -1252,7 +1253,7 @@
     </script>
     <script defer src="assets/js/main.js?v=55c03e63"></script>
 <script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
-    <script defer src="/assets/js/ux.js?v=c4bd1ec7"></script>
+    <script defer src="/assets/js/ux.js?v=8277b239"></script>
 </body>
 
 </html>

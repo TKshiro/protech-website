@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-rd-page="en/cases">
 
 <head>
 
@@ -138,6 +138,7 @@
 }
     </script>
     <link rel="stylesheet" href="/assets/css/ux.css?v=5bb79c95">
+<link rel="stylesheet" href="/assets/css/redesign.css?v=611eb2d0">
 </head>
 
 <body class="bg-white text-slate-900">
@@ -145,9 +146,9 @@
                     <a href="#main-content" class="skip-link">Skip to main content</a>
         <!-- NAV -->
     <nav class="fixed w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center rd-nav-inner">
             <a href="/en" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
-            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
+            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600 rd-nav-row rd-label">
                 <a href="/en" class="nav-link ">Home</a>
 
                 <div class="relative group">
@@ -175,11 +176,11 @@
                 <a href="/en/company" class="nav-link ">About Us</a>
                 <a href="/en/cases" class="nav-link text-coral">Case Studies</a>
                 <a href="/en/blog" class="nav-link ">Blog</a>
-                <a href="/en/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">Contact</a>
+                <a href="/en/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold rd-label rd-label-small rd-button">Contact</a>
                 
                 <div class="relative group ml-4">
-                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest">
-                        🌐 EN
+                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest rd-label rd-label-small">
+                        <svg class="rd-globe" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg> EN
                     </button>
                     <div class="absolute right-0 top-full mt-2 w-28 bg-white border border-gray-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 py-1">
                         <a href="/cases" class="block px-4 py-2 text-xs font-bold text-gray-700 hover:bg-slate-50 transition">日本語</a>
@@ -188,7 +189,7 @@
                     </div>
                 </div>
             </div>
-            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="Open menu">
+            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative hamburger rd-menu-btn" type="button" aria-label="Open menu">
                 <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <line id="line1" x1="4" y1="6" x2="20" y2="6"></line>
                     <line id="line2" x1="4" y1="12" x2="20" y2="12"></line>
@@ -227,13 +228,13 @@
 
     <main id="main-content" class="max-w-6xl mx-auto px-8 pt-40 md:pt-48 pb-20">
         <header class="mb-16 border-b border-gray-100 pb-16" data-aos="fade-up">
-            <p class="text-tech-blue text-xs font-bold tracking-[0.3em] uppercase mb-4">Case Studies</p>
-            <h1 class="text-4xl md:text-5xl font-bold serif text-tech-blue mb-6 uppercase tracking-widest">CASE STUDIES</h1>
-            <p class="text-slate-500 text-xs tracking-[0.2em] font-light">Real results from companies that succeeded with Xiaohongshu marketing</p>
+            <p class="text-tech-blue text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Case Studies</p>
+            <h1 class="text-4xl md:text-5xl font-bold serif text-tech-blue mb-6 uppercase tracking-widest rd-label">CASE STUDIES</h1>
+            <p class="text-slate-500 text-xs tracking-[0.2em] font-light rd-label rd-label-small">Real results from companies that succeeded with Xiaohongshu marketing</p>
         </header>
 
         <div id="filter-controls" role="tablist" aria-label="Categories"
-            class="flex gap-10 text-xs tracking-[0.2em] uppercase mb-12 border-b border-gray-100 pb-4"
+            class="flex gap-10 text-xs tracking-[0.2em] uppercase mb-12 border-b border-gray-100 pb-4 rd-label rd-label-small"
             data-aos="fade-up">
             <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-btn active">All</button>
             <button type="button" role="tab" aria-selected="false" data-filter="restaurant" class="filter-btn">F&B</button>
@@ -254,9 +255,9 @@
                 </div>
                 <div class="p-6">
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded uppercase tracking-wider">F&B</span>
-                        <span class="text-xs font-bold bg-emerald-50 text-emerald-600 px-2 py-1 rounded uppercase tracking-wider">SNS Strategy</span>
-                        <span class="text-xs font-bold bg-purple-50 text-purple-600 px-2 py-1 rounded uppercase tracking-wider">Influencer</span>
+                        <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">F&B</span>
+                        <span class="text-xs font-bold bg-emerald-50 text-emerald-600 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">SNS Strategy</span>
+                        <span class="text-xs font-bold bg-purple-50 text-purple-600 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Influencer</span>
                     </div>
                     <h2 class="font-bold text-lg text-tech-blue mb-3 leading-snug">Fully booked from month one in Japan. Attracting Chinese tourists via Xiaohongshu</h2>
                     <div class="text-sm text-gray-500 mb-4">
@@ -282,9 +283,9 @@
                 </div>
                 <div class="p-6">
                     <div class="flex flex-wrap gap-2 mb-4"><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
-                        <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded uppercase tracking-wider">Beauty</span>
-                        <span class="text-xs font-bold bg-emerald-50 text-emerald-600 px-2 py-1 rounded uppercase tracking-wider">Cross-border EC</span>
-                        <span class="text-xs font-bold bg-purple-50 text-purple-600 px-2 py-1 rounded uppercase tracking-wider">KOC Campaign</span>
+                        <span class="text-xs font-bold bg-pink-50 text-pink-600 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Beauty</span>
+                        <span class="text-xs font-bold bg-emerald-50 text-emerald-600 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Cross-border EC</span>
+                        <span class="text-xs font-bold bg-purple-50 text-purple-600 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">KOC Campaign</span>
                     </div>
                     <h2 class="font-bold text-lg text-tech-blue mb-3 leading-snug">KOC strategy × cross-border EC: 30K Xiaohongshu followers, 300% revenue increase</h2>
                     <div class="text-sm text-gray-500 mb-4">
@@ -309,9 +310,9 @@
                 </div>
                 <div class="p-6">
                     <div class="flex flex-wrap gap-2 mb-4"><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
-                        <span class="text-xs font-bold bg-teal-50 text-teal-600 px-2 py-1 rounded uppercase tracking-wider">Tourism</span>
-                        <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded uppercase tracking-wider">Inbound</span>
-                        <span class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded uppercase tracking-wider">Dianping</span>
+                        <span class="text-xs font-bold bg-teal-50 text-teal-600 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Tourism</span>
+                        <span class="text-xs font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Inbound</span>
+                        <span class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Dianping</span>
                     </div>
                     <h2 class="font-bold text-lg text-tech-blue mb-3 leading-snug">A regional hot spring ryokan achieved 160% YoY Chinese tourist bookings via Dianping × Xiaohongshu</h2>
                     <div class="text-sm text-gray-500 mb-4">
@@ -335,9 +336,9 @@
                 </div>
                 <div class="p-6">
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="text-xs font-bold bg-indigo-50 text-indigo-600 px-2 py-1 rounded uppercase tracking-wider">Retail</span>
-                        <span class="text-xs font-bold bg-emerald-50 text-emerald-600 px-2 py-1 rounded uppercase tracking-wider">SNS Strategy</span>
-                        <span class="text-xs font-bold bg-orange-50 text-orange-600 px-2 py-1 rounded uppercase tracking-wider">Data Analytics</span>
+                        <span class="text-xs font-bold bg-indigo-50 text-indigo-600 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Retail</span>
+                        <span class="text-xs font-bold bg-emerald-50 text-emerald-600 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">SNS Strategy</span>
+                        <span class="text-xs font-bold bg-orange-50 text-orange-600 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Data Analytics</span>
                     </div>
                     <h2 class="font-bold text-lg text-tech-blue mb-3 leading-snug">Cross-SNS strategy with Douyin × Xiaohongshu expanded brand awareness in China</h2>
                     <div class="text-sm text-gray-500 mb-4">
@@ -357,7 +358,7 @@
         <div class="mt-16 text-center" data-aos="fade-up">
             <p class="text-gray-500 mb-6">Ready to grow your business with Xiaohongshu & Dianping?</p>
             <a href="/en/contact"
-                class="inline-block btn-coral px-10 py-4 text-sm tracking-widest rounded-full font-bold shadow-lg hover:shadow-xl transition-all">
+                class="inline-block btn-coral px-10 py-4 text-sm tracking-widest rounded-full font-bold shadow-lg hover:shadow-xl transition-all rd-label rd-button">
                 Request Free Consultation
             </a>
         </div>
@@ -368,7 +369,7 @@
         <div class="max-w-6xl mx-auto">
             <div class="flex items-end justify-between mb-12" data-aos="fade-up">
                 <div>
-                    <span class="text-coral font-bold text-xs tracking-[0.3em] uppercase mb-2 block">Related Articles</span>
+                    <span class="text-coral font-bold text-xs tracking-[0.3em] uppercase mb-2 block rd-label rd-label-small">Related Articles</span>
                     <h2 class="text-2xl font-bold serif text-tech-blue">Blog Posts Related to Success Stories</h2>
                 </div>
                 <a href="/en/blog" class="text-coral text-xs font-bold tracking-wider hover:underline inline-flex items-center gap-1">
@@ -377,32 +378,32 @@
                 </a>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <a href="/blog/inbound-xiaohongshu-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 duration-300" data-aos="fade-up" data-aos-delay="0">
+                <a href="/blog/inbound-xiaohongshu-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 duration-300 rd-hover-group" data-aos="fade-up" data-aos-delay="0">
                     <div class="h-44 overflow-hidden bg-slate-100">
-                        <img src="/assets/images/xiaohongshu-restaurant-inbound.jpg" alt="How to Attract Customers to Restaurants via Xiaohongshu – 2026 Practical Guide" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/images/case-restaurant.jpg'" loading="lazy" decoding="async">
+                        <img src="/assets/images/xiaohongshu-restaurant-inbound.jpg" alt="How to Attract Customers to Restaurants via Xiaohongshu – 2026 Practical Guide" class="w-full h-full object-cover transition-transform duration-500" onerror="this.src='/assets/images/case-restaurant.jpg'" loading="lazy" decoding="async">
                     </div>
                     <div class="p-6">
-                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider">Xiaohongshu</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
+                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Xiaohongshu</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-coral transition">How to Attract Customers to Restaurants via Xiaohongshu – 2026 Practical Guide</h3>
                         <p class="text-xs text-slate-500">2026.03.20</p>
                     </div>
                 </a>
-                <a href="/blog/kol-koc-guide" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 duration-300" data-aos="fade-up" data-aos-delay="100">
+                <a href="/blog/kol-koc-guide" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 duration-300 rd-hover-group" data-aos="fade-up" data-aos-delay="100">
                     <div class="h-44 overflow-hidden bg-slate-100">
-                        <img src="/assets/images/blog-kol-koc-1.jpg" alt="What is KOL? Differences from KOC, Benefits, and Cost Breakdown" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/images/case-restaurant.jpg'" loading="lazy" decoding="async">
+                        <img src="/assets/images/blog-kol-koc-1.jpg" alt="What is KOL? Differences from KOC, Benefits, and Cost Breakdown" class="w-full h-full object-cover transition-transform duration-500" onerror="this.src='/assets/images/case-restaurant.jpg'" loading="lazy" decoding="async">
                     </div>
                     <div class="p-6">
-                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider">Marketing</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
+                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Marketing</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-coral transition">What is KOL? Differences from KOC, Benefits, and Cost Breakdown</h3>
                         <p class="text-xs text-slate-500">2026.04.03</p>
                     </div>
                 </a>
-                <a href="/blog/cross-border-ec-success-cases" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 duration-300" data-aos="fade-up" data-aos-delay="200">
+                <a href="/blog/cross-border-ec-success-cases" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 duration-300 rd-hover-group" data-aos="fade-up" data-aos-delay="200">
                     <div class="h-44 overflow-hidden bg-slate-100">
-                        <img src="/assets/images/blog-cross-border-7.jpg" alt="Key Points for Cross-border EC Success: Japanese Case Studies & Payment/Logistics Methods" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/images/case-restaurant.jpg'" loading="lazy" decoding="async">
+                        <img src="/assets/images/blog-cross-border-7.jpg" alt="Key Points for Cross-border EC Success: Japanese Case Studies & Payment/Logistics Methods" class="w-full h-full object-cover transition-transform duration-500" onerror="this.src='/assets/images/case-restaurant.jpg'" loading="lazy" decoding="async">
                     </div>
                     <div class="p-6">
-                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider">Cross-border EC</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
+                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Cross-border EC</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-coral transition">Key Points for Cross-border EC Success: Japanese Case Studies & Payment/Logistics Methods</h3>
                         <p class="text-xs text-slate-500">2026.04.08</p>
                     </div>
@@ -420,7 +421,7 @@
                     <p class="text-white/60 text-xs leading-relaxed">Crossing business boundaries<br>with technology and marketing.</p>
                 </div>
                 <div>
-                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Services</h4>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Services</h4>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/dianping" class="hover:text-coral transition">Dianping Store Attraction <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
                         <li><a href="/red" class="hover:text-coral transition">RED (Xiaohongshu) Marketing <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
@@ -433,7 +434,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Company</h4>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Company</h4>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/en/company" class="hover:text-coral transition">About Us</a></li>
                         <li><a href="/en/cases" class="hover:text-coral transition">Case Studies</a></li>
@@ -444,7 +445,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Resources</h4>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Resources</h4>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/download" class="hover:text-coral transition">Resource Downloads <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
                         <li><a href="/faq" class="hover:text-coral transition">FAQ <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
@@ -488,7 +489,7 @@
 
     <script defer src="/assets/js/main.js?v=55c03e63"></script>
 <script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
-    <script defer src="/assets/js/ux.js?v=c4bd1ec7"></script>
+    <script defer src="/assets/js/ux.js?v=8277b239"></script>
 </body>
 
 </html>

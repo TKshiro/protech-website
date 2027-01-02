@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-rd-page="inbound-ai/2026-04-report">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -29,7 +29,7 @@ body{font-family:"Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;sc
 .hamburger.active #line3{transform:translateY(-7px) rotate(-45deg)}
 .report-card{background:#fff;border-radius:1rem;box-shadow:0 4px 6px -1px rgba(0,0,0,.05),0 2px 4px -1px rgba(0,0,0,.03);padding:2rem;margin-bottom:2rem}
 .data-value{font-size:2.5rem;font-weight:900;color:var(--tech-blue);line-height:1}
-.data-label{font-size:0.875rem;color:#64748B;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem}
+.data-label{font-size:0.875rem;color:#64748B;font-weight:700;text-transform: none;letter-spacing:0.05em;margin-bottom:0.5rem}
 .trend-up{color:#10B981;font-weight:700;font-size:0.875rem}
 .trend-down{color:#EF4444;font-weight:700;font-size:0.875rem}
 h2.section-title{font-size:1.5rem;font-weight:800;color:var(--tech-blue);border-left:4px solid var(--coral);padding-left:1rem;margin-bottom:1.5rem}
@@ -38,7 +38,7 @@ h2.section-title{font-size:1.5rem;font-weight:800;color:var(--tech-blue);border-
 .nav-dropdown{position:relative}
 .nav-dropdown-menu{display:none;position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid #f1f5f9;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.10);min-width:180px;padding:8px 0;z-index:100}
 .nav-dropdown:hover .nav-dropdown-menu{display:block}
-.nav-dropdown-menu a{display:block;padding:10px 20px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#334155;white-space:nowrap;transition:color .2s,background .2s}
+.nav-dropdown-menu a{display:block;padding:10px 20px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform: none;color:#334155;white-space:nowrap;transition:color .2s,background .2s}
 .nav-dropdown-menu a:hover{color:var(--coral);background:#fff5f6}
 .nav-dropdown-menu a.active-sub{color:var(--coral)}
 </style>
@@ -103,13 +103,14 @@ h2.section-title{font-size:1.5rem;font-weight:800;color:var(--tech-blue);border-
 }
 </script>
     <link rel="stylesheet" href="/assets/css/ux.css?v=5bb79c95">
+<link rel="stylesheet" href="/assets/css/redesign.css?v=611eb2d0">
 </head>
 <body class="text-slate-900">
                                     <!-- NAV -->
     <nav class="fixed w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center rd-nav-inner">
             <a href="/" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
-            <div class="ja-nav-row hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
+            <div class="ja-nav-row hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600 rd-nav-row rd-label">
                 <a href="/" class="nav-link ">トップ</a>
 
                 <div class="relative group">
@@ -139,9 +140,9 @@ h2.section-title{font-size:1.5rem;font-weight:800;color:var(--tech-blue);border-
                 <a href="/cases" class="nav-link ">導入事例</a>
                 <a href="/blog" class="nav-link ">ブログ</a>
                 <a href="/download" class="nav-download-link nav-link whitespace-nowrap shrink-0">資料ダウンロード</a>
-                <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">お問合せ</a>
+                <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold rd-label rd-label-small rd-button">お問合せ</a>
             </div>
-            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="メニューを開く">
+            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative hamburger rd-menu-btn" type="button" aria-label="メニューを開く">
                 <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <line id="line1" x1="4" y1="6" x2="20" y2="6"></line>
                     <line id="line2" x1="4" y1="12" x2="20" y2="12"></line>
@@ -184,7 +185,7 @@ h2.section-title{font-size:1.5rem;font-weight:800;color:var(--tech-blue);border-
     <header class="pt-24 md:pt-32 pb-12 bg-tech-blue text-white">
         <div class="max-w-5xl mx-auto px-6">
             <div class="flex items-center gap-3 mb-4" data-aos="fade-up">
-                <span class="bg-coral text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">AI Report</span>
+                <span class="bg-coral text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider rd-label rd-label-small">AI Report</span>
                 <span class="text-white/60 text-sm">2026年4月発行</span>
             </div>
             <h1 class="text-3xl md:text-5xl font-black mb-6 leading-tight" data-aos="fade-up" data-aos-delay="100">
@@ -365,7 +366,7 @@ h2.section-title{font-size:1.5rem;font-weight:800;color:var(--tech-blue);border-
                 <p class="text-white/80 mb-8 max-w-2xl mx-auto">
                     PROTECHでは、本レポートのようなマクロデータと、小紅書（RED）などのSNSミクロデータを掛け合わせ、貴社に最適なインバウンドマーケティング戦略をご提案します。
                 </p>
-                <a href="/contact" class="btn-coral px-8 py-4 rounded-full font-bold tracking-widest inline-block hover:scale-105 transition-transform">
+                <a href="/contact" class="btn-coral px-8 py-4 rounded-full font-bold tracking-widest inline-block transition-transform rd-hover rd-label rd-button">
                     無料マーケティング相談はこちら
                 </a>
             </div>
@@ -382,7 +383,7 @@ h2.section-title{font-size:1.5rem;font-weight:800;color:var(--tech-blue);border-
                     <p class="text-white/60 text-xs leading-relaxed">テクノロジーとマーケティングで、<br>ビジネスの境界を越える。</p>
                 </div>
                 <div>
-                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">サービス</h4>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">サービス</h4>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/dianping" class="hover:text-coral transition">大衆点評(Dianping)集客</a></li>
                         <li><a href="/red" class="hover:text-coral transition">小紅書(RED)マーケティング</a></li>
@@ -395,7 +396,7 @@ h2.section-title{font-size:1.5rem;font-weight:800;color:var(--tech-blue);border-
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">会社情報</h4>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">会社情報</h4>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/company" class="hover:text-coral transition">会社概要</a></li>
                         <li><a href="/cases" class="hover:text-coral transition">導入事例</a></li>
@@ -406,7 +407,7 @@ h2.section-title{font-size:1.5rem;font-weight:800;color:var(--tech-blue);border-
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">リソース</h4>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">リソース</h4>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/download" class="hover:text-coral transition">お役立ち資料ダウンロード</a></li>
                         <li><a href="/faq" class="hover:text-coral transition">よくある質問(FAQ)</a></li>
@@ -485,6 +486,6 @@ h2.section-title{font-size:1.5rem;font-weight:800;color:var(--tech-blue);border-
         });
     </script>
 <script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
-    <script defer src="/assets/js/ux.js?v=c4bd1ec7"></script>
+    <script defer src="/assets/js/ux.js?v=8277b239"></script>
 </body>
 </html>

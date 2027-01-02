@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-rd-page="en/cases/huadiao-zuiji-guo">
 <head>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7QYC9JLZ1M"></script>
     <script>
@@ -51,7 +51,7 @@
         .article-body strong { color: var(--tech-blue); font-weight: 700; }
         .article-body a { color: #1d4ed8; text-decoration: underline; }
         .kpi-card { background: linear-gradient(135deg, #fff5f6 0%, #fff 100%); border: 1px solid #fce7ea; border-radius: 1rem; padding: 1.5rem; text-align: center; }
-        .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; letter-spacing: .08em; text-transform: uppercase; }
+        .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; letter-spacing: .08em; text-transform: none; }
     </style>
 <script type="application/ld+json">
 {
@@ -111,25 +111,26 @@
 }
 </script>
     <link rel="stylesheet" href="/assets/css/ux.css?v=5bb79c95">
+<link rel="stylesheet" href="/assets/css/redesign.css?v=611eb2d0">
 </head>
 <body class="bg-white text-slate-900">
 
                 <!-- NAV -->
     <nav class="fixed w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center rd-nav-inner">
             <a href="/en" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
-            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
+            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600 rd-nav-row rd-label">
                 <a href="/en" class="nav-link ">Home</a>
                 <a href="/en/services" class="nav-link ">Services</a>
                 <a href="/en/company" class="nav-link ">About Us</a>
                 <a href="/en/cases" class="nav-link text-coral">Case Studies</a>
                 <a href="/en/blog" class="nav-link ">Blog</a>
-                <a href="/en/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">Contact</a>
+                <a href="/en/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold rd-label rd-label-small rd-button">Contact</a>
             
                 <!-- Language Switcher -->
                 <div class="relative group ml-4">
-                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest">
-                        🌐 EN
+                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest rd-label rd-label-small">
+                        <svg class="rd-globe" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg> EN
                     </button>
                     <div class="absolute right-0 top-full mt-2 w-28 bg-white border border-gray-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 py-1">
                         <a href="/cases/huadiao-zuiji-guo" class="block px-4 py-2 text-xs font-bold text-gray-700 hover:bg-slate-50 transition">日本語</a>
@@ -138,7 +139,7 @@
                     </div>
                 </div>
             </div>
-            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="Open menu">
+            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative hamburger rd-menu-btn" type="button" aria-label="Open menu">
                 <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <line id="line1" x1="4" y1="6" x2="20" y2="6"></line>
                     <line id="line2" x1="4" y1="12" x2="20" y2="12"></line>
@@ -253,13 +254,13 @@
 <section class="py-20 bg-tech-blue px-6 relative overflow-hidden">
     <div class="absolute top-0 left-0 w-96 h-96 bg-coral/10 rounded-full blur-[120px]"></div>
     <div class="max-w-3xl mx-auto text-center relative z-10">
-        <p class="text-coral text-xs font-bold tracking-[0.3em] uppercase mb-4">Contact</p>
+        <p class="text-coral text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Contact</p>
         <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Planning Xiaohongshu or Dianping work for a restaurant?</h2>
         <p class="text-white/50 text-sm mb-10 leading-relaxed">Start with the contact form, or read the other case studies first.</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/en/contact" class="btn-coral px-10 py-4 rounded-full text-sm font-bold tracking-widest inline-block">Request Free Consultation</a>
-            <a href="/en/services" class="px-10 py-4 rounded-full text-sm font-bold tracking-widest border border-white/20 text-white hover:bg-white/10 transition inline-block">View Services</a>
-            <a href="/en/cases" class="px-10 py-4 rounded-full text-sm font-bold tracking-widest border border-white/20 text-white hover:bg-white/10 transition inline-block">View Other Cases</a>
+            <a href="/en/contact" class="btn-coral px-10 py-4 rounded-full text-sm font-bold tracking-widest inline-block rd-label rd-button">Request Free Consultation</a>
+            <a href="/en/services" class="px-10 py-4 rounded-full text-sm font-bold tracking-widest border border-white/20 text-white hover:bg-white/10 transition inline-block rd-label">View Services</a>
+            <a href="/en/cases" class="px-10 py-4 rounded-full text-sm font-bold tracking-widest border border-white/20 text-white hover:bg-white/10 transition inline-block rd-label">View Other Cases</a>
         </div>
     </div>
 </section>
@@ -279,6 +280,6 @@
 </script>
 <script defer src="/assets/js/main.js?v=55c03e63"></script>
 <script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
-    <script defer src="/assets/js/ux.js?v=c4bd1ec7"></script>
+    <script defer src="/assets/js/ux.js?v=8277b239"></script>
 </body>
 </html>
