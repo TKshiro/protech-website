@@ -183,7 +183,8 @@
       button.type = "button";
       button.className = "whitespace-nowrap shrink-0 flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest";
       button.setAttribute("aria-haspopup", "true");
-      button.textContent = "🌐 " + plan.mark;
+      button.innerHTML = '<svg class="rd-globe" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
+      button.appendChild(document.createTextNode(" " + plan.mark));
       var panel = document.createElement("div");
       panel.className = "absolute right-0 top-full mt-2 w-28 bg-white border border-gray-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 py-1";
       plan.desktop.forEach(function (item) {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-rd-page="travel/itinerary/onsen-ryokan-booking/index">
 <head>
     <!-- Google tag (gtag.js) -->
     <script async defer src="https://www.googletagmanager.com/gtag/js?id=G-7QYC9JLZ1M"></script>
@@ -38,13 +38,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"日本定制旅行","item":"https://pro-tech.jp/travel"},{"@type":"ListItem","position":2,"name":"实用指南","item":"https://pro-tech.jp/travel/itinerary"},{"@type":"ListItem","position":3,"name":"日本温泉旅馆预订避坑指南：房型、餐食、私汤和交通怎么选","item":"https://pro-tech.jp/travel/itinerary/onsen-ryokan-booking"}]}</script>
     <link rel="stylesheet" href="/assets/css/ux.css?v=5bb79c95">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"温泉旅馆需要提前多久订？","acceptedAnswer":{"@type":"Answer","text":"热门季节、周末、樱花季、红叶季和节假日建议尽早确认。"}},{"@type":"Question","name":"带小孩可以住温泉旅馆吗？","acceptedAnswer":{"@type":"Answer","text":"可以，但不是每家都适合儿童。要确认儿童年龄限制、儿童餐、床铺和浴场规则。"}},{"@type":"Question","name":"温泉旅馆适合只住一晚吗？","acceptedAnswer":{"@type":"Answer","text":"适合。很多用户会安排城市行程中间插入一晚温泉，用来休息和提升体验。"}}]}</script>
+<link rel="stylesheet" href="/assets/css/redesign.css?v=611eb2d0">
 </head>
 <body class="travel-page">
     <!-- NAV -->
     <nav class="fixed w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center rd-nav-inner">
             <a href="/cn" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
-            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
+            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600 rd-nav-row rd-label">
                 <a href="/cn" class="nav-link ">首页</a>
 
                 <div class="relative group">
@@ -73,12 +74,12 @@
                 <a href="/cn/company" class="nav-link ">公司概要</a>
                 <a href="/cn/cases" class="nav-link ">客户案例</a>
                 <a href="/cn/blog" class="nav-link ">博客文章</a>
-                <a href="/cn/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">联系我们</a>
+                <a href="/cn/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold rd-label rd-label-small rd-button">联系我们</a>
                 
                 <!-- Language Switcher -->
                 <div class="relative group ml-4">
-                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest">
-                        🌐 简
+                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest rd-label rd-label-small">
+                        <svg class="rd-globe" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg> 简
                     </button>
                     <div class="absolute right-0 top-full mt-2 w-28 bg-white border border-gray-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 py-1">
                         <a href="/travel/itinerary/onsen-ryokan-booking" class="block px-4 py-2 text-xs font-bold text-gray-700 hover:bg-slate-50 transition">简体中文</a>
@@ -88,7 +89,7 @@
                     </div>
                 </div>
             </div>
-            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="打开菜单">
+            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative hamburger rd-menu-btn" type="button" aria-label="打开菜单">
                 <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <line id="line1" x1="4" y1="6" x2="20" y2="6"></line>
                     <line id="line2" x1="4" y1="12" x2="20" y2="12"></line>
@@ -171,7 +172,7 @@
             <h3>温泉旅馆适合只住一晚吗？</h3>
             <p>适合。很多用户会安排城市行程中间插入一晚温泉，用来休息和提升体验。</p>
             <div class="travel-callout"><strong>准备咨询时可以直接发给我们：</strong>出行日期、人数、酒店位置、预算、想去的点、是否有老人或小孩同行。</div>
-            <p><a class="travel-btn" href="/travel?source=onsen-ryokan-booking#inquiry">咨询温泉旅馆安排</a></p>
+            <p><a class="travel-btn rd-button" href="/travel?source=onsen-ryokan-booking#inquiry">咨询温泉旅馆安排</a></p>
         </main>
     </article>
     <!-- FOOTER -->
@@ -183,7 +184,7 @@
                     <p class="text-white/60 text-xs leading-relaxed">用技术与营销，<br>跨越商业边界。</p>
                 </div>
                 <div>
-                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">服务介绍</h4>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">服务介绍</h4>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/dianping" class="hover:text-coral transition">大众点评集客代运营</a></li>
                         <li><a href="/red" class="hover:text-coral transition">小红书营销代运营</a></li>
@@ -196,7 +197,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">公司信息</h4>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">公司信息</h4>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/cn/company" class="hover:text-coral transition">公司概要</a></li>
                         <li><a href="/cn/cases" class="hover:text-coral transition">客户案例</a></li>
@@ -207,7 +208,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">实用资源</h4>
+                    <h4 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">实用资源</h4>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/download" class="hover:text-coral transition">资料下载</a></li>
                         <li><a href="/faq" class="hover:text-coral transition">常见问题(FAQ)</a></li>
@@ -223,6 +224,6 @@
     </footer>
     <script defer src="/assets/js/main.js?v=55c03e63"></script>
 <script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
-    <script defer src="/assets/js/ux.js?v=c4bd1ec7"></script>
+    <script defer src="/assets/js/ux.js?v=8277b239"></script>
 </body>
 </html>

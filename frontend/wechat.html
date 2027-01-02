@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-rd-page="wechat">
 
 <head>
     <!-- Google tag (gtag.js) -->
@@ -197,14 +197,15 @@
 }
     </script>
     <link rel="stylesheet" href="/assets/css/ux.css?v=5bb79c95">
+<link rel="stylesheet" href="/assets/css/redesign.css?v=611eb2d0">
 </head>
 
 <body class="bg-white text-slate-900">
     <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
     <nav class="fixed w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center rd-nav-inner">
             <a href="/" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
-            <div class="ja-nav-row hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
+            <div class="ja-nav-row hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600 rd-nav-row rd-label">
                 <a href="/" class="nav-link">トップ</a>
                 <div class="relative group">
                     <a href="/services" class="nav-link text-coral flex items-center gap-1">サービス
@@ -232,9 +233,9 @@
                 <a href="/cases" class="nav-link">導入事例</a>
                 <a href="/blog" class="nav-link">ブログ</a>
                 <a href="/download" class="nav-download-link nav-link whitespace-nowrap shrink-0">資料ダウンロード</a>
-                <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">お問合せ</a>
+                <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold rd-label rd-label-small rd-button">お問合せ</a>
             </div>
-            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" aria-expanded="false" aria-controls="mobile-menu" type="button" aria-label="メニューを開く">
+            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative hamburger rd-menu-btn" aria-expanded="false" aria-controls="mobile-menu" type="button" aria-label="メニューを開く">
                 <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <line id="line1" x1="4" y1="6" x2="20" y2="6"></line>
                     <line id="line2" x1="4" y1="12" x2="20" y2="12"></line>
@@ -278,14 +279,14 @@
             </nav>
             <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16">
                 <div class="md:w-1/2">
-                    <p class="inline-flex items-center gap-3 bg-white border border-green-200 rounded-full px-5 py-2 mb-8 text-xs font-bold tracking-[0.2em] uppercase text-green-700">WeChat公式アカウント 運用代行</p>
+                    <p class="inline-flex items-center gap-3 bg-white border border-green-200 rounded-full px-5 py-2 mb-8 text-xs font-bold tracking-[0.2em] uppercase text-green-700 rd-label rd-label-small">WeChat公式アカウント 運用代行</p>
                     <h1 class="text-4xl md:text-5xl font-black mb-6 leading-tight tracking-tight text-[#001A33]">WeChat（ウィーチャット）運用代行</h1>
                     <p class="text-slate-600 text-sm md:text-base max-w-lg mb-8 leading-relaxed">
                         PROTECHのWeChat代行サービスでは、WeChat（微信）公式アカウントの開設・認証支援、中国語コンテンツの企画・配信、広告とモーメンツ、ミニプログラム連携、効果測定までを日本語の窓口で支援します。導入前の整理は<a href="/blog/wechat-marketing-guide-2026" class="text-green-700 underline">活用ガイド</a>へ。来店前の店舗比較が必要な場合は<a href="/dianping" class="text-green-700 underline">大衆点評による来店前の集客支援</a>も組み合わせられます。
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="/contact" class="btn-wechat px-8 py-4 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center">運用について相談する</a>
-                        <a href="#scope" class="px-8 py-4 border-2 border-green-200 text-green-700 text-xs font-bold tracking-widest rounded-full hover:bg-green-50 transition-all inline-flex items-center justify-center">対応範囲を見る</a>
+                        <a href="/contact" class="btn-wechat px-8 py-4 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center rd-label rd-label-small rd-button">運用について相談する</a>
+                        <a href="#scope" class="px-8 py-4 border-2 border-green-200 text-green-700 text-xs font-bold tracking-widest rounded-full hover:bg-green-50 transition-all inline-flex items-center justify-center rd-label rd-label-small">対応範囲を見る</a>
                     </div>
                 </div>
                 <div class="md:w-1/2">
@@ -301,7 +302,7 @@
     <section class="py-16 md:py-20 bg-white" id="summary">
         <div class="max-w-5xl mx-auto px-6 md:px-8">
             <div class="text-center mb-10" data-aos="fade-up">
-                <p class="text-green-700 text-xs font-bold tracking-[0.2em] uppercase mb-4">Service Summary</p>
+                <p class="text-green-700 text-xs font-bold tracking-[0.2em] uppercase mb-4 rd-label rd-label-small">Service Summary</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">WeChat運用代行の要点</h2>
                 <p class="text-slate-500 text-sm max-w-2xl mx-auto leading-relaxed">PROTECH株式会社が、日本企業向けに提供するWeChat運用代行・公式アカウント運用の対象、依頼範囲、進め方です。</p>
             </div>
@@ -320,8 +321,8 @@
                 </div>
             </div>
             <div class="flex flex-col sm:flex-row gap-3 justify-center mt-8">
-                <a href="/contact" class="btn-wechat px-8 py-3 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center">運用について相談する</a>
-                <a href="/download" class="px-8 py-3 border-2 border-green-200 text-green-700 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center hover:bg-green-50">無料資料をダウンロード</a>
+                <a href="/contact" class="btn-wechat px-8 py-3 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center rd-label rd-label-small rd-button">運用について相談する</a>
+                <a href="/download" class="px-8 py-3 border-2 border-green-200 text-green-700 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center hover:bg-green-50 rd-label rd-label-small">無料資料をダウンロード</a>
             </div>
             <p class="text-center text-xs text-slate-500 mt-6">関連ページ: <a href="/services" class="text-green-700 underline">サービス一覧</a> ／ <a href="/cases" class="text-green-700 underline">導入事例</a> ／ 業者比較は<a href="/blog/wechat-agency-selection-guide" class="text-green-700 underline">WeChat運用代行の選び方</a> ／ <a href="/blog/china-sns-agency-selection-guide" class="text-green-700 underline">中国SNS運用代行の選び方</a></p>
         </div>
@@ -330,7 +331,7 @@
     <section class="py-16 md:py-20 bg-slate-50" id="outsource">
         <div class="max-w-5xl mx-auto px-6 md:px-8">
             <div class="text-center mb-10" data-aos="fade-up">
-                <p class="text-green-700 text-xs font-bold tracking-[0.2em] uppercase mb-4">Outsourcing</p>
+                <p class="text-green-700 text-xs font-bold tracking-[0.2em] uppercase mb-4 rd-label rd-label-small">Outsourcing</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">WeChat運用代行で依頼できること</h2>
                 <p class="text-slate-500 text-sm max-w-2xl mx-auto leading-relaxed">WeChat代行では、公式アカウントの開設・認証支援と配信運用を中心に、依頼する範囲を分けて相談できます。費用は依頼範囲に応じた個別見積です。業者タイプの比較は<a href="/blog/wechat-agency-selection-guide" class="text-green-700 underline">WeChat運用代行の選び方</a>をご覧ください。</p>
             </div>
@@ -358,7 +359,7 @@
     <section id="scope" class="py-16 md:py-24 bg-white">
         <div class="max-w-6xl mx-auto px-6 md:px-8">
             <div class="text-center mb-10" data-aos="fade-up">
-                <p class="text-green-700 text-xs font-bold tracking-[0.2em] uppercase mb-4">Scope</p>
+                <p class="text-green-700 text-xs font-bold tracking-[0.2em] uppercase mb-4 rd-label rd-label-small">Scope</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">対応範囲</h2>
                 <p class="text-gray-500 text-sm max-w-2xl mx-auto leading-relaxed">使える機能はアカウント種別と対象地域で異なります。次の範囲を、依頼内容に合わせて組み合わせます。</p>
             </div>
@@ -406,7 +407,7 @@
     <section class="py-16 md:py-24 bg-slate-50">
         <div class="max-w-6xl mx-auto px-6 md:px-8 grid md:grid-cols-2 gap-10 items-center">
             <div data-aos="fade-up">
-                <p class="text-green-700 text-xs font-bold tracking-[0.2em] uppercase mb-4">With Mini Program</p>
+                <p class="text-green-700 text-xs font-bold tracking-[0.2em] uppercase mb-4 rd-label rd-label-small">With Mini Program</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">ミニプログラムが必要なとき</h2>
                 <p class="text-gray-600 text-sm leading-loose mb-6">情報発信と問い合わせは公式アカウント、予約・会員・決済などの機能はミニプログラム、というように目的を分けて検討します。機能開発の相談は<a href="/miniprogram" class="text-green-700 underline">WeChatミニプログラム開発</a>へ。WeixinとWeChatの違い、申請前の確認項目は<a href="/blog/wechat-marketing-guide-2026" class="text-green-700 underline">活用ガイド</a>に整理しています。帰国後の再購入まで見据える場合は、<a href="/blog/cross-border-ec-guide" class="text-green-700 underline">越境ECの始め方と課題</a>もあわせて確認できます。</p>
                 <a href="/blog/miniprogram-cost-period" class="text-sm font-bold text-tech-blue underline">開発の費用と期間の目安を見る</a>
@@ -417,7 +418,7 @@
 
     <section id="pricing" class="py-16 md:py-24 bg-white">
         <div class="max-w-3xl mx-auto px-6 md:px-8 text-center">
-            <p class="text-green-700 text-xs font-bold tracking-[0.2em] uppercase mb-4">Pricing</p>
+            <p class="text-green-700 text-xs font-bold tracking-[0.2em] uppercase mb-4 rd-label rd-label-small">Pricing</p>
             <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-6">費用は個別にお見積もりします</h2>
             <p class="text-gray-600 text-sm md:text-base leading-loose mb-8">
                 WeChat運用代行に、単一のプラットフォーム料金はありません。費用は、対象とするお客様、キャンペーンの範囲、KOLや広告の規模によって変わります。配信だけにするか、広告やKOLを含めるかも見積もりの条件です。
@@ -427,8 +428,8 @@
             </p>
             <p class="text-gray-500 text-sm leading-relaxed mb-10">サービス全体の比較は<a href="/services" class="text-green-700 underline">サービス一覧</a>、公開している支援内容は<a href="/cases" class="text-green-700 underline">導入事例</a>、依頼内容の相談はお問い合わせから受け付けています。</p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/contact" class="btn-wechat px-8 py-4 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center">見積もりを相談する</a>
-                <a href="/pricing" class="px-8 py-4 border-2 border-slate-200 text-tech-blue text-xs font-bold tracking-widest rounded-full hover:bg-slate-50 transition-all inline-flex items-center justify-center">料金ページを見る</a>
+                <a href="/contact" class="btn-wechat px-8 py-4 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center rd-label rd-label-small rd-button">見積もりを相談する</a>
+                <a href="/pricing" class="px-8 py-4 border-2 border-slate-200 text-tech-blue text-xs font-bold tracking-widest rounded-full hover:bg-slate-50 transition-all inline-flex items-center justify-center rd-label rd-label-small">料金ページを見る</a>
             </div>
         </div>
     </section>
@@ -436,7 +437,7 @@
     <section class="py-16 md:py-24 bg-slate-50" id="onboarding-flow">
         <div class="max-w-5xl mx-auto px-6 md:px-8">
             <div class="text-center mb-10" data-aos="fade-up">
-                <p class="text-green-700 text-xs font-bold tracking-[0.2em] uppercase mb-4">Onboarding</p>
+                <p class="text-green-700 text-xs font-bold tracking-[0.2em] uppercase mb-4 rd-label rd-label-small">Onboarding</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">導入の流れ</h2>
                 <p class="text-slate-500 text-sm max-w-2xl mx-auto leading-relaxed">WeChat代行の開始から月次運用まで、公式アカウントの有無と管理者を確認したうえで依頼範囲を決め、承認フローと月次報告まで整えます。費用は依頼範囲に応じた個別見積もりです。</p>
             </div>
@@ -464,7 +465,7 @@
     <section class="py-16 md:py-24 bg-white" id="related-articles">
         <div class="max-w-6xl mx-auto px-6 md:px-8">
             <div class="text-center mb-10">
-                <p class="text-green-700 text-xs font-bold tracking-[0.2em] uppercase mb-4">Related Articles</p>
+                <p class="text-green-700 text-xs font-bold tracking-[0.2em] uppercase mb-4 rd-label rd-label-small">Related Articles</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">WeChat運用代行の関連記事</h2>
                 <p class="text-slate-500 text-sm max-w-2xl mx-auto leading-relaxed">導入前の比較、活用の整理、中国SNS運用代行の選び方を、日本企業向けの記事で確認できます。</p>
             </div>
@@ -474,7 +475,7 @@
                         <img src="assets/images/wechat-agency-selection-guide-cover.webp" alt="WeChat運用代行の選び方" class="w-full h-full object-cover" loading="lazy" decoding="async" width="1280" height="720">
                     </div>
                     <div class="p-5">
-                        <span class="text-xs font-bold bg-green-50 text-green-700 px-2 py-1 rounded uppercase tracking-wider">運用代行</span>
+                        <span class="text-xs font-bold bg-green-50 text-green-700 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">運用代行</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-green-700 transition">WeChat運用代行の業者一覧と比較｜費用相場・選び方</h3>
                         <p class="text-xs text-slate-500">2026.12.22</p>
                     </div>
@@ -484,7 +485,7 @@
                         <picture style="display:contents"><source srcset="assets/images/blog-sns-strategy-2026.webp" type="image/webp"><img src="assets/images/blog-sns-strategy-2026.jpg" alt="中国SNS運用代行の選び方" class="w-full h-full object-cover" loading="lazy" decoding="async" width="1200" height="669"></picture>
                     </div>
                     <div class="p-5">
-                        <span class="text-xs font-bold bg-green-50 text-green-700 px-2 py-1 rounded uppercase tracking-wider">運用代行</span>
+                        <span class="text-xs font-bold bg-green-50 text-green-700 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">運用代行</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-green-700 transition">中国SNS運用代行の選び方｜依頼範囲と費用の比較ポイント</h3>
                         <p class="text-xs text-slate-500">2026.12.24</p>
                     </div>
@@ -494,7 +495,7 @@
                         <picture style="display:contents"><source srcset="assets/images/blog-wechat-marketing-hero.webp" type="image/webp"><img src="assets/images/blog-wechat-marketing-hero.jpeg" alt="WeChat導入の活用ガイド" class="w-full h-full object-cover" loading="lazy" decoding="async" width="1400" height="781"></picture>
                     </div>
                     <div class="p-5">
-                        <span class="text-xs font-bold bg-green-50 text-green-700 px-2 py-1 rounded uppercase tracking-wider">導入</span>
+                        <span class="text-xs font-bold bg-green-50 text-green-700 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">導入</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-green-700 transition">WeChatを日本企業が活用するには？公式アカウント・ミニプログラム・決済の違い</h3>
                         <p class="text-xs text-slate-500">2026.05.15</p>
                     </div>
@@ -552,9 +553,9 @@
             <h2 class="text-3xl md:text-4xl font-bold serif mb-6">対象と範囲が決まってから、見積もりします</h2>
             <p class="text-slate-200 text-sm leading-relaxed mb-10">解決したい課題、対象の地域と言語、今の予約や顧客管理の方法を教えてください。公式アカウントの運用と、ミニプログラム開発のどちらが先かも一緒に整理します。</p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/contact" class="btn-wechat px-8 py-4 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center">お問い合わせ</a>
-                <a href="/pricing" class="px-8 py-4 border border-white/30 text-white text-xs font-bold tracking-widest rounded-full hover:bg-white hover:text-tech-blue transition-all inline-flex items-center justify-center">料金ページ</a>
-                <a href="/download" class="px-8 py-4 border border-white/30 text-white text-xs font-bold tracking-widest rounded-full hover:bg-white hover:text-tech-blue transition-all inline-flex items-center justify-center">無料資料をダウンロード（PDF）</a>
+                <a href="/contact" class="btn-wechat px-8 py-4 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center rd-label rd-label-small rd-button">お問い合わせ</a>
+                <a href="/pricing" class="px-8 py-4 border border-white/30 text-white text-xs font-bold tracking-widest rounded-full hover:bg-white hover:text-tech-blue transition-all inline-flex items-center justify-center rd-label rd-label-small">料金ページ</a>
+                <a href="/download" class="px-8 py-4 border border-white/30 text-white text-xs font-bold tracking-widest rounded-full hover:bg-white hover:text-tech-blue transition-all inline-flex items-center justify-center rd-label rd-label-small">無料資料をダウンロード（PDF）</a>
             </div>
         </div>
     </section>
@@ -569,7 +570,7 @@
                     <p class="text-white/60 text-xs leading-relaxed">テクノロジーとマーケティングで、<br>ビジネスの境界を越える。</p>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">サービス</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">サービス</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/dianping" class="hover:text-coral transition">大衆点評(Dianping)集客</a></li>
                         <li><a href="/red" class="hover:text-coral transition">小紅書(RED)マーケティング</a></li>
@@ -583,7 +584,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">会社情報</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">会社情報</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/company" class="hover:text-coral transition">会社概要</a></li>
                         <li><a href="/cases" class="hover:text-coral transition">導入事例</a></li>
@@ -594,7 +595,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">リソース</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">リソース</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/download" class="hover:text-coral transition">お役立ち資料ダウンロード</a></li>
                         <li><a href="/faq" class="hover:text-coral transition">よくある質問(FAQ)</a></li>
@@ -615,6 +616,6 @@
     </script>
     <script defer src="assets/js/main.js?v=55c03e63"></script>
     <script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
-    <script defer src="/assets/js/ux.js?v=c4bd1ec7"></script>
+    <script defer src="/assets/js/ux.js?v=8277b239"></script>
 </body>
 </html>

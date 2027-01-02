@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-rd-page="douyin">
 
 <head>
     <!-- Google tag (gtag.js) -->
@@ -150,9 +150,9 @@
         /* Custom Hero Styles */
         .hero-badge {
             font-size: 11px !important;
-            letter-spacing: 0.2em !important;
+            letter-spacing: .08em !important;
             font-weight: 700 !important;
-            text-transform: uppercase;
+            text-transform: none;
         }
         .hero-title {
             font-size: 2.25rem !important; /* Mobile fallback */
@@ -305,6 +305,7 @@
   ]
 }
     </script>
+<link rel="stylesheet" href="/assets/css/redesign.css?v=611eb2d0">
 </head>
 
 <body class="bg-white text-slate-900">
@@ -313,9 +314,9 @@
 <!-- ═══════════════════════ NAV ═══════════════════════ -->
                                 <!-- NAV -->
     <nav class="fixed w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center rd-nav-inner">
             <a href="/" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
-            <div class="ja-nav-row hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
+            <div class="ja-nav-row hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600 rd-nav-row rd-label">
                 <a href="/" class="nav-link ">トップ</a>
 
                 <div class="relative group">
@@ -345,9 +346,9 @@
                 <a href="/cases" class="nav-link ">導入事例</a>
                 <a href="/blog" class="nav-link ">ブログ</a>
                 <a href="/download" class="nav-download-link nav-link whitespace-nowrap shrink-0">資料ダウンロード</a>
-                <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">お問合せ</a>
+                <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold rd-label rd-label-small rd-button">お問合せ</a>
             </div>
-            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="メニューを開く">
+            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative hamburger rd-menu-btn" type="button" aria-label="メニューを開く">
                 <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <line id="line1" x1="4" y1="6" x2="20" y2="6"></line>
                     <line id="line2" x1="4" y1="12" x2="20" y2="12"></line>
@@ -386,7 +387,7 @@
 
     <!-- ═══════════════════════ HERO: Cinematic with safe padding ═══════════════════════ -->
     <main id="main-content">
-    <section class="relative text-white overflow-hidden pt-32 md:pt-40 pb-20 md:pb-28" style="background-color: #000000;">
+    <section class="relative text-white overflow-hidden pt-32 md:pt-40 pb-20 md:pb-28 rd-dark" style="background-color: #000000;">
         <div class="absolute inset-0" style="z-index: 0;">
             <!-- Background image -->
             <picture>
@@ -422,16 +423,16 @@
                 </p>
 
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#contact" class="btn-douyin px-10 py-4 text-xs font-bold tracking-widest rounded-full uppercase inline-flex items-center justify-center gap-2">
+                    <a href="#contact" class="btn-douyin px-10 py-4 text-xs font-bold tracking-widest rounded-full uppercase inline-flex items-center justify-center gap-2 rd-label rd-label-small rd-button">
                         無料相談する
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                         </svg>
                     </a>
-                    <a href="#services" class="px-10 py-4 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center text-white" style="border: 1px solid rgba(255,255,255,0.25);" onmouseover="this.style.background='white';this.style.color='#001021'" onmouseout="this.style.background='transparent';this.style.color='white'">
+                    <a href="#services" class="px-10 py-4 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center text-white rd-label rd-label-small" style="border: 1px solid rgba(255,255,255,0.25);" onmouseover="this.style.background='white';this.style.color='#001021'" onmouseout="this.style.background='transparent';this.style.color='white'">
                         サービス詳細
                     </a>
-                    <a href="/download" class="px-10 py-4 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center text-white" style="border: 1px solid rgba(255,255,255,0.25);" onmouseover="this.style.background='white';this.style.color='#001021'" onmouseout="this.style.background='transparent';this.style.color='white'">
+                    <a href="/download" class="px-10 py-4 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center text-white rd-label rd-label-small" style="border: 1px solid rgba(255,255,255,0.25);" onmouseover="this.style.background='white';this.style.color='#001021'" onmouseout="this.style.background='transparent';this.style.color='white'">
                         資料ダウンロード
                     </a>
                 </div>
@@ -458,7 +459,7 @@
     </section>
 
     <!-- ═══════════════════════ STATS: Smooth continuation of hero ═══════════════════════ -->
-    <section class="text-white relative overflow-hidden" style="background-color: #000000;">
+    <section class="text-white relative overflow-hidden rd-dark" style="background-color: #000000;">
         <!-- Subtle divider line with neon glow -->
         <div class="max-w-6xl mx-auto px-8">
             <div class="h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent"></div>
@@ -491,7 +492,7 @@
     <section class="py-16 md:py-20 bg-white" id="summary">
         <div class="max-w-5xl mx-auto px-8">
             <div class="text-center mb-10" data-aos="fade-up">
-                <p class="text-cyan-600 text-xs font-bold tracking-[0.3em] uppercase mb-4">Service Summary</p>
+                <p class="text-cyan-600 text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Service Summary</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">抖音運用代行の要点</h2>
                 <p class="text-slate-500 text-sm max-w-2xl mx-auto leading-relaxed">PROTECH株式会社（プロテック）が、日本企業向けに提供する抖音（Douyin・中国版TikTok）運用代行の対象、依頼範囲、進め方です。</p>
             </div>
@@ -510,18 +511,18 @@
                 </div>
             </div>
             <div class="flex flex-col sm:flex-row gap-3 justify-center mt-8">
-                <a href="/contact" class="btn-douyin px-8 py-3 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center">運用について相談する</a>
-                <a href="/download" class="px-8 py-3 border border-slate-200 text-tech-blue text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center hover:bg-slate-50">無料資料をダウンロード</a>
+                <a href="/contact" class="btn-douyin px-8 py-3 text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center rd-label rd-label-small rd-button">運用について相談する</a>
+                <a href="/download" class="px-8 py-3 border border-slate-200 text-tech-blue text-xs font-bold tracking-widest rounded-full inline-flex items-center justify-center hover:bg-slate-50 rd-label rd-label-small">無料資料をダウンロード</a>
             </div>
             <p class="text-center text-xs text-slate-500 mt-6">関連ガイド: <a href="/blog/douyin-restaurant-inbound" class="underline">飲食店の抖音集客</a> ／ <a href="/blog/china-sns-agency-selection-guide" class="underline">中国SNS運用代行の選び方</a> ／ 媒体全体の依頼は<a href="/services" class="underline">中国SNS運用代行</a></p>
         </div>
     </section>
 
     <!-- Why Douyin -->
-    <section class="pt-4 pb-16 md:pb-24 text-white relative overflow-hidden" style="background-color: #000000;">
+    <section class="pt-4 pb-16 md:pb-24 text-white relative overflow-hidden rd-dark" style="background-color: #000000;">
         <div class="max-w-5xl mx-auto px-8 relative z-10">
             <div class="text-center" data-aos="fade-up">
-                <p class="text-cyan-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">Why Douyin?</p>
+                <p class="text-cyan-400 text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Why Douyin?</p>
                 <h2 class="text-3xl md:text-5xl font-bold serif mb-6">
                     なぜ今、抖音（Douyin）なのか
                 </h2>
@@ -538,7 +539,7 @@
 
         <div class="max-w-5xl mx-auto px-8 relative z-10">
             <div class="text-center mb-12" data-aos="fade-up">
-                <p class="text-coral text-xs font-bold tracking-[0.3em] uppercase mb-4">Common Challenges</p>
+                <p class="text-coral text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Common Challenges</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue">このようなお悩みはありませんか？</h2>
             </div>
 
@@ -584,7 +585,7 @@
     <section class="py-16 md:py-24 bg-slate-50" id="services">
         <div class="max-w-6xl mx-auto px-8">
             <div class="text-center mb-16" data-aos="fade-up">
-                <p class="text-coral text-xs font-bold tracking-[0.3em] uppercase mb-4">Our Services</p>
+                <p class="text-coral text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Our Services</p>
                 <h2 class="text-3xl md:text-5xl font-bold serif text-tech-blue">
                     抖音(Douyin)運営代行サービス
                 </h2>
@@ -666,7 +667,7 @@
                 </div>
 
                 <div class="md:w-1/2" data-aos="fade-left">
-                    <p class="text-cyan-600 text-xs font-bold tracking-[0.2em] uppercase mb-4">Influencer Networks</p>
+                    <p class="text-cyan-600 text-xs font-bold tracking-[0.2em] uppercase mb-4 rd-label rd-label-small">Influencer Networks</p>
                     <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-6">
                         中国現地トップKOLとの強固なネットワーク
                     </h2>
@@ -687,7 +688,7 @@
     <section class="py-16 md:py-24 bg-slate-50 relative">
         <div class="max-w-6xl mx-auto px-8 relative z-10">
             <div class="text-center mb-16" data-aos="fade-up">
-                <p class="text-cyan-600 text-xs font-bold tracking-[0.3em] uppercase mb-4">Case Studies</p>
+                <p class="text-cyan-600 text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Case Studies</p>
                 <h2 class="text-3xl md:text-5xl font-bold serif text-tech-blue mb-6">
                     抖音(Douyin)運用の進め方
                 </h2>
@@ -705,7 +706,7 @@
                             <source srcset="assets/images/douyin-case-thumb.webp" type="image/webp">
                             <img src="assets/images/douyin-case-thumb.jpg" class="w-full h-full object-cover" alt="飲食店の抖音向け調理動画イメージ" loading="lazy" decoding="async" width="1200" height="654">
                         </picture>
-                        <div class="absolute top-4 left-4 bg-cyan-400 text-[#001A33] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">飲食店</div>
+                        <div class="absolute top-4 left-4 bg-cyan-400 text-[#001A33] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider rd-label rd-label-small">飲食店</div>
                     </div>
                     <div class="md:w-1/2 p-8 flex flex-col justify-between">
                         <div>
@@ -728,7 +729,7 @@
                             <source srcset="assets/images/douyin-dashboard-mockup.webp" type="image/webp">
                             <img src="assets/images/douyin-dashboard-mockup.jpg" class="w-full h-full object-cover" alt="抖音運用の分析画面イメージ" loading="lazy" decoding="async" width="1200" height="654">
                         </picture>
-                        <div class="absolute top-4 left-4 bg-cyan-400 text-[#001A33] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">観光施設</div>
+                        <div class="absolute top-4 left-4 bg-cyan-400 text-[#001A33] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider rd-label rd-label-small">観光施設</div>
                     </div>
                     <div class="md:w-1/2 p-8 flex flex-col justify-between">
                         <div>
@@ -750,7 +751,7 @@
     <section class="py-16 md:py-20 bg-slate-50" id="cross-platform">
         <div class="max-w-5xl mx-auto px-8">
             <div class="text-center mb-10" data-aos="fade-up">
-                <p class="text-cyan-600 text-xs font-bold tracking-[0.3em] uppercase mb-4">Cross Platform</p>
+                <p class="text-cyan-600 text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Cross Platform</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">抖音と小紅書・大衆点評を組み合わせる運用</h2>
                 <p class="text-slate-500 text-sm max-w-2xl mx-auto leading-relaxed">抖音のショート動画で認知をつくり、来店前の確認と体験の比較は他媒体で補います。動画制作は個別見積です。媒体全体の依頼範囲は<a href="/services" class="underline text-cyan-700">中国SNS運用代行</a>で確認できます。</p>
             </div>
@@ -775,16 +776,16 @@
     <section class="py-16 md:py-20 bg-white" id="related-articles">
         <div class="max-w-6xl mx-auto px-8">
             <div class="text-center mb-10">
-                <p class="text-cyan-600 text-xs font-bold tracking-[0.3em] uppercase mb-4">Related Articles</p>
+                <p class="text-cyan-600 text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">Related Articles</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue mb-4">抖音運用代行の関連記事</h2>
             </div>
             <div class="grid md:grid-cols-2 gap-6">
                 <a href="/blog/douyin-restaurant-inbound" class="group block bg-slate-50 rounded-2xl border border-slate-100 p-6 hover:shadow-md transition">
-                    <span class="text-xs font-bold bg-cyan-50 text-cyan-700 px-2 py-1 rounded uppercase tracking-wider">飲食店</span>
+                    <span class="text-xs font-bold bg-cyan-50 text-cyan-700 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">飲食店</span>
                     <h3 class="font-bold text-sm text-tech-blue mt-3 leading-snug group-hover:text-cyan-700 transition">抖音・TikTok運営で飲食店のインバウンド集客を増やす方法</h3>
                 </a>
                 <a href="/blog/china-sns-agency-selection-guide" class="group block bg-slate-50 rounded-2xl border border-slate-100 p-6 hover:shadow-md transition">
-                    <span class="text-xs font-bold bg-cyan-50 text-cyan-700 px-2 py-1 rounded uppercase tracking-wider">運用代行</span>
+                    <span class="text-xs font-bold bg-cyan-50 text-cyan-700 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">運用代行</span>
                     <h3 class="font-bold text-sm text-tech-blue mt-3 leading-snug group-hover:text-cyan-700 transition">中国SNS運用代行の選び方｜依頼範囲と費用の比較ポイント</h3>
                 </a>
             </div>
@@ -795,7 +796,7 @@
     <section class="py-16 md:py-24 bg-white">
         <div class="max-w-3xl mx-auto px-8">
             <div class="text-center mb-16" data-aos="fade-up">
-                <p class="text-cyan-600 text-xs font-bold tracking-[0.3em] uppercase mb-4">FAQ</p>
+                <p class="text-cyan-600 text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">FAQ</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue">よくある質問</h2>
             </div>
 
@@ -953,13 +954,13 @@
             </p>
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="200">
-                <a href="/contact" class="btn-douyin px-10 py-4 text-xs font-bold tracking-widest rounded-full uppercase inline-block">
+                <a href="/contact" class="btn-douyin px-10 py-4 text-xs font-bold tracking-widest rounded-full uppercase inline-block rd-label rd-label-small rd-button">
                     オンラインで無料相談する
                 </a>
-                <a href="/pricing" class="px-10 py-4 border border-white/20 text-white text-xs font-bold tracking-widest rounded-full uppercase hover:bg-white hover:text-tech-blue transition-all inline-block">
+                <a href="/pricing" class="px-10 py-4 border border-white/20 text-white text-xs font-bold tracking-widest rounded-full uppercase hover:bg-white hover:text-tech-blue transition-all inline-block rd-label rd-label-small">
                     運営プランと料金を見る
                 </a>
-                <a href="/download" class="px-10 py-4 border border-white/20 text-white text-xs font-bold tracking-widest rounded-full hover:bg-white hover:text-tech-blue transition-all inline-block">
+                <a href="/download" class="px-10 py-4 border border-white/20 text-white text-xs font-bold tracking-widest rounded-full hover:bg-white hover:text-tech-blue transition-all inline-block rd-label rd-label-small">
                     無料資料をダウンロード（PDF）
                 </a>
             </div>
@@ -978,7 +979,7 @@
                     <p class="text-white/60 text-xs leading-relaxed">テクノロジーとマーケティングで、<br>ビジネスの境界を越える。</p>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">サービス</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">サービス</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/dianping" class="hover:text-coral transition">大衆点評(Dianping)集客</a></li>
                         <li><a href="/red" class="hover:text-coral transition">小紅書(RED)マーケティング</a></li>
@@ -991,7 +992,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">会社情報</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">会社情報</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/company" class="hover:text-coral transition">会社概要</a></li>
                         <li><a href="/cases" class="hover:text-coral transition">導入事例</a></li>
@@ -1002,7 +1003,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">リソース</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">リソース</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/download" class="hover:text-coral transition">お役立ち資料ダウンロード</a></li>
                         <li><a href="/faq" class="hover:text-coral transition">よくある質問(FAQ)</a></li>
@@ -1031,7 +1032,7 @@
     </script>
     <script defer src="assets/js/main.js?v=55c03e63"></script>
 <script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
-    <script defer src="/assets/js/ux.js?v=c4bd1ec7"></script>
+    <script defer src="/assets/js/ux.js?v=8277b239"></script>
 </body>
 
 </html>

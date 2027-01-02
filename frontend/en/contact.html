@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-rd-page="en/contact">
 
 <head>
 
@@ -84,6 +84,7 @@
 }
     </script>
     <link rel="stylesheet" href="/assets/css/ux.css?v=5bb79c95">
+<link rel="stylesheet" href="/assets/css/redesign.css?v=611eb2d0">
 </head>
 
 <body class="bg-white text-slate-900">
@@ -91,9 +92,9 @@
                     <a href="#main-content" class="skip-link">Skip to main content</a>
         <!-- NAV -->
     <nav class="fixed w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center rd-nav-inner">
             <a href="/en" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
-            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
+            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600 rd-nav-row rd-label">
                 <a href="/en" class="nav-link ">Home</a>
 
                 <div class="relative group">
@@ -121,12 +122,12 @@
                 <a href="/en/company" class="nav-link ">Company</a>
                 <a href="/en/cases" class="nav-link ">Case Studies</a>
                 <a href="/en/blog" class="nav-link ">Blog</a>
-                <a href="/en/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">Contact</a>
+                <a href="/en/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold rd-label rd-label-small rd-button">Contact</a>
                 
                 <!-- Language Switcher -->
                 <div class="relative group ml-4">
-                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest">
-                        🌐 EN
+                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest rd-label rd-label-small">
+                        <svg class="rd-globe" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg> EN
                     </button>
                     <div class="absolute right-0 top-full mt-2 w-28 bg-white border border-gray-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 py-1">
                         <a href="/contact" class="block px-4 py-2 text-xs font-bold text-gray-700 hover:bg-slate-50 transition">日本語</a>
@@ -135,7 +136,7 @@
                     </div>
                 </div>
             </div>
-            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="Open menu">
+            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative hamburger rd-menu-btn" type="button" aria-label="Open menu">
                 <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <line id="line1" x1="4" y1="6" x2="20" y2="6"></line>
                     <line id="line2" x1="4" y1="12" x2="20" y2="12"></line>
@@ -179,7 +180,7 @@
     <section class="pt-32 md:pt-40 pb-16 px-8 bg-gradient-to-br from-white via-coral-light/30 to-white relative overflow-hidden">
         <div class="absolute top-0 right-0 w-48 h-full seigaiha-pattern opacity-40"></div>
         <div class="max-w-5xl mx-auto text-center relative z-10" data-aos="fade-up">
-            <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-4">Contact Us</span>
+            <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-4 rd-label rd-label-small">Contact Us</span>
             <h1 class="text-4xl md:text-6xl font-bold serif text-tech-blue mb-6">Contact Us</h1>
             <p class="text-slate-500 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
                 Please feel free to contact us regarding<br class="hidden md:block">
@@ -233,29 +234,29 @@
                             </div>
                             <input type="hidden" name="form_started_at" value="">
                             <fieldset>
-                                <legend class="block text-xs font-bold text-tech-blue mb-3 tracking-widest">Inquiry type (optional)</legend>
+                                <legend class="block text-xs font-bold text-tech-blue mb-3 tracking-widest rd-label rd-label-small">Inquiry type (optional)</legend>
                                 <div class="inquiry-grid"><label class="inquiry-card"><input type="radio" name="inquiry_type" value="dianping_ops"><span>Dianping (listing &amp; operations)</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="red_ops"><span>Xiaohongshu / RED operations</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="wechat_miniprogram"><span>WeChat / Mini Program</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="douyin_kol"><span>Douyin / KOL</span></label><label class="inquiry-card"><input type="radio" name="inquiry_type" value="consultation"><span>Inbound Strategy / Consultation</span></label></div>
                             </fieldset>
                             <div>
-                                <label for="name" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">Your name *</label>
+                                <label for="name" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest rd-label rd-label-small">Your name *</label>
                                 <input type="text" id="name" name="name" required autocomplete="name" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
                                 <p class="field-error" data-error-for="name" hidden></p>
                             </div>
                             <div>
-                                <label for="email" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">Email address *</label>
+                                <label for="email" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest rd-label rd-label-small">Email address *</label>
                                 <input type="email" id="email" name="email" required autocomplete="email" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
                                 <p class="field-error" data-error-for="email" hidden></p>
                             </div>
                             <div>
-                                <label for="messenger" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">WeChat / WhatsApp / LINE (Optional)</label>
+                                <label for="messenger" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest rd-label rd-label-small">WeChat / WhatsApp / LINE (Optional)</label>
                                 <input type="text" id="messenger" name="messenger" maxlength="80" autocomplete="off" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm" placeholder="e.g. LINE ID / WeChat ID / WhatsApp number">
                             </div>
                             <div>
-                                <label for="company" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">Company (optional)</label>
+                                <label for="company" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest rd-label rd-label-small">Company (optional)</label>
                                 <input type="text" id="company" name="company" autocomplete="organization" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm">
                             </div>
                             <div>
-                                <label for="message" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">Message *</label>
+                                <label for="message" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest rd-label rd-label-small">Message *</label>
                                 <textarea id="message" name="message" rows="6" required class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm resize-none" placeholder="Please write the details of your inquiry."></textarea>
                                 <p class="field-error" data-error-for="message" hidden></p>
                             </div>
@@ -263,20 +264,20 @@
                                 <summary>Add details (optional)</summary>
                                 <div class="space-y-6">
                                     <div>
-                                        <label for="phone" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">Phone number</label>
+                                        <label for="phone" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest rd-label rd-label-small">Phone number</label>
                                         <input type="tel" id="phone" name="phone" autocomplete="tel" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm" placeholder="03-1234-5678">
                                     </div>
                                     <div>
-                                        <label for="budget" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">Budget</label>
+                                        <label for="budget" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest rd-label rd-label-small">Budget</label>
                                         <select id="budget" name="budget" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm"><option value="">Please select</option><option value="monthly_5_15">¥50,000–¥150,000 / month (excl. tax)</option><option value="monthly_15_30">¥150,000–¥300,000 / month (excl. tax)</option><option value="monthly_30_plus">¥300,000+ / month (excl. tax)</option><option value="spot">Spot production</option><option value="undecided">Undecided / start with a consultation</option></select>
                                     </div>
                                     <div>
-                                        <label for="referral_source" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest">How did you hear about PROTECH?</label>
+                                        <label for="referral_source" class="block text-xs font-bold text-tech-blue mb-2 tracking-widest rd-label rd-label-small">How did you hear about PROTECH?</label>
                                         <select id="referral_source" name="referral_source" class="w-full px-5 py-4 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-coral/50 focus:border-coral outline-none transition text-sm"><option value="">Please select</option><option value="web_search">Web Search</option><option value="sns">SNS (RED, X, Instagram, etc.)</option><option value="referral">Referral</option><option value="event">Event / Seminar</option><option value="media">Media Article</option><option value="other">Other</option></select>
                                     </div>
                                 </div>
                             </details>
-                            <button type="submit" id="submitBtn" class="w-full py-5 btn-coral font-bold rounded-xl tracking-[0.2em] text-xs uppercase shadow-lg">Send message</button>
+                            <button type="submit" id="submitBtn" class="w-full py-5 btn-coral font-bold rounded-xl tracking-[0.2em] text-xs uppercase shadow-lg rd-label rd-label-small rd-button">Send message</button>
                             <p class="text-center text-xs text-slate-500 mt-6">By submitting, you agree to our <a href="/privacy" class="underline text-coral">privacy policy <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a>.</p>
                         </form>
                     </div>
@@ -295,7 +296,7 @@
                     <p class="text-white/60 text-xs leading-relaxed">Crossing business boundaries with<br>technology and marketing.</p>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Services</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Services</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/dianping" class="hover:text-coral transition">Dianping Store Attraction <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
                         <li><a href="/red" class="hover:text-coral transition">RED (Xiaohongshu) Marketing <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
@@ -308,7 +309,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Company Info</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Company Info</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/en/company" class="hover:text-coral transition">Company</a></li>
                         <li><a href="/en/cases" class="hover:text-coral transition">Case Studies</a></li>
@@ -319,7 +320,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Resources</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Resources</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/download" class="hover:text-coral transition">Download Whitepapers <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
                         <li><a href="/faq" class="hover:text-coral transition">FAQ <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
@@ -345,7 +346,7 @@
 
         </script>
     <script defer src="/assets/js/main.js?v=55c03e63"></script>
-    <script defer src="/assets/js/ux.js?v=c4bd1ec7"></script>
+    <script defer src="/assets/js/ux.js?v=8277b239"></script>
 </body>
 
 </html>

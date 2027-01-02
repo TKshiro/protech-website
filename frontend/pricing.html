@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-rd-page="pricing">
 
 <head>
     <!-- Google tag (gtag.js) -->
@@ -86,8 +86,8 @@
             color: var(--coral);
             font-size: 12px;
             font-weight: 800;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
+            letter-spacing: .08em;
+            text-transform: none;
         }
 
         .section-kicker::before {
@@ -238,7 +238,7 @@
         .cta-gradient {
             background: linear-gradient(135deg, #001A33 0%, #0c2b4e 50%, #001A33 100%);
             background-size: 200% 200%;
-            animation: gradient-shift 8s ease infinite;
+            animation: none;
         }
 
         @keyframes gradient-shift {
@@ -446,6 +446,7 @@
   ]
 }
     </script>
+<link rel="stylesheet" href="/assets/css/redesign.css?v=611eb2d0">
 </head>
 
 <body class="bg-white text-slate-900">
@@ -454,9 +455,9 @@
 <!-- ═══════════════════════ NAV ═══════════════════════ -->
                                 <!-- NAV -->
     <nav class="fixed w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center rd-nav-inner">
             <a href="/" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
-            <div class="ja-nav-row hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
+            <div class="ja-nav-row hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600 rd-nav-row rd-label">
                 <a href="/" class="nav-link ">トップ</a>
 
                 <div class="relative group">
@@ -486,9 +487,9 @@
                 <a href="/cases" class="nav-link ">導入事例</a>
                 <a href="/blog" class="nav-link ">ブログ</a>
                 <a href="/download" class="nav-download-link nav-link whitespace-nowrap shrink-0">資料ダウンロード</a>
-                <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">お問合せ</a>
+                <a href="/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold rd-label rd-label-small rd-button">お問合せ</a>
             </div>
-            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="メニューを開く">
+            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative hamburger rd-menu-btn" type="button" aria-label="メニューを開く">
                 <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <line id="line1" x1="4" y1="6" x2="20" y2="6"></line>
                     <line id="line2" x1="4" y1="12" x2="20" y2="12"></line>
@@ -543,16 +544,16 @@
                         小紅書・大衆点評・抖音の運用から、KOL施策、LP制作、小程序開発まで。必要な施策だけを組み合わせ、初期設計から改善運用まで一貫して支援します。
                     </p>
                     <div class="flex flex-col sm:flex-row flex-wrap gap-4">
-                        <a href="#subscription-plans" class="btn-coral px-8 py-4 text-xs font-bold tracking-widest rounded-none text-center">月額プランを見る</a>
-                        <a href="/contact#inquiry?source=pricing-hero" class="px-8 py-4 border border-white/25 text-white text-xs font-bold tracking-widest rounded-none hover:bg-white hover:text-tech-blue transition text-center">個別見積もりを相談</a>
-                        <a href="/download" class="px-8 py-4 border border-white/25 text-white text-xs font-bold tracking-widest rounded-none hover:bg-white hover:text-tech-blue transition text-center">資料ダウンロード</a>
+                        <a href="#subscription-plans" class="btn-coral px-8 py-4 text-xs font-bold tracking-widest rounded-none text-center rd-label rd-label-small rd-button">月額プランを見る</a>
+                        <a href="/contact#inquiry?source=pricing-hero" class="px-8 py-4 border border-white/25 text-white text-xs font-bold tracking-widest rounded-none hover:bg-white hover:text-tech-blue transition text-center rd-label rd-label-small">個別見積もりを相談</a>
+                        <a href="/download" class="px-8 py-4 border border-white/25 text-white text-xs font-bold tracking-widest rounded-none hover:bg-white hover:text-tech-blue transition text-center rd-label rd-label-small">資料ダウンロード</a>
                     </div>
                 </div>
 
                 <div class="hero-panel p-6 md:p-8" data-aos="fade-up" data-aos-delay="120">
                     <div class="flex items-center justify-between mb-7">
                         <div>
-                            <p class="text-white/45 text-xs font-bold tracking-[0.24em] uppercase mb-2">Estimated Budget</p>
+                            <p class="text-white/45 text-xs font-bold tracking-[0.24em] uppercase mb-2 rd-label rd-label-small">Estimated Budget</p>
                             <h2 class="text-2xl md:text-3xl font-black">料金レンジ早見表</h2>
                         </div>
                         <div class="w-11 h-11 border border-white/20 flex items-center justify-center text-coral font-black">¥</div>
@@ -596,7 +597,7 @@
             <div class="grid md:grid-cols-3 gap-5">
                 <!-- Value 1 -->
                 <div class="metric-tile p-7" data-aos="fade-up">
-                    <p class="text-coral text-xs font-black tracking-[0.22em] uppercase mb-5">01 / Scope</p>
+                    <p class="text-coral text-xs font-black tracking-[0.22em] uppercase mb-5 rd-label rd-label-small">01 / Scope</p>
                     <h3 class="font-bold text-lg text-tech-blue mb-3">費用範囲を事前定義</h3>
                     <p class="text-sm text-gray-500 leading-relaxed">
                         投稿本数、返信件数、広告管理、レポート範囲を契約前に明文化。追加費用の発生条件も明確にします。
@@ -604,7 +605,7 @@
                 </div>
                 <!-- Value 2 -->
                 <div class="metric-tile p-7" data-aos="fade-up" data-aos-delay="100">
-                    <p class="text-coral text-xs font-black tracking-[0.22em] uppercase mb-5">02 / Native</p>
+                    <p class="text-coral text-xs font-black tracking-[0.22em] uppercase mb-5 rd-label rd-label-small">02 / Native</p>
                     <h3 class="font-bold text-lg text-tech-blue mb-3">日中チームで運用</h3>
                     <p class="text-sm text-gray-500 leading-relaxed">
                         日本語で要件整理し、中国語ネイティブが投稿・返信・口コミ導線を最適化。翻訳だけで終わらせません。
@@ -612,7 +613,7 @@
                 </div>
                 <!-- Value 3 -->
                 <div class="metric-tile p-7" data-aos="fade-up" data-aos-delay="200">
-                    <p class="text-coral text-xs font-black tracking-[0.22em] uppercase mb-5">03 / Improve</p>
+                    <p class="text-coral text-xs font-black tracking-[0.22em] uppercase mb-5 rd-label rd-label-small">03 / Improve</p>
                     <h3 class="font-bold text-lg text-tech-blue mb-3">改善前提の月次運用</h3>
                     <p class="text-sm text-gray-500 leading-relaxed">
                         投稿して終わりではなく、検索語・保存率・問い合わせ内容を見て改善。月額費用を投資として管理します。
@@ -661,7 +662,7 @@
                 <div class="pricing-card p-8 md:p-10 flex flex-col justify-between" data-aos="fade-up">
                     <div>
                         <div class="mb-6">
-                            <span class="inline-block bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 uppercase tracking-wider mb-4">ライト</span>
+                            <span class="inline-block bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 uppercase tracking-wider mb-4 rd-label rd-label-small">ライト</span>
                             <h3 class="text-2xl font-bold text-tech-blue">基本プラン</h3>
                             <p class="text-slate-500 text-xs mt-2">最小限のコストでSNS発信をスタートしたい店舗・事業主様へ</p>
                         </div>
@@ -670,7 +671,7 @@
                                 <span class="text-3xl font-black text-tech-blue">¥50,000</span>
                                 <span class="text-xs text-slate-500 font-bold ml-2">/ 月（税別）</span>
                             </div>
-                            <span class="text-xs text-coral font-bold tracking-widest block mt-2">最低契約期間：3ヶ月</span>
+                            <span class="text-xs text-coral font-bold tracking-widest block mt-2 rd-label rd-label-small">最低契約期間：3ヶ月</span>
                         </div>
                         <ul class="space-y-4 mb-8 text-sm text-gray-600">
                             <li class="flex items-start gap-3">
@@ -695,7 +696,7 @@
                             </li>
                         </ul>
                     </div>
-                    <a href="/contact#inquiry?plan=light" class="btn-outline-coral w-full py-4 text-center text-xs font-bold tracking-widest uppercase block">
+                    <a href="/contact#inquiry?plan=light" class="btn-outline-coral w-full py-4 text-center text-xs font-bold tracking-widest uppercase block rd-label rd-label-small rd-button">
                         このプランで相談する
                     </a>
                 </div>
@@ -704,7 +705,7 @@
                 <div class="pricing-card pricing-card-popular p-8 md:p-10 flex flex-col justify-between shadow-lg" data-aos="fade-up" data-aos-delay="100">
                     <div>
                         <div class="mb-6">
-                            <span class="inline-block bg-coral/10 text-coral text-xs font-bold px-3 py-1 uppercase tracking-wider mb-4">スタンダード</span>
+                            <span class="inline-block bg-coral/10 text-coral text-xs font-bold px-3 py-1 uppercase tracking-wider mb-4 rd-label rd-label-small">スタンダード</span>
                             <h3 class="text-2xl font-bold text-tech-blue">推奨プラン</h3>
                             <p class="text-slate-500 text-xs mt-2">インサイト分析や競合調査、KOC起用で集客成果を本格化したい企業様へ</p>
                         </div>
@@ -713,7 +714,7 @@
                                 <span class="text-4xl font-black text-tech-blue">¥120,000</span>
                                 <span class="text-xs text-slate-500 font-bold ml-2">/ 月（税別）</span>
                             </div>
-                            <span class="text-xs text-coral font-bold tracking-widest block mt-2">最低契約期間：3ヶ月</span>
+                            <span class="text-xs text-coral font-bold tracking-widest block mt-2 rd-label rd-label-small">最低契約期間：3ヶ月</span>
                         </div>
                         <ul class="space-y-4 mb-8 text-sm text-gray-600">
                             <li class="flex items-start gap-3">
@@ -743,7 +744,7 @@
                             </li>
                         </ul>
                     </div>
-                    <a href="/contact#inquiry?plan=standard" class="btn-coral w-full py-4 text-center text-xs font-bold tracking-widest uppercase block">
+                    <a href="/contact#inquiry?plan=standard" class="btn-coral w-full py-4 text-center text-xs font-bold tracking-widest uppercase block rd-label rd-label-small rd-button">
                         スタンダードプランで相談する
                     </a>
                 </div>
@@ -752,7 +753,7 @@
                 <div class="pricing-card p-8 md:p-10 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200">
                     <div>
                         <div class="mb-6">
-                            <span class="inline-block bg-slate-900 text-white text-xs font-bold px-3 py-1 uppercase tracking-wider mb-4">プレミアム</span>
+                            <span class="inline-block bg-slate-900 text-white text-xs font-bold px-3 py-1 uppercase tracking-wider mb-4 rd-dark rd-label rd-label-small">プレミアム</span>
                             <h3 class="text-2xl font-bold text-tech-blue">エンタープライズ</h3>
                             <p class="text-slate-500 text-xs mt-2">複数チャネル展開やKOLコラボ、広告の最適化で市場シェアを狙うブランドへ</p>
                         </div>
@@ -761,7 +762,7 @@
                                 <span class="text-3xl font-black text-tech-blue">¥250,000</span>
                                 <span class="text-xs text-slate-500 font-bold ml-2">/ 月（税別）</span>
                             </div>
-                            <span class="text-xs text-coral font-bold tracking-widest block mt-2">最低契約期間：3ヶ月</span>
+                            <span class="text-xs text-coral font-bold tracking-widest block mt-2 rd-label rd-label-small">最低契約期間：3ヶ月</span>
                         </div>
                         <ul class="space-y-4 mb-8 text-sm text-gray-600">
                             <li class="flex items-start gap-3">
@@ -793,7 +794,7 @@
                             </li>
                         </ul>
                     </div>
-                    <a href="/contact#inquiry?plan=premium" class="btn-outline-coral w-full py-4 text-center text-xs font-bold tracking-widest uppercase block">
+                    <a href="/contact#inquiry?plan=premium" class="btn-outline-coral w-full py-4 text-center text-xs font-bold tracking-widest uppercase block rd-label rd-label-small rd-button">
                         このプランで相談する
                     </a>
                 </div>
@@ -802,11 +803,11 @@
             <div class="comparison-table mt-12 bg-white overflow-x-auto" data-aos="fade-up">
                 <table class="w-full min-w-[760px] text-sm">
                     <thead>
-                        <tr class="bg-slate-950 text-white text-left">
-                            <th class="px-6 py-5 text-xs tracking-[0.18em] uppercase">比較項目</th>
-                            <th class="px-6 py-5 text-xs tracking-[0.18em] uppercase">ライト</th>
-                            <th class="px-6 py-5 text-xs tracking-[0.18em] uppercase text-coral">スタンダード</th>
-                            <th class="px-6 py-5 text-xs tracking-[0.18em] uppercase">プレミアム</th>
+                        <tr class="bg-slate-950 text-white text-left rd-dark">
+                            <th class="px-6 py-5 text-xs tracking-[0.18em] uppercase rd-label rd-label-small">比較項目</th>
+                            <th class="px-6 py-5 text-xs tracking-[0.18em] uppercase rd-label rd-label-small">ライト</th>
+                            <th class="px-6 py-5 text-xs tracking-[0.18em] uppercase text-coral rd-label rd-label-small">スタンダード</th>
+                            <th class="px-6 py-5 text-xs tracking-[0.18em] uppercase rd-label rd-label-small">プレミアム</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-slate-600">
@@ -914,7 +915,7 @@
     </section>
 
     <!-- ═══════════════════════ TRANSPARENCY SECTION ═══════════════════════ -->
-    <section class="py-16 md:py-20 bg-slate-900 text-white relative">
+    <section class="py-16 md:py-20 bg-slate-900 text-white relative rd-dark">
         <div class="absolute inset-0 z-0">
             <img src="assets/images/pricing-pattern-bg.jpg" class="w-full h-full object-cover opacity-10 filter grayscale" alt="装飾背景" loading="lazy" decoding="async" width="1600" height="496">
             <div class="absolute inset-0 bg-slate-900/90"></div>
@@ -946,7 +947,7 @@
     <section class="py-16 md:py-24 bg-white relative">
         <div class="max-w-3xl mx-auto px-8">
             <div class="text-center mb-16" data-aos="fade-up">
-                <p class="text-coral text-xs font-bold tracking-[0.3em] uppercase mb-4">FAQ</p>
+                <p class="text-coral text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">FAQ</p>
                 <h2 class="text-3xl md:text-4xl font-bold serif text-tech-blue">料金に関するよくある質問</h2>
             </div>
 
@@ -1045,13 +1046,13 @@
             </p>
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="200">
-                <a href="/contact" class="btn-coral px-10 py-4 text-xs font-bold tracking-widest rounded-full uppercase inline-block">
+                <a href="/contact" class="btn-coral px-10 py-4 text-xs font-bold tracking-widest rounded-full uppercase inline-block rd-label rd-label-small rd-button">
                     無料の集客相談を予約する
                 </a>
-                <a href="/download" class="px-10 py-4 border border-white/20 text-white text-xs font-bold tracking-widest rounded-full uppercase hover:bg-white hover:text-tech-blue transition-all inline-block">
+                <a href="/download" class="px-10 py-4 border border-white/20 text-white text-xs font-bold tracking-widest rounded-full uppercase hover:bg-white hover:text-tech-blue transition-all inline-block rd-label rd-label-small">
                     無料資料をダウンロード（PDF）
                 </a>
-                <a href="/contact#inquiry?type=document" class="px-10 py-4 border border-white/20 text-white text-xs font-bold tracking-widest rounded-full uppercase hover:bg-white hover:text-tech-blue transition-all inline-block">
+                <a href="/contact#inquiry?type=document" class="px-10 py-4 border border-white/20 text-white text-xs font-bold tracking-widest rounded-full uppercase hover:bg-white hover:text-tech-blue transition-all inline-block rd-label rd-label-small">
                     資料を請求する
                 </a>
             </div>
@@ -1070,7 +1071,7 @@
                     <p class="text-white/60 text-xs leading-relaxed">テクノロジーとマーケティングで、<br>ビジネスの境界を越える。</p>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">サービス</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">サービス</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/dianping" class="hover:text-coral transition">大衆点評(Dianping)集客</a></li>
                         <li><a href="/red" class="hover:text-coral transition">小紅書(RED)マーケティング</a></li>
@@ -1083,7 +1084,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">会社情報</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">会社情報</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/company" class="hover:text-coral transition">会社概要</a></li>
                         <li><a href="/cases" class="hover:text-coral transition">導入事例</a></li>
@@ -1094,7 +1095,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">リソース</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">リソース</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/download" class="hover:text-coral transition">お役立ち資料ダウンロード</a></li>
                         <li><a href="/faq" class="hover:text-coral transition">よくある質問(FAQ)</a></li>
@@ -1123,7 +1124,7 @@
     </script>
     <script defer src="assets/js/main.js?v=55c03e63"></script>
 <script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
-    <script defer src="/assets/js/ux.js?v=c4bd1ec7"></script>
+    <script defer src="/assets/js/ux.js?v=8277b239"></script>
 </body>
 
 </html>

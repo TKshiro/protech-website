@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-rd-page="en/blog">
 
 <head>
     <meta charset="UTF-8">
@@ -102,15 +102,16 @@
 }
 </script>
     <link rel="stylesheet" href="/assets/css/ux.css?v=5bb79c95">
+<link rel="stylesheet" href="/assets/css/redesign.css?v=611eb2d0">
 </head>
 
 <body class="bg-white text-slate-900">
 
 <!-- NAV -->
     <nav class="fixed w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center rd-nav-inner">
             <a href="/en" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
-            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest items-center uppercase">
+            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest items-center uppercase rd-nav-row rd-label">
                 <a href="/en" class="nav-link text-slate-600 hover:text-coral transition-colors">Home</a>
 
                 <div class="relative group">
@@ -139,12 +140,12 @@
                 <a href="/en/company" class="nav-link text-slate-600 hover:text-coral transition-colors">Company</a>
                 <a href="/en/cases" class="nav-link text-slate-600 hover:text-coral transition-colors">Case Studies</a>
                 <a href="/en/blog" class="nav-link text-coral font-bold">Blog</a>
-                <a href="/en/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">Contact</a>
+                <a href="/en/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold rd-label rd-label-small rd-button">Contact</a>
                 
                 
                 <div class="relative group ml-4">
-                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest">
-                        🌐 EN
+                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest rd-label rd-label-small">
+                        <svg class="rd-globe" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg> EN
                     </button>
                     <div class="absolute right-0 top-full mt-2 w-28 bg-white border border-gray-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 py-1">
                         <a href="https://pro-tech.jp/blog" class="block px-4 py-2 text-xs font-bold text-gray-700 hover:bg-slate-50 transition">日本語</a>
@@ -153,7 +154,7 @@
                     </div>
                 </div>
             </div>
-            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="Open menu">
+            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative hamburger rd-menu-btn" type="button" aria-label="Open menu">
                 <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <line id="line1" x1="4" y1="6" x2="20" y2="6"></line>
                     <line id="line2" x1="4" y1="12" x2="20" y2="12"></line>
@@ -193,13 +194,13 @@
 
     <main class="max-w-6xl mx-auto px-8 pt-40 md:pt-48 pb-20">
         <header class="mb-16 border-b border-gray-100 pb-16" data-aos="fade-up">
-            <p class="text-tech-blue text-xs font-bold tracking-[0.3em] uppercase mb-4">BLOG</p>
-            <h1 class="text-4xl md:text-5xl font-bold serif text-tech-blue mb-6 uppercase tracking-widest">Insights & Knowledge</h1>
-            <p class="text-slate-500 text-xs tracking-[0.2em] font-light">China SNS & Inbound Marketing Insights</p>
+            <p class="text-tech-blue text-xs font-bold tracking-[0.3em] uppercase mb-4 rd-label rd-label-small">BLOG</p>
+            <h1 class="text-4xl md:text-5xl font-bold serif text-tech-blue mb-6 uppercase tracking-widest rd-label">Insights & Knowledge</h1>
+            <p class="text-slate-500 text-xs tracking-[0.2em] font-light rd-label rd-label-small">China SNS & Inbound Marketing Insights</p>
         </header>
 
         <div id="filter-controls" role="tablist" aria-label="Categories"
-            class="flex gap-10 text-xs tracking-[0.2em] uppercase mb-12 border-b border-gray-100 pb-4"
+            class="flex gap-10 text-xs tracking-[0.2em] uppercase mb-12 border-b border-gray-100 pb-4 rd-label rd-label-small"
             data-aos="fade-up">
             <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-btn active">All</button>
             <button type="button" role="tab" aria-selected="false" data-filter="news" class="filter-btn">News</button>
@@ -221,7 +222,7 @@
                     <p class="text-white/60 text-xs leading-relaxed">Crossing business boundaries with<br>technology and marketing.</p>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Services</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Services</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/dianping" class="hover:text-coral transition">Dianping Store Attraction <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
                         <li><a href="/red" class="hover:text-coral transition">RED (Xiaohongshu) Marketing <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
@@ -235,7 +236,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Company Info</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Company Info</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/en/company" class="hover:text-coral transition">Company</a></li>
                         <li><a href="/en/cases" class="hover:text-coral transition">Case Studies</a></li>
@@ -246,7 +247,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Resources</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Resources</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/download" class="hover:text-coral transition">Download Whitepapers <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
                         <li><a href="/faq" class="hover:text-coral transition">FAQ <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
@@ -312,7 +313,7 @@
     </script>
 
 <script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
-    <script defer src="/assets/js/ux.js?v=c4bd1ec7"></script>
+    <script defer src="/assets/js/ux.js?v=8277b239"></script>
 </body>
 
 </html>

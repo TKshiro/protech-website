@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-rd-page="en/services">
 
 <head>
 
@@ -56,7 +56,7 @@
         }
 
         .service-img:hover {
-            transform: scale(1.03);
+            transform: none;
         }
 
         .expand-content {
@@ -94,6 +94,7 @@
 }
     </script>
     <link rel="stylesheet" href="/assets/css/ux.css?v=5bb79c95">
+<link rel="stylesheet" href="/assets/css/redesign.css?v=611eb2d0">
 </head>
 
 <body class="bg-white text-slate-900">
@@ -101,9 +102,9 @@
                     <a href="#main-content" class="skip-link">Skip to main content</a>
         <!-- NAV -->
     <nav class="fixed w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center rd-nav-inner">
             <a href="/en" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
-            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
+            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600 rd-nav-row rd-label">
                 <a href="/en" class="nav-link ">Home</a>
 
                 <div class="relative group">
@@ -132,12 +133,12 @@
                 <a href="/en/company" class="nav-link ">Company</a>
                 <a href="/en/cases" class="nav-link ">Case Studies</a>
                 <a href="/en/blog" class="nav-link ">Blog</a>
-                <a href="/en/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">Contact</a>
+                <a href="/en/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold rd-label rd-label-small rd-button">Contact</a>
                 
                 <!-- Language Switcher -->
                 <div class="relative group ml-4">
-                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest">
-                        🌐 EN
+                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest rd-label rd-label-small">
+                        <svg class="rd-globe" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg> EN
                     </button>
                     <div class="absolute right-0 top-full mt-2 w-28 bg-white border border-gray-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 py-1">
                         <a href="/services" class="block px-4 py-2 text-xs font-bold text-gray-700 hover:bg-slate-50 transition">日本語</a>
@@ -146,7 +147,7 @@
                     </div>
                 </div>
             </div>
-            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="Open menu">
+            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative hamburger rd-menu-btn" type="button" aria-label="Open menu">
                 <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <line id="line1" x1="4" y1="6" x2="20" y2="6"></line>
                     <line id="line2" x1="4" y1="12" x2="20" y2="12"></line>
@@ -191,7 +192,7 @@
         class="pt-32 md:pt-40 pb-20 px-8 bg-gradient-to-br from-white via-coral-light/30 to-white relative overflow-hidden">
         <div class="absolute top-0 right-0 w-48 h-full seigaiha-pattern opacity-40"></div>
         <div class="max-w-5xl mx-auto text-center relative z-10" data-aos="fade-up">
-            <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-4">Services</span>
+            <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-4 rd-label rd-label-small">Services</span>
             <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold serif text-tech-blue mb-6 leading-snug">China SNS &amp; Inbound<br>Marketing Services</h1>
             <p class="text-slate-500 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
                 B2B Xiaohongshu, Dianping, Douyin, and WeChat operations for businesses in Japan.<br class="hidden md:block">
@@ -207,7 +208,7 @@
             <div class="flex flex-col md:flex-row items-center gap-12 md:gap-20">
                 <div class="md:w-1/2" data-aos="fade-right">
                     <div class="mb-8">
-                        <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase inter">SERVICE 01</span>
+                        <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase inter rd-label rd-label-small">SERVICE 01</span>
                         <div class="w-10 h-0.5 bg-coral mt-2"></div>
                     </div>
                     <h2 class="text-3xl md:text-4xl font-bold text-tech-blue leading-tight mb-6 serif">
@@ -237,7 +238,7 @@
                     </div>
 
                     <a href="/red"
-                        class="btn-coral px-8 py-3 text-xs font-bold tracking-widest rounded-full inline-flex items-center gap-2">
+                        class="btn-coral px-8 py-3 text-xs font-bold tracking-widest rounded-full inline-flex items-center gap-2 rd-label rd-label-small rd-button">
                         RED Marketing Details <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -271,7 +272,7 @@
             <div class="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-20">
                 <div class="md:w-1/2" data-aos="fade-left">
                     <div class="mb-8">
-                        <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase inter">SERVICE 02</span>
+                        <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase inter rd-label rd-label-small">SERVICE 02</span>
                         <div class="w-10 h-0.5 bg-coral mt-2"></div>
                     </div>
                     <h2 class="text-3xl md:text-4xl font-bold text-tech-blue leading-tight mb-6 serif">
@@ -301,7 +302,7 @@
                     </div>
 
                     <a href="/dianping"
-                        class="px-8 py-3 border border-coral text-coral text-xs font-bold tracking-widest rounded-full inline-flex items-center gap-2 hover:bg-coral hover:text-white transition-all">
+                        class="px-8 py-3 border border-coral text-coral text-xs font-bold tracking-widest rounded-full inline-flex items-center gap-2 hover:bg-coral hover:text-white transition-all rd-label rd-label-small">
                         Dianping Marketing Details <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -333,7 +334,7 @@
             <div class="flex flex-col md:flex-row items-center gap-12 md:gap-20">
                 <div class="md:w-1/2" data-aos="fade-right">
                     <div class="mb-8">
-                        <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase inter">SERVICE 03</span>
+                        <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase inter rd-label rd-label-small">SERVICE 03</span>
                         <div class="w-10 h-0.5 bg-coral mt-2"></div>
                     </div>
                     <h2 class="text-3xl md:text-4xl font-bold text-tech-blue leading-tight mb-6 serif">
@@ -355,7 +356,7 @@
                     </div>
 
                     <a href="/en/contact"
-                        class="px-8 py-3 border border-coral text-coral text-xs font-bold tracking-widest rounded-full inline-flex items-center gap-2 hover:bg-coral hover:text-white transition-all">
+                        class="px-8 py-3 border border-coral text-coral text-xs font-bold tracking-widest rounded-full inline-flex items-center gap-2 hover:bg-coral hover:text-white transition-all rd-label rd-label-small">
                         Consult About Creative
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -387,7 +388,7 @@
             <div class="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-20">
                 <div class="md:w-1/2" data-aos="fade-left">
                     <div class="mb-8">
-                        <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase inter">SERVICE 04</span>
+                        <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase inter rd-label rd-label-small">SERVICE 04</span>
                         <div class="w-10 h-0.5 bg-coral mt-2"></div>
                     </div>
                     <h2 class="text-3xl md:text-4xl font-bold text-tech-blue leading-tight mb-6 serif">
@@ -428,7 +429,7 @@
                     </ul>
 
                     <a href="/en/contact"
-                        class="px-8 py-3 border border-coral text-coral text-xs font-bold tracking-widest rounded-full inline-flex items-center gap-2 hover:bg-coral hover:text-white transition-all">
+                        class="px-8 py-3 border border-coral text-coral text-xs font-bold tracking-widest rounded-full inline-flex items-center gap-2 hover:bg-coral hover:text-white transition-all rd-label rd-label-small">
                         Consult About Dev
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -460,7 +461,7 @@
             <div class="flex flex-col md:flex-row items-center gap-12 md:gap-20">
                 <div class="md:w-1/2" data-aos="fade-right">
                     <div class="mb-8">
-                        <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase inter">SERVICE 05</span>
+                        <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase inter rd-label rd-label-small">SERVICE 05</span>
                         <div class="w-10 h-0.5 bg-coral mt-2"></div>
                     </div>
                     <h2 class="text-3xl md:text-4xl font-bold text-tech-blue leading-tight mb-6 serif">
@@ -488,7 +489,7 @@
                         </div>
                     </div>
                     <a href="/en/contact"
-                        class="btn-coral px-8 py-3 text-xs font-bold tracking-widest rounded-full inline-flex items-center gap-2">
+                        class="btn-coral px-8 py-3 text-xs font-bold tracking-widest rounded-full inline-flex items-center gap-2 rd-label rd-label-small rd-button">
                         Contact PROTECH
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -509,7 +510,7 @@
     <section class="py-20 md:py-24 px-8 bg-warm-gray seigaiha-pattern">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-16" data-aos="fade-up">
-                <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-3">CASES</span>
+                <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-3 rd-label rd-label-small">CASES</span>
                 <h2 class="text-2xl md:text-3xl font-bold serif text-tech-blue">Case Studies</h2>
             </div>
 
@@ -520,7 +521,7 @@
                             class="w-full h-full object-cover" decoding="async">
                     </div>
                     <div class="p-8">
-                        <span class="text-xs text-coral font-bold uppercase tracking-widest block mb-2">Food &
+                        <span class="text-xs text-coral font-bold uppercase tracking-widest block mb-2 rd-label rd-label-small">Food &
                             Beverage</span>
                         <h3 class="font-bold text-lg mb-3 text-tech-blue">Huariao Drunken Chicken Pot Shibuya Launch PR</h3>
                         <p class="text-xs text-slate-500 leading-loose">From social media strategy to driving store visits. Succeeded in building a brand that generated lines from month one.</p>
@@ -533,7 +534,7 @@
                     </div>
                     <div class="p-8">
                         <span
-                            class="text-xs text-coral font-bold uppercase tracking-widest block mb-2">Lifestyle</span>
+                            class="text-xs text-coral font-bold uppercase tracking-widest block mb-2 rd-label rd-label-small">Lifestyle</span>
                         <h3 class="font-bold text-lg mb-3 text-tech-blue">Domestic Brand China Market Expansion</h3>
                         <p class="text-xs text-slate-500 leading-loose">We support brand awareness expansion through KOL/KOC marketing and the maximization of e-commerce sales.</p>
                     </div>
@@ -545,7 +546,7 @@
                     </div>
                     <div class="p-8">
                         <span
-                            class="text-xs text-coral font-bold uppercase tracking-widest block mb-2">Inbound</span>
+                            class="text-xs text-coral font-bold uppercase tracking-widest block mb-2 rd-label rd-label-small">Inbound</span>
                         <h3 class="font-bold text-lg mb-3 text-tech-blue">Tourist Spots Attraction Support</h3>
                         <p class="text-xs text-slate-500 leading-loose">Location-based social media promotions targeting inbound Chinese tourists.</p>
                     </div>
@@ -560,36 +561,36 @@
     <section class="py-20 md:py-24 px-8 bg-white">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12" data-aos="fade-up">
-                <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-3">BLOG</span>
+                <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-3 rd-label rd-label-small">BLOG</span>
                 <h2 class="text-2xl md:text-3xl font-bold serif text-tech-blue">Related Blog Articles</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <a href="/blog/xiaohongshu-guide-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300" data-aos="fade-up" data-aos-delay="100">
+                <a href="/blog/xiaohongshu-guide-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300 rd-hover-group" data-aos="fade-up" data-aos-delay="100">
                     <div class="h-44 overflow-hidden bg-slate-100">
-                        <img src="/assets/images/blog-xiaohongshu-guide.jpg" alt="What is RED?" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/images/red-marketing.webp'" loading="lazy" decoding="async">
+                        <img src="/assets/images/blog-xiaohongshu-guide.jpg" alt="What is RED?" class="w-full h-full object-cover transition-transform duration-500" onerror="this.src='/assets/images/red-marketing.webp'" loading="lazy" decoding="async">
                     </div>
                     <div class="p-6">
-                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider">RED Operations</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
+                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">RED Operations</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-coral transition">What is Xiaohongshu (RED)? Why Japanese Brands Should Use it for Marketing</h3>
                         <p class="text-xs text-slate-500">2026.04.12</p>
                     </div>
                 </a>
-                <a href="/blog/dazhong-dianping-guide" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300" data-aos="fade-up" data-aos-delay="200">
+                <a href="/blog/dazhong-dianping-guide" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300 rd-hover-group" data-aos="fade-up" data-aos-delay="200">
                     <div class="h-44 overflow-hidden bg-slate-100">
-                        <img src="/assets/images/dazhong-dianping-inbound.jpg" alt="What is Dianping?" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/images/hero-data.jpg'" loading="lazy" decoding="async">
+                        <img src="/assets/images/dazhong-dianping-inbound.jpg" alt="What is Dianping?" class="w-full h-full object-cover transition-transform duration-500" onerror="this.src='/assets/images/hero-data.jpg'" loading="lazy" decoding="async">
                     </div>
                     <div class="p-6">
-                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider">Marketing</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
+                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Marketing</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-coral transition">What is Dianping? Usage, Inbound Marketing, and Promotion Strategies</h3>
                         <p class="text-xs text-slate-500">2026.04.25</p>
                     </div>
                 </a>
-                <a href="/blog/kol-koc-guide" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300" data-aos="fade-up" data-aos-delay="300">
+                <a href="/blog/kol-koc-guide" class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all hover:-translate-y-1 duration-300 rd-hover-group" data-aos="fade-up" data-aos-delay="300">
                     <div class="h-44 overflow-hidden bg-slate-100">
-                        <img src="/assets/images/blog-kol-koc-1.jpg" alt="What are KOL and KOC?" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/images/case-restaurant.jpg'" loading="lazy" decoding="async">
+                        <img src="/assets/images/blog-kol-koc-1.jpg" alt="What are KOL and KOC?" class="w-full h-full object-cover transition-transform duration-500" onerror="this.src='/assets/images/case-restaurant.jpg'" loading="lazy" decoding="async">
                     </div>
                     <div class="p-6">
-                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider">Marketing</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
+                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Marketing</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-coral transition">What is KOL? Key Differences from KOC, Casting Benefits, and Pricing Guide</h3>
                         <p class="text-xs text-slate-500">2026.04.03</p>
                     </div>
@@ -608,13 +609,13 @@
     <section class="py-24 md:py-32 bg-tech-blue px-6 relative overflow-hidden">
         <div class="absolute top-0 left-0 w-96 h-96 bg-coral/10 rounded-full blur-[120px]"></div>
         <div class="max-w-4xl mx-auto text-center relative z-10">
-            <span class="text-coral text-xs font-bold tracking-[0.3em] uppercase block mb-4">Contact</span>
+            <span class="text-coral text-xs font-bold tracking-[0.3em] uppercase block mb-4 rd-label rd-label-small">Contact</span>
             <h2 class="text-3xl md:text-4xl font-bold text-white mb-6 serif">Feel free to contact us</h2>
             <p class="text-white/60 text-sm mb-10 max-w-lg mx-auto leading-relaxed">
                 Please feel free to contact us with any questions regarding our services, requests for quotes, or brochures.
             </p>
             <a href="/en/contact"
-                class="btn-coral px-10 py-4 text-sm font-bold tracking-widest rounded-full inline-flex items-center gap-2">
+                class="btn-coral px-10 py-4 text-sm font-bold tracking-widest rounded-full inline-flex items-center gap-2 rd-label rd-button">
                 Contact
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -634,7 +635,7 @@
                     <p class="text-white/60 text-xs leading-relaxed">Crossing business boundaries with<br>technology and marketing.</p>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Services</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Services</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/dianping" class="hover:text-coral transition">Dianping Store Attraction <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
                         <li><a href="/red" class="hover:text-coral transition">RED (Xiaohongshu) Marketing <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
@@ -648,7 +649,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Company Info</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Company Info</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/en/company" class="hover:text-coral transition">Company</a></li>
                         <li><a href="/en/cases" class="hover:text-coral transition">Case Studies</a></li>
@@ -659,7 +660,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Resources</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Resources</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/download" class="hover:text-coral transition">Download Whitepapers <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
                         <li><a href="/faq" class="hover:text-coral transition">FAQ <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
@@ -692,7 +693,7 @@
     </script>
     <script defer src="/assets/js/main.js?v=55c03e63"></script>
 <script defer src="/assets/js/consult-popup.js?v=bf884d95"></script>
-    <script defer src="/assets/js/ux.js?v=c4bd1ec7"></script>
+    <script defer src="/assets/js/ux.js?v=8277b239"></script>
 </body>
 
 </html>

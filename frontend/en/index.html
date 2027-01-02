@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-rd-page="en/index">
 
 <head>
 
@@ -141,7 +141,7 @@
         }
 
         .service-img:hover {
-            transform: scale(1.03);
+            transform: none;
         }
 
         /* Logo wall */
@@ -184,7 +184,7 @@
         }
 
         .float-anim {
-            animation: gentle-float 4s ease-in-out infinite;
+            animation: none;
         }
 
         /* Category badge */
@@ -198,7 +198,7 @@
 
         /* Enhanced card hover lift */
         .industry-card:hover .industry-icon {
-            transform: scale(1.15) rotate(-5deg);
+            transform: rotate(-5deg);
             transition: transform 0.3s ease;
         }
 
@@ -263,7 +263,7 @@
         }
 
         .marquee-inner {
-            animation: marquee 28s linear infinite;
+            animation: none;
         }
 
         .marquee-inner:hover {
@@ -318,11 +318,11 @@
         }
 
         .scroll-indicator {
-            animation: scroll-bounce 2s ease-in-out infinite;
+            animation: none;
         }
     </style>
     <link href="/assets/css/tailwind.css?v=0dcde9de" rel="stylesheet">
-    <link rel="preload" as="image" href="/assets/images/hero-landscape.webp">
+    <link rel="preload" as="image" href="/assets/images/hero-tokyo.webp" imagesrcset="/assets/images/hero-tokyo-720.webp 720w, /assets/images/hero-tokyo.webp 1200w" imagesizes="(max-width: 767px) 100vw, 50vw" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script type="application/ld+json">
@@ -381,6 +381,7 @@
     }
     </script>
         <link rel="stylesheet" href="/assets/css/ux.css?v=5bb79c95">
+<link rel="stylesheet" href="/assets/css/redesign.css?v=611eb2d0">
 </head>
 
 <body class="bg-white text-slate-900">
@@ -389,9 +390,9 @@
 <!-- ═══════════════════════ NAV ═══════════════════════ -->
                         <!-- NAV -->
     <nav class="fixed w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center rd-nav-inner">
             <a href="/en" class="text-xl md:text-2xl font-bold tracking-tighter text-tech-blue z-50 relative">PROTECH</a>
-            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600">
+            <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase text-slate-600 rd-nav-row rd-label">
                 <a href="/en" class="nav-link ">Home</a>
 
                 <div class="relative group">
@@ -420,12 +421,12 @@
                 <a href="/en/company" class="nav-link ">Company</a>
                 <a href="/en/cases" class="nav-link ">Case Studies</a>
                 <a href="/en/blog" class="nav-link ">Blog</a>
-                <a href="/en/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold">Contact</a>
+                <a href="/en/contact" class="btn-coral px-6 py-2.5 text-xs tracking-widest rounded-full font-bold rd-label rd-label-small rd-button">Contact</a>
                 
                 <!-- Language Switcher -->
                 <div class="relative group ml-4">
-                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest">
-                        🌐 EN
+                    <button class="flex items-center gap-1 hover:text-coral font-bold transition text-slate-600 cursor-pointer text-xs uppercase tracking-widest rd-label rd-label-small">
+                        <svg class="rd-globe" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg> EN
                     </button>
                     <div class="absolute right-0 top-full mt-2 w-28 bg-white border border-gray-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 py-1">
                         <a href="/" class="block px-4 py-2 text-xs font-bold text-gray-700 hover:bg-slate-50 transition">日本語</a>
@@ -434,7 +435,7 @@
                     </div>
                 </div>
             </div>
-            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative focus:outline-none hamburger" type="button" aria-label="Open menu">
+            <button id="menu-btn" class="md:hidden p-2 text-tech-blue z-50 relative hamburger rd-menu-btn" type="button" aria-label="Open menu">
                 <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <line id="line1" x1="4" y1="6" x2="20" y2="6"></line>
                     <line id="line2" x1="4" y1="12" x2="20" y2="12"></line>
@@ -475,48 +476,33 @@
 
     <!-- ═══════════════════════ HERO ═══════════════════════ -->
     <main id="main-content">
-    <section class="relative min-h-screen overflow-hidden wave-divider">
+    <section class="relative min-h-screen overflow-hidden wave-divider rd-hero">
         <!-- Photo collage background -->
-        <div class="absolute inset-0">
-            <div class="hero-bg-grid grid grid-cols-4 grid-rows-2 h-full gap-1">
-                <div class="col-span-2 row-span-1 overflow-hidden">
-                    <picture style="display:contents"><source srcset="/assets/images/hero-landscape.webp" type="image/webp"><img src="/assets/images/hero-landscape.webp" alt="Mount Fuji" class="w-full h-full object-cover" fetchpriority="high" decoding="async" width="1200" height="1200"></picture>
+        <div class="absolute inset-0 rd-hero-visual">
+            <div class="hero-bg-grid grid grid-cols-4 grid-rows-2 h-full gap-1 rd-hero-grid">
+                
+                
+                <div class="overflow-hidden rd-hero-photo">
+                    <picture style="display:contents"><source srcset="/assets/images/hero-tokyo-720.webp 720w, /assets/images/hero-tokyo.webp 1200w" sizes="(max-width: 767px) 100vw, 50vw" type="image/webp"><img src="/assets/images/hero-tokyo.webp" srcset="/assets/images/hero-tokyo-720.webp 720w, /assets/images/hero-tokyo.webp 1200w" sizes="(max-width: 767px) 100vw, 50vw" alt="Tokyo Tower" class="w-full h-full object-cover" decoding="async" width="1200" height="1200" fetchpriority="high"></picture>
                 </div>
-                <div class="overflow-hidden">
-                    <picture style="display:contents"><source srcset="/assets/images/hero-cityscape.webp" type="image/webp"><img src="/assets/images/hero-cityscape.webp" alt="Japanese streetscape" class="w-full h-full object-cover" loading="lazy" decoding="async" width="1200" height="1200"></picture>
-                </div>
-                <div class="overflow-hidden">
-                    <picture style="display:contents"><source srcset="/assets/images/hero-tokyo.webp" type="image/webp"><img src="/assets/images/hero-tokyo.webp" alt="Tokyo Tower" class="w-full h-full object-cover" loading="lazy" decoding="async" width="1200" height="1200"></picture>
-                </div>
-                <div class="overflow-hidden">
-                    <picture style="display:contents"><source srcset="/assets/images/hero-restaurant.webp" type="image/webp"><img src="/assets/images/hero-restaurant.webp" alt="Restaurant" class="w-full h-full object-cover" loading="lazy" decoding="async" width="1200" height="1200"></picture>
-                </div>
-                <div class="overflow-hidden">
-                    <picture style="display:contents"><source srcset="/assets/images/hero-landscape2.webp" type="image/webp"><img src="/assets/images/hero-landscape2.webp" alt="Japanese scenery" class="w-full h-full object-cover" loading="lazy" decoding="async" width="1200" height="1200"></picture>
-                </div>
-                <div class="col-span-2 row-span-1 overflow-hidden">
-                    <img src="/assets/images/hero-data.jpg" alt="Data Analysis" class="w-full h-full object-cover" loading="lazy" decoding="async">
-                </div>
+                
+                
+                
             </div>
             <!-- Gradient overlay -->
             <!-- Multi-layer refined overlay -->
-            <div class="hero-overlay absolute inset-0"
-                style="background: linear-gradient(160deg, rgba(0,18,40,0.82) 0%, rgba(0,26,51,0.72) 50%, rgba(0,18,40,0.90) 100%);">
-            </div>
+            
             <!-- Subtle horizontal rule line decorations -->
-            <div class="absolute inset-0 pointer-events-none">
-                <div class="absolute top-1/3 left-0 w-full h-px bg-white/5"></div>
-                <div class="absolute top-2/3 left-0 w-full h-px bg-white/5"></div>
-            </div>
+            
         </div>
 
         <!-- Hero content – Japanese minimalist style -->
-        <div class="relative z-10 flex items-center min-h-screen px-6 md:px-16">
-            <div class="max-w-6xl mx-auto w-full pt-24" data-aos="fade-up">
+        <div class="relative z-10 flex items-center min-h-screen px-6 md:px-16 rd-hero-content">
+            <div class="max-w-6xl mx-auto w-full pt-24 rd-hero-inner" data-aos="fade-up">
                 <!-- Thin top rule line - Japanese editorial style -->
-                <div class="hero-eyebrow flex items-center gap-4 mb-10">
+                <div class="hero-eyebrow flex items-center gap-4 mb-10 rd-eyebrow">
                     <div class="h-px bg-white/25 w-12"></div>
-                    <p class="text-white/50 tracking-[0.4em] text-xs font-light"
+                    <p class="text-white/50 tracking-[0.4em] text-xs font-light rd-label rd-label-small"
                         style="font-family:'Noto Sans JP',sans-serif;">
                         Chinese Social Media Operations &nbsp;×&nbsp; Creative &nbsp;×&nbsp; Development
                     </p>
@@ -526,26 +512,26 @@
                 <h1 class="hero-heading serif mb-6 leading-[1.5]" style="font-weight: 500; color: white; letter-spacing: 0.04em;">
                     <!-- Line 1: service scope – small, refined -->
                     <span
-                        style="font-size: clamp(0.85rem, 1.6vw, 1.1rem); font-weight: 400; color: rgba(255,255,255,0.6); display: block; letter-spacing: 0.12em; margin-bottom: 0.5em;">
+                        style="font-size: clamp(0.85rem, 1.6vw, 1.1rem); font-weight: 400; color: rgba(255,255,255,0.6); display: block; letter-spacing: 0.12em; margin-bottom: 0.5em;" class="rd-sub2">
                         RED & Douyin Operations × LP Production × WeChat Mini-Program Dev
                     </span>
                     <!-- Line 2: problem statement – main large -->
                     <span
-                        style="font-size: clamp(1.7rem, 3.8vw, 2.9rem); font-weight: 600; display: block; line-height: 1.35;">
+                        style="font-size: clamp(1.7rem, 3.8vw, 2.9rem); font-weight: 600; display: block; line-height: 1.35;" class="rd-main">
                         Inbound Tourist Attraction Challenges
                     </span>
                     <!-- Line 3: brand promise – coral gradient -->
                     <span
-                        style="font-size: clamp(1.7rem, 3.8vw, 2.9rem); font-weight: 600; display: block; background: linear-gradient(90deg, #f5b8c0, #E86B7A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.35;">
+                        style="font-size: clamp(1.7rem, 3.8vw, 2.9rem); font-weight: 600; display: block; background: linear-gradient(90deg, #f5b8c0, #E86B7A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.35;" class="rd-accent">
                         Solved One-Stop by PROTECH
                     </span>
                 </h1>
 
                 <!-- Thin divider line -->
-                <div class="h-px bg-white/15 w-48 mb-8"></div>
+                
 
                 <!-- Subtitle – very light, generous spacing -->
-                <p class="text-white/45 mb-12 leading-[2.1]"
+                <p class="text-white/45 mb-12 leading-[2.1] rd-lead"
                     style="font-size: 0.875rem; font-weight: 300; max-width: 480px; letter-spacing: 0.06em; font-family:'Noto Sans JP',sans-serif;">
                     Everything for China-Japan marketing in one place.<br>
                     Supporting you from inbound tourist attraction to cross-border EC<br>
@@ -553,9 +539,9 @@
                 </p>
 
                 <!-- Buttons – refined, minimal -->
-                <div class="flex flex-col sm:flex-row gap-4">
+                <div class="flex flex-col sm:flex-row gap-4 rd-actions">
                     <a href="/en/contact"
-                        class="btn-coral px-10 py-3.5 text-xs tracking-[0.2em] rounded-none inline-flex items-center justify-center gap-3"
+                        class="btn-coral px-10 py-3.5 text-xs tracking-[0.2em] rounded-none inline-flex items-center justify-center gap-3 rd-button rd-label rd-label-small"
                         style="font-family:'Noto Sans JP',sans-serif; font-weight:500;">
                         Free Consultation
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -563,17 +549,17 @@
                         </svg>
                     </a>
                     <a href="/en/services"
-                        class="px-10 py-3.5 border border-white/25 text-white/70 text-xs tracking-[0.2em] rounded-none hover:border-white/60 hover:text-white transition-all inline-flex items-center justify-center gap-2"
+                        class="px-10 py-3.5 border border-white/25 text-white/70 text-xs tracking-[0.2em] rounded-none hover:border-white/60 hover:text-white transition-all inline-flex items-center justify-center gap-2 rd-button rd-label rd-label-small"
                         style="font-family:'Noto Sans JP',sans-serif; font-weight:300;">
                         Our Services
                     </a>
                 </div>
 
                 <!-- Bottom area: vertical text decoration (Japanese editorial) -->
-                <div class="absolute right-10 bottom-24 hidden xl:flex flex-col items-center gap-3 opacity-20">
+                <div class="absolute right-10 bottom-24 hidden xl:flex flex-col items-center gap-3 opacity-20 rd-scroll" aria-hidden="true" hidden="">
                     <div class="w-px h-20 bg-white"></div>
                     <p
-                        style="writing-mode: vertical-rl; font-size: 12px; letter-spacing: 0.3em; color: white; font-family:'Noto Sans JP',sans-serif; font-weight:300;">
+                        style="writing-mode: vertical-rl; font-size: 12px; letter-spacing: .08em; color: white; font-family:&#x27;Noto Sans JP&#x27;,sans-serif; font-weight:300;">
                         SCROLL</p>
                     <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
                 </div>
@@ -582,23 +568,23 @@
     </section>
 
     <!-- ═══════════════════════ STATS ═══════════════════════ -->
-    <section class="py-12 bg-white border-b border-gray-100">
+    <section class="py-12 bg-white border-b border-gray-100 rd-stats">
         <div class="max-w-6xl mx-auto px-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-gray-100">
-                <div class="text-center py-4 md:py-0" data-aos="fade-up">
+                <div class="text-center py-4 md:py-0" >
                     <p class="text-5xl md:text-6xl font-bold text-coral mb-2 tracking-tight serif" data-target="15"
                         data-suffix="+">15+</p>
-                    <p class="text-sm text-gray-500 tracking-widest font-bold">Clients Supported</p>
+                    <p class="text-sm text-gray-500 tracking-widest font-bold rd-label">Clients Supported</p>
                 </div>
-                <div class="text-center py-4 md:py-0" data-aos="fade-up" data-aos-delay="100">
+                <div class="text-center py-4 md:py-0"  >
                     <p class="text-5xl md:text-6xl font-bold text-coral mb-2 tracking-tight serif" data-target="100"
                         data-suffix="+">100+</p>
-                    <p class="text-sm text-gray-500 tracking-widest font-bold">Accounts Managed</p>
+                    <p class="text-sm text-gray-500 tracking-widest font-bold rd-label">Accounts Managed</p>
                 </div>
-                <div class="text-center py-4 md:py-0" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-center py-4 md:py-0"  >
                     <p class="text-5xl md:text-6xl font-bold text-coral mb-2 tracking-tight serif" data-target="300"
                         data-suffix="%">300%</p>
-                    <p class="text-sm text-gray-500 tracking-widest font-bold">Avg. Follower Growth</p>
+                    <p class="text-sm text-gray-500 tracking-widest font-bold rd-label">Avg. Follower Growth</p>
                 </div>
             </div>
         </div>
@@ -607,7 +593,7 @@
 
     <!-- MARQUEE TICKER -->
     <div class="bg-tech-blue py-4 overflow-hidden border-y border-white/5">
-        <div class="marquee-inner flex gap-16 whitespace-nowrap text-white/70 text-xs font-bold tracking-[0.25em] uppercase"
+        <div class="marquee-inner flex gap-16 whitespace-nowrap text-white/70 text-xs font-bold tracking-[0.25em] uppercase rd-label rd-label-small"
             style="width: max-content;">
             <span>RED Agency Operations</span><span class="text-coral">—</span>
             <span>Douyin / TikTok</span><span class="text-coral">—</span>
@@ -632,7 +618,7 @@
         <div class="max-w-7xl mx-auto">
             <div class="flex items-end justify-between mb-12" data-aos="fade-up">
                 <div>
-                    <span class="text-coral text-xs font-bold tracking-[0.3em] uppercase block mb-2">News</span>
+                    <span class="text-coral text-xs font-bold tracking-[0.3em] uppercase block mb-2 rd-label rd-label-small">News</span>
                     <h2 class="text-2xl md:text-3xl font-bold serif text-tech-blue">Xiaohongshu & Dianping Latest Info</h2>
                 </div>
                 <a href="/en/blog"
@@ -653,7 +639,7 @@
                             alt="Dianping Inbound Marketing"
                             onerror="this.src='/assets/images/case-tourism.jpg'"
                             loading="lazy"
-                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" decoding="async">
+                            class="w-full h-full object-cover transition-transform duration-500 rd-hover" decoding="async">
                     </div>
                     <div class="p-6">
                         <div class="flex items-center gap-3 mb-3">
@@ -671,7 +657,7 @@
                             alt="Douyin Restaurant Attraction"
                             onerror="this.src='/assets/images/case-restaurant.jpg'"
                             loading="lazy"
-                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" decoding="async">
+                            class="w-full h-full object-cover transition-transform duration-500 rd-hover" decoding="async">
                     </div>
                     <div class="p-6">
                         <div class="flex items-center gap-3 mb-3">
@@ -690,7 +676,7 @@
                             alt="WeChat Mini-Program Development Cost"
                             onerror="this.src='/assets/images/service-miniprogram.jpg'"
                             loading="lazy"
-                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" decoding="async">
+                            class="w-full h-full object-cover transition-transform duration-500 rd-hover" decoding="async">
                     </div>
                     <div class="p-6">
                         <div class="flex items-center gap-3 mb-3">
@@ -709,7 +695,7 @@
                             alt="Chinese SNS Strategy 2026"
                             onerror="this.src='/assets/images/inbound-sns-kol.webp'"
                             loading="lazy"
-                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" decoding="async">
+                            class="w-full h-full object-cover transition-transform duration-500 rd-hover" decoding="async">
                     </div>
                     <div class="p-6">
                         <div class="flex items-center gap-3 mb-3">
@@ -741,7 +727,7 @@
         <div class="absolute top-0 right-0 w-64 h-64 seigaiha-pattern opacity-30"></div>
         <div class="max-w-6xl mx-auto relative z-10">
             <div class="text-center mb-16" data-aos="fade-up">
-                <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-4">What is Xiaohongshu (RED)?</span>
+                <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-4 rd-label rd-label-small">What is Xiaohongshu (RED)?</span>
                 <h2 class="text-2xl md:text-4xl font-medium serif text-tech-blue mb-6" style="letter-spacing: 0.04em;">
                     Xiaohongshu (RED) — China's Largest Lifestyle Social Platform
                 </h2>
@@ -823,7 +809,7 @@
         </svg>
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16" data-aos="fade-up">
-                <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-3">SERVICES</span>
+                <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-3 rd-label rd-label-small">SERVICES</span>
                 <h2 class="text-2xl md:text-4xl font-medium serif text-tech-blue" style="letter-spacing: 0.04em;">
                     Xiaohongshu & Dianping Agency: What do we do?</h2>
                 <p class="text-slate-500 text-sm mt-4 max-w-xl mx-auto">
@@ -834,42 +820,42 @@
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
                 <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-coral/15"
                     data-aos="fade-up" data-aos-delay="0">
-                    <span class="text-xs font-bold text-coral tracking-widest uppercase block mb-4">STEP 01</span>
+                    <span class="text-xs font-bold text-coral tracking-widest uppercase block mb-4 rd-label rd-label-small">STEP 01</span>
                     <h3 class="font-bold text-tech-blue text-lg mb-3">Strategy & Account Creation</h3>
                     <p class="text-sm text-gray-500 leading-relaxed">
                         We conduct target audience analysis, competitor research, and brand positioning to formulate the optimal strategy. We also handle official account registration and verification.</p>
                 </div>
                 <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-coral/15"
                     data-aos="fade-up" data-aos-delay="80">
-                    <span class="text-xs font-bold text-coral tracking-widest uppercase block mb-4">STEP 02</span>
+                    <span class="text-xs font-bold text-coral tracking-widest uppercase block mb-4 rd-label rd-label-small">STEP 02</span>
                     <h3 class="font-bold text-tech-blue text-lg mb-3">Content Creation & Posting</h3>
                     <p class="text-sm text-gray-500 leading-relaxed">
                         Native Chinese writers craft photos, videos, and texts optimized for the RED algorithm. We schedule regular distributions aligned with a monthly posting calendar.</p>
                 </div>
                 <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-coral/15"
                     data-aos="fade-up" data-aos-delay="160">
-                    <span class="text-xs font-bold text-coral tracking-widest uppercase block mb-4">STEP 03</span>
+                    <span class="text-xs font-bold text-coral tracking-widest uppercase block mb-4 rd-label rd-label-small">STEP 03</span>
                     <h3 class="font-bold text-tech-blue text-lg mb-3">KOL & KOC Influencer Promotion</h3>
                     <p class="text-sm text-gray-500 leading-relaxed">
                         We select, negotiate with, and manage KOLs/KOCs aligned with your industry, budget, and goals. We handle everything from content quality control to performance evaluation.</p>
                 </div>
                 <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-coral/15"
                     data-aos="fade-up" data-aos-delay="240">
-                    <span class="text-xs font-bold text-coral tracking-widest uppercase block mb-4">STEP 04</span>
+                    <span class="text-xs font-bold text-coral tracking-widest uppercase block mb-4 rd-label rd-label-small">STEP 04</span>
                     <h3 class="font-bold text-tech-blue text-lg mb-3">Ad Operations (Feed Ads)</h3>
                     <p class="text-sm text-gray-500 leading-relaxed">
                         Maximize reach to target groups using RED's native ads (feed and search ads). We improve ROI via budget optimization and systematic A/B testing.</p>
                 </div>
                 <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-coral/15"
                     data-aos="fade-up" data-aos-delay="320">
-                    <span class="text-xs font-bold text-coral tracking-widest uppercase block mb-4">STEP 05</span>
+                    <span class="text-xs font-bold text-coral tracking-widest uppercase block mb-4 rd-label rd-label-small">STEP 05</span>
                     <h3 class="font-bold text-tech-blue text-lg mb-3">Comments & DM Management</h3>
                     <p class="text-sm text-gray-500 leading-relaxed">
                         We handle replies to comments and direct messages in Chinese, building user engagement to drive visits, bookings, and purchases.</p>
                 </div>
                 <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-coral/15"
                     data-aos="fade-up" data-aos-delay="400">
-                    <span class="text-xs font-bold text-coral tracking-widest uppercase block mb-4">STEP 06</span>
+                    <span class="text-xs font-bold text-coral tracking-widest uppercase block mb-4 rd-label rd-label-small">STEP 06</span>
                     <h3 class="font-bold text-tech-blue text-lg mb-3">Monthly Reports & Recommendations</h3>
                     <p class="text-sm text-gray-500 leading-relaxed">
                         Visualize data on followers, impressions, engagement, and foot traffic. We deliver monthly suggestions to continuously boost results.</p>
@@ -878,7 +864,7 @@
 
             <div class="text-center" data-aos="fade-up">
                 <a href="/red"
-                    class="btn-coral px-10 py-4 text-xs font-bold tracking-widest rounded-full inline-flex items-center gap-2 shadow-lg">
+                    class="btn-coral px-10 py-4 text-xs font-bold tracking-widest rounded-full inline-flex items-center gap-2 shadow-lg rd-label rd-label-small rd-button">
                     View RED Service Details <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -943,7 +929,7 @@
                     </svg>
                 </div>
                 <div class="text-center">
-                    <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-3">Target Industries</span>
+                    <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-3 rd-label rd-label-small">Target Industries</span>
                     <h2 class="text-2xl md:text-4xl font-medium serif text-tech-blue" style="letter-spacing: 0.04em;">
                         Industries Suited for RED & Dianping Marketing</h2>
                 </div>
@@ -979,7 +965,7 @@
             </div>
             <div class="mb-12"></div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md hover:scale-[1.03] transition-all duration-300 cursor-default"
+                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md transition-all duration-300 cursor-default rd-hover"
                     data-aos="fade-up" data-aos-delay="80">
                     <div
                         class="w-10 h-10 bg-orange-100 text-orange-500 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -990,7 +976,7 @@
                     </div>
                     <span class="font-bold text-sm text-tech-blue">Restaurants & Dining</span>
                 </div>
-                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md hover:scale-[1.03] transition-all duration-300 cursor-default"
+                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md transition-all duration-300 cursor-default rd-hover"
                     data-aos="fade-up" data-aos-delay="120">
                     <div
                         class="w-10 h-10 bg-blue-100 text-blue-500 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -1001,7 +987,7 @@
                     </div>
                     <span class="font-bold text-sm text-tech-blue">Hotels & Ryokans</span>
                 </div>
-                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md hover:scale-[1.03] transition-all duration-300 cursor-default"
+                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md transition-all duration-300 cursor-default rd-hover"
                     data-aos="fade-up" data-aos-delay="160">
                     <div
                         class="w-10 h-10 bg-pink-100 text-pink-500 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -1012,7 +998,7 @@
                     </div>
                     <span class="font-bold text-sm text-tech-blue">Beauty & Cosmetics</span>
                 </div>
-                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md hover:scale-[1.03] transition-all duration-300 cursor-default"
+                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md transition-all duration-300 cursor-default rd-hover"
                     data-aos="fade-up" data-aos-delay="200">
                     <div
                         class="w-10 h-10 bg-purple-100 text-purple-500 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -1023,7 +1009,7 @@
                     </div>
                     <span class="font-bold text-sm text-tech-blue">Fashion & Retail</span>
                 </div>
-                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md hover:scale-[1.03] transition-all duration-300 cursor-default"
+                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md transition-all duration-300 cursor-default rd-hover"
                     data-aos="fade-up" data-aos-delay="240">
                     <div
                         class="w-10 h-10 bg-emerald-100 text-emerald-500 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -1036,7 +1022,7 @@
                     </div>
                     <span class="font-bold text-sm text-tech-blue">Sightseeing & Activities</span>
                 </div>
-                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md hover:scale-[1.03] transition-all duration-300 cursor-default"
+                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md transition-all duration-300 cursor-default rd-hover"
                     data-aos="fade-up" data-aos-delay="280">
                     <div
                         class="w-10 h-10 bg-cyan-100 text-cyan-600 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -1047,7 +1033,7 @@
                     </div>
                     <span class="font-bold text-sm text-tech-blue">Cross-Border E-Commerce</span>
                 </div>
-                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md hover:scale-[1.03] transition-all duration-300 cursor-default"
+                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md transition-all duration-300 cursor-default rd-hover"
                     data-aos="fade-up" data-aos-delay="320">
                     <div
                         class="w-10 h-10 bg-red-100 text-red-500 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -1058,7 +1044,7 @@
                     </div>
                     <span class="font-bold text-sm text-tech-blue">Medical & Clinics</span>
                 </div>
-                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md hover:scale-[1.03] transition-all duration-300 cursor-default"
+                <div class="flex items-center gap-3 p-5 bg-warm-gray rounded-xl border border-transparent hover:shadow-md transition-all duration-300 cursor-default rd-hover"
                     data-aos="fade-up" data-aos-delay="360">
                     <div
                         class="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -1116,7 +1102,7 @@
         </svg>
         <div class="max-w-6xl mx-auto relative z-10">
             <div class="text-center mb-16 md:mb-20 relative" data-aos="fade-up">
-                <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-3">STRENGTHS</span>
+                <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-3 rd-label rd-label-small">STRENGTHS</span>
                 <h2 class="text-2xl md:text-4xl font-medium serif text-tech-blue" style="letter-spacing: 0.04em;">
                     Why Choose PROTECH for Xiaohongshu & Dianping Agency Operations</h2>
                 <div class="absolute right-0 top-0 w-12 h-16 opacity-80 hidden lg:block">
@@ -1210,7 +1196,7 @@
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="flex items-end justify-between mb-12" data-aos="fade-up">
                 <div>
-                    <span class="text-coral font-bold text-xs tracking-[0.3em] uppercase mb-3 block">Case Studies</span>
+                    <span class="text-coral font-bold text-xs tracking-[0.3em] uppercase mb-3 block rd-label rd-label-small">Case Studies</span>
                     <h2 class="text-2xl md:text-4xl font-medium serif text-tech-blue" style="letter-spacing: 0.04em;">
                         RED & Dianping Success Stories</h2>
                 </div>
@@ -1224,10 +1210,10 @@
             </div>
             <div class="grid md:grid-cols-3 gap-6" data-aos="fade-up" data-aos-delay="100">
                 <a href="/en/cases/huadiao-zuiji-guo"
-                    class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-400 hover:-translate-y-2 block group">
+                    class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-400 hover:-translate-y-2 block group rd-hover-group">
                     <div class="aspect-[16/9] overflow-hidden bg-coral/5 flex items-center justify-center relative">
                         <img src="/assets/images/case-restaurant.jpg"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            class="w-full h-full object-cover transition-transform duration-700"
                             alt="Huadiao Zuiji Guo in Ueno and Roppongi, booked through Xiaohongshu" loading="lazy" decoding="async">
                     </div>
                     <div class="p-6">
@@ -1242,10 +1228,10 @@
                     </div>
                 </a>
                 <a href="/en/cases"
-                    class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-400 hover:-translate-y-2 block group">
+                    class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-400 hover:-translate-y-2 block group rd-hover-group">
                     <div class="aspect-[16/9] overflow-hidden">
                         <img src="/assets/images/case-beauty.jpg"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            class="w-full h-full object-cover transition-transform duration-700"
                             alt="Japanese cosmetics brand case using RED KOC posts and cross-border EC" loading="lazy" decoding="async">
                     </div>
                     <div class="p-6">
@@ -1260,10 +1246,10 @@
                     </div>
                 </a>
                 <a href="/en/cases"
-                    class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-400 hover:-translate-y-2 block group">
+                    class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-400 hover:-translate-y-2 block group rd-hover-group">
                     <div class="aspect-[16/9] overflow-hidden">
                         <img src="/assets/images/case-tourism.jpg"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            class="w-full h-full object-cover transition-transform duration-700"
                             alt="Regional ryokan case: Chinese overnight stays up 60% year over year" loading="lazy" decoding="async">
                     </div>
                     <div class="p-6">
@@ -1294,12 +1280,12 @@
             0%, 100% { opacity: 0.06; transform: scale(1); }
             50% { opacity: 0.12; transform: scale(1.04); }
         }
-        .promo-ring { animation: promo-pulse-ring 4s ease-in-out infinite; }
-        .promo-ring-2 { animation: promo-pulse-ring 4s ease-in-out infinite 1s; }
-        .promo-ring-3 { animation: promo-pulse-ring 4s ease-in-out infinite 2s; }
-        .promo-dot-float { animation: promo-float 6s ease-in-out infinite; }
-        .promo-dot-float-2 { animation: promo-float 8s ease-in-out infinite 1.5s; }
-        .promo-dot-float-3 { animation: promo-float 5s ease-in-out infinite 3s; }
+        .promo-ring { animation: none; }
+        .promo-ring-2 { animation: none; }
+        .promo-ring-3 { animation: none; }
+        .promo-dot-float { animation: none; }
+        .promo-dot-float-2 { animation: none; }
+        .promo-dot-float-3 { animation: none; }
     </style>
     <section class="py-16 md:py-20 px-6 bg-slate-50 relative overflow-hidden">
         <div class="absolute inset-0 pointer-events-none">
@@ -1310,7 +1296,7 @@
         <div class="max-w-6xl mx-auto space-y-6 relative z-10">
 
             <!-- ── Xiaohongshu (RED) promo ── -->
-            <div class="relative rounded-3xl overflow-hidden flex flex-col md:flex-row items-stretch" data-aos="fade-up"
+            <div class="relative rounded-3xl overflow-hidden flex flex-col md:flex-row items-stretch rd-card-red" data-aos="fade-up"
                 style="background: linear-gradient(135deg, #C8102E 0%, #c8102e 60%, #8b0000 100%);">
 
                 <!-- Background Decoration -->
@@ -1331,7 +1317,7 @@
                         <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
                             <span class="text-white font-black text-xs">RED</span>
                         </div>
-                        <span class="text-white/70 text-xs font-bold tracking-[0.3em] uppercase">Xiaohongshu (RED) / RedNote</span>
+                        <span class="text-white/70 text-xs font-bold tracking-[0.3em] uppercase rd-label rd-label-small">Xiaohongshu (RED) / RedNote</span>
                     </div>
                     <h2 class="text-2xl md:text-3xl font-bold text-white mb-4 leading-snug">
                         Accelerate Inbound Attraction on the SNS<br><span class="text-white/80">First Opened</span> by Chinese Tourists Before Traveling
@@ -1367,7 +1353,7 @@
             </div>
 
             <!-- ── Dianping promo ── -->
-            <div class="relative rounded-3xl overflow-hidden flex flex-col md:flex-row-reverse items-stretch" data-aos="fade-up" data-aos-delay="100"
+            <div class="relative rounded-3xl overflow-hidden flex flex-col md:flex-row-reverse items-stretch rd-card-orange" data-aos="fade-up" data-aos-delay="100"
                 style="background: linear-gradient(135deg, #C2410C 0%, #e05500 60%, #993300 100%);">
 
                 <!-- Background Decoration -->
@@ -1388,7 +1374,7 @@
                         <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
                             <span class="text-white font-black text-xs">Dianping</span>
                         </div>
-                        <span class="text-white/70 text-xs font-bold tracking-[0.3em] uppercase">Dianping / Dianping</span>
+                        <span class="text-white/70 text-xs font-bold tracking-[0.3em] uppercase rd-label rd-label-small">Dianping / Dianping</span>
                     </div>
                     <h2 class="text-2xl md:text-3xl font-bold text-white mb-4 leading-snug">
                         Strengthen store traffic with the review app used by over <span class="text-white/80">62%</span> of Chinese visitors during their trip
@@ -1432,27 +1418,27 @@
             style="background-image: radial-gradient(circle at 20% 50%, rgba(232,107,122,0.12) 0%, transparent 60%), radial-gradient(circle at 80% 50%, rgba(59,130,246,0.08) 0%, transparent 60%);">
         </div>
         <div class="max-w-6xl mx-auto px-6 relative z-10">
-            <p class="text-center text-white/60 text-xs tracking-[0.3em] uppercase font-bold mb-10"
+            <p class="text-center text-white/60 text-xs tracking-[0.3em] uppercase font-bold mb-10 rd-label rd-label-small"
                 data-aos="fade-up">Results by the Numbers</p>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 md:divide-x md:divide-white/10">
                 <div class="text-center py-4" data-aos="fade-up" data-aos-delay="0">
                     <p class="text-4xl md:text-5xl font-bold text-coral mb-2" data-target="50000" data-suffix="+">
                         50,000+</p>
-                    <p class="text-white/60 text-xs tracking-widest">KOL Campaign Cumulative Reach</p>
+                    <p class="text-white/60 text-xs tracking-widest rd-label rd-label-small">KOL Campaign Cumulative Reach</p>
                 </div>
                 <div class="text-center py-4" data-aos="fade-up" data-aos-delay="80">
                     <p class="text-4xl md:text-5xl font-bold text-white mb-2">3<span
                             class="text-coral text-2xl">Months</span></p>
-                    <p class="text-white/60 text-xs tracking-widest">Avg. Time to See Results</p>
+                    <p class="text-white/60 text-xs tracking-widest rd-label rd-label-small">Avg. Time to See Results</p>
                 </div>
                 <div class="text-center py-4" data-aos="fade-up" data-aos-delay="160">
                     <p class="text-4xl md:text-5xl font-bold text-coral mb-2" data-target="98" data-suffix="%">98%</p>
-                    <p class="text-white/60 text-xs tracking-widest">Client Retention Rate</p>
+                    <p class="text-white/60 text-xs tracking-widest rd-label rd-label-small">Client Retention Rate</p>
                 </div>
                 <div class="text-center py-4" data-aos="fade-up" data-aos-delay="240">
                     <p class="text-4xl md:text-5xl font-bold text-white mb-2">5<span
                             class="text-coral text-2xl">Languages</span></p>
-                    <p class="text-white/60 text-xs tracking-widest">Dedicated Bilingual Staff</p>
+                    <p class="text-white/60 text-xs tracking-widest rd-label rd-label-small">Dedicated Bilingual Staff</p>
                 </div>
             </div>
         </div>
@@ -1461,7 +1447,7 @@
     <section class="py-24 md:py-32 px-6 bg-white relative">
         <div class="max-w-4xl mx-auto">
             <div class="text-center mb-16" data-aos="fade-up">
-                <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-3">Frequently Asked Questions</span>
+                <span class="text-coral font-bold tracking-[0.2em] text-xs uppercase block mb-3 rd-label rd-label-small">Frequently Asked Questions</span>
                 <h2 class="text-2xl md:text-4xl font-medium serif text-tech-blue" style="letter-spacing: 0.04em;">FAQ
                 </h2>
             </div>
@@ -1579,7 +1565,7 @@
         <div class="max-w-7xl mx-auto">
             <div class="flex items-end justify-between mb-12" data-aos="fade-up">
                 <div>
-                    <span class="text-coral font-bold text-xs tracking-[0.3em] uppercase mb-2 block">Blog</span>
+                    <span class="text-coral font-bold text-xs tracking-[0.3em] uppercase mb-2 block rd-label rd-label-small">Blog</span>
                     <h2 class="text-2xl md:text-3xl font-medium serif text-tech-blue">Inbound Marketing Tips for RED & Dianping</h2>
                 </div>
                 <a href="/en/blog" class="text-coral text-xs font-bold tracking-wider hover:underline inline-flex items-center gap-1">
@@ -1588,32 +1574,32 @@
                 </a>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <a href="/blog/inbound-foreign-tourist-trends-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 duration-300" data-aos="fade-up" data-aos-delay="0">
+                <a href="/blog/inbound-foreign-tourist-trends-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 duration-300 rd-hover-group" data-aos="fade-up" data-aos-delay="0">
                     <div class="h-44 overflow-hidden bg-slate-100">
-                        <picture style="display:contents"><source srcset="/assets/images/hero-landscape2.webp" type="image/webp"><img src="/assets/images/hero-landscape2.webp" alt="Current Status and Challenges of Inbound Travel to Japan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/images/inbound-tourist-image.jpg'" loading="lazy" decoding="async" width="1200" height="1200"></picture>
+                        <picture style="display:contents"><source srcset="/assets/images/hero-landscape2.webp" type="image/webp"><img src="/assets/images/hero-landscape2.webp" alt="Current Status and Challenges of Inbound Travel to Japan" class="w-full h-full object-cover transition-transform duration-500" onerror="this.src='/assets/images/inbound-tourist-image.jpg'" loading="lazy" decoding="async" width="1200" height="1200"></picture>
                     </div>
                     <div class="p-6">
-                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider">Inbound</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
+                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Inbound</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-coral transition">[2026 Latest] Current Status and Challenges of Inbound Tourism in Japan</h3>
                         <p class="text-xs text-slate-500">2026.05.11</p>
                     </div>
                 </a>
-                <a href="/blog/inbound-meaning-guide" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 duration-300" data-aos="fade-up" data-aos-delay="100">
+                <a href="/blog/inbound-meaning-guide" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 duration-300 rd-hover-group" data-aos="fade-up" data-aos-delay="100">
                     <div class="h-44 overflow-hidden bg-slate-100">
-                        <img src="/assets/images/blog-what-is-inbound-demand.jpg" alt="What is Inbound Demand?" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/images/inbound-tourist-image.jpg'" loading="lazy" decoding="async">
+                        <img src="/assets/images/blog-what-is-inbound-demand.jpg" alt="What is Inbound Demand?" class="w-full h-full object-cover transition-transform duration-500" onerror="this.src='/assets/images/inbound-tourist-image.jpg'" loading="lazy" decoding="async">
                     </div>
                     <div class="p-6">
-                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider">Inbound</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
+                        <span class="text-xs font-bold bg-blue-50 text-blue-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">Inbound</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-coral transition">What is Inbound Demand? 2026 Trends, Economic Effects, and Importance</h3>
                         <p class="text-xs text-slate-500">2026.05.09</p>
                     </div>
                 </a>
-                <a href="/blog/xiaohongshu-guide-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 duration-300" data-aos="fade-up" data-aos-delay="200">
+                <a href="/blog/xiaohongshu-guide-2026" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 duration-300 rd-hover-group" data-aos="fade-up" data-aos-delay="200">
                     <div class="h-44 overflow-hidden bg-slate-100">
-                        <img src="/assets/images/blog-xiaohongshu-guide.jpg" alt="What is Xiaohongshu (RED)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/images/red-marketing.webp'" loading="lazy" decoding="async">
+                        <img src="/assets/images/blog-xiaohongshu-guide.jpg" alt="What is Xiaohongshu (RED)" class="w-full h-full object-cover transition-transform duration-500" onerror="this.src='/assets/images/red-marketing.webp'" loading="lazy" decoding="async">
                     </div>
                     <div class="p-6">
-                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider">RED Operations</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
+                        <span class="text-xs font-bold bg-red-50 text-red-500 px-2 py-1 rounded uppercase tracking-wider rd-label rd-label-small">RED Operations</span><span data-lang-note="ja" class="text-xs font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded">Japanese</span>
                         <h3 class="font-bold text-sm text-tech-blue mt-3 mb-1 leading-snug group-hover:text-coral transition">What is Xiaohongshu (RED)? Why Japanese Brands Should Use It</h3>
                         <p class="text-xs text-slate-500">2026.04.12</p>
                     </div>
@@ -1629,7 +1615,7 @@
 
         <div class="max-w-5xl mx-auto relative z-10">
             <div class="text-center mb-16" data-aos="fade-up">
-                <span class="text-coral text-xs font-bold tracking-[0.3em] uppercase block mb-4">Contact</span>
+                <span class="text-coral text-xs font-bold tracking-[0.3em] uppercase block mb-4 rd-label rd-label-small">Contact</span>
                 <h2 class="text-3xl md:text-4xl font-medium text-white mb-4 serif" style="letter-spacing: 0.04em;">Contact
                 </h2>
                 <p class="text-white/50 text-sm">Contact Us or Request Information Regarding PROTECH</p>
@@ -1648,7 +1634,7 @@
                         We consult online anywhere, with the same level of support as in-person.
                     </p>
                     <a href="/en/contact"
-                        class="btn-coral px-8 py-3 text-xs font-bold tracking-widest rounded-full inline-block">
+                        class="btn-coral px-8 py-3 text-xs font-bold tracking-widest rounded-full inline-block rd-label rd-label-small rd-button">
                         Book a Consultation
                     </a>
                 </div>
@@ -1664,7 +1650,7 @@
                         We have prepared a document that summarizes our service overview. Please use it for consideration.
                     </p>
                     <a href="/en/contact"
-                        class="px-8 py-3 border border-coral text-coral text-xs font-bold tracking-widest rounded-full inline-block hover:bg-coral hover:text-white transition">
+                        class="px-8 py-3 border border-coral text-coral text-xs font-bold tracking-widest rounded-full inline-block hover:bg-coral hover:text-white transition rd-label rd-label-small">
                         Download Brochure
                     </a>
                 </div>
@@ -1694,7 +1680,7 @@
                     <p class="text-white/60 text-xs leading-relaxed">Crossing business boundaries with<br>technology and marketing.</p>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Services</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Services</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/dianping" class="hover:text-coral transition">Dianping Store Attraction <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
                         <li><a href="/red" class="hover:text-coral transition">RED (Xiaohongshu) Marketing <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
@@ -1708,7 +1694,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Company Info</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Company Info</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/en/company" class="hover:text-coral transition">Company</a></li>
                         <li><a href="/en/cases" class="hover:text-coral transition">Case Studies</a></li>
@@ -1719,7 +1705,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6">Resources</h3>
+                    <h3 class="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-6 rd-label rd-label-small">Resources</h3>
                     <ul class="space-y-3 text-sm text-white/60">
                         <li><a href="/download" class="hover:text-coral transition">Download Whitepapers <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
                         <li><a href="/faq" class="hover:text-coral transition">FAQ <span data-lang-note="ja" style="text-transform:none;letter-spacing:0;font-weight:600">(Japanese)</span></a></li>
@@ -1746,7 +1732,7 @@
     </script>
 
     <script defer src="/assets/js/main.js?v=55c03e63"></script>
-    <script defer src="/assets/js/ux.js?v=c4bd1ec7"></script>
+    <script defer src="/assets/js/ux.js?v=8277b239"></script>
 </body>
 
 </html>
